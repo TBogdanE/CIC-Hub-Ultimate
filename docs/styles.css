@@ -439,39 +439,26 @@ code {
 
 .app-status-row {
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 8px;
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  width: 100%;
+  height: 28px;
   font-family: var(--mono);
   font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 3px 8px;
+  padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid transparent;
-}
-
-.status-working {
-  color: #4ade80;
-  background: rgba(52, 199, 89, 0.11);
-  border-color: rgba(52, 199, 89, 0.28);
-}
-
-.status-improving {
-  color: #60a5fa;
-  background: rgba(59, 130, 246, 0.12);
-  border-color: rgba(59, 130, 246, 0.3);
-}
-
-.status-wip {
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.11);
-  border-color: rgba(245, 158, 11, 0.28);
+  color: #dbeafe;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.34);
+  white-space: nowrap;
 }
 
 .tag-chip {
@@ -481,17 +468,6 @@ code {
   border: 1px solid var(--hairline-strong);
   padding: 2px 7px;
   border-radius: 5px;
-}
-
-.promo-chip {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: #4ade80;
-  background: rgba(52, 199, 89, 0.12);
-  border: 1px solid rgba(52, 199, 89, 0.3);
-  padding: 3px 9px;
-  border-radius: 999px;
 }
 
 .steps-grid {
@@ -541,6 +517,8 @@ code {
 
 .pricing-card,
 .story-card {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--hairline-strong);
@@ -549,6 +527,33 @@ code {
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.corner-ribbon {
+  position: absolute;
+  top: 26px;
+  right: -54px;
+  width: 220px;
+  padding: 6px 0;
+  transform: rotate(35deg);
+  background: var(--accent);
+  color: #ffffff;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.corner-ribbon span {
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  opacity: 0.92;
 }
 
 .pricing-header-row {
@@ -601,7 +606,7 @@ code {
 }
 
 .check-mark {
-  color: var(--ok);
+  color: var(--accent);
   font-weight: 700;
   flex-shrink: 0;
 }
