@@ -247,13 +247,15 @@ code {
 }
 
 .btn-coffee {
-  background: rgba(250, 204, 21, 0.12);
-  border-color: rgba(250, 204, 21, 0.3);
-  color: #fde047;
+  background: #ffdd00;
+  border-color: #ffdd00;
+  color: #0f1012;
+  font-weight: 700;
 }
 
 .btn-coffee:hover:not(:disabled) {
-  background: rgba(250, 204, 21, 0.2);
+  background: #f2d200;
+  border-color: #f2d200;
 }
 
 .foot {
@@ -415,6 +417,20 @@ code {
   max-width: 640px;
 }
 
+.apps-banner {
+  width: 100%;
+  padding: 11px 18px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #dbeafe;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
 .apps-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -429,6 +445,11 @@ code {
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.app-card.app-planned {
+  opacity: 0.48;
+  filter: grayscale(0.75);
 }
 
 .app-card h3 {
