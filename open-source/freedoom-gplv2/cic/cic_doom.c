@@ -1,9 +1,10 @@
 /*
- * DOOM for the BMW CIC (Custom Apps). GPL-2, like the engine in ../engine.
+ * Freedoom (GPLv2 engine) for CIC Custom Apps. GPL-2, like the engine in ../engine.
  *
- * argv[1] is the app folder on the HDD. Game data (WAD files) is copied from the DOOM folder
- * of a USB stick into <app>/wad. Settings and saved games stay in the app folder as well.
- * The picture is drawn on displayable 301 only and all input comes from the iDrive ring.
+ * argv[1] is the app folder on the HDD. Game data (WAD files) is stored in <app>/wad
+ * or imported from FREEDOOM/DOOM on a USB stick. Settings and saved games stay in the
+ * app folder as well. The picture is drawn on displayable 301 only and all input comes
+ * from the rotary controller.
  */
 
 #include <dirent.h>
@@ -24,7 +25,7 @@
 #include "doomstat.h"
 #include "m_misc.h"
 
-#define APP_DIR_DEFAULT "/mnt/hbdebug/customapps/apps/04-doom"
+#define APP_DIR_DEFAULT "/mnt/hbdebug/customapps/apps/04-freedoom"
 #define FRAME_W   640
 #define FRAME_H   200
 /* The Carmine scaler needs a power of two stride. It also rounds the texture height up to a power
@@ -559,37 +560,40 @@ static const char *copy_wad(const char *src, int which, uint32_t size) {
     return rename(tmp, dst) == 0 ? NULL : "The hard disk cannot be written.";
 }
 
-/* Copies new or changed WADs from <stick>/DOOM. Returns an error text or NULL. */
+/* Copies new or changed WADs from <stick>/FREEDOOM or <stick>/DOOM. Returns an error text or NULL. */
 static const char *import_wads(void) {
+    static const char *const kUsbDirs[2] = {"FREEDOOM", "DOOM"};
     char root[64], dir[96], src[400], dst[192];
     const char *err = NULL;
-    int n;
+    int n, di;
 
     for (n = 0; !err && os_usb_root(n, root, sizeof(root)); n++) {
-        struct dirent *e;
-        DIR *d;
-        snprintf(dir, sizeof(dir), "%s/DOOM", root);
-        d = opendir(dir);
-        if (!d)
-            continue;
-        while (!err && (e = readdir(d)) != NULL) {
-            unsigned char a[12], b[12];
-            uint32_t size;
-            int which = known_wad(e->d_name);
-            if (which < 0)
+        for (di = 0; !err && di < 2; di++) {
+            struct dirent *e;
+            DIR *d;
+            snprintf(dir, sizeof(dir), "%s/%s", root, kUsbDirs[di]);
+            d = opendir(dir);
+            if (!d)
                 continue;
-            snprintf(src, sizeof(src), "%s/%s", dir, e->d_name);
-            snprintf(dst, sizeof(dst), "%s/wad/%s", g_dir, kWads[which].file);
-            size = wad_size(src, a);
-            if (size == 0) {
-                err = "The game file on the USB stick is damaged.";
-                break;
+            while (!err && (e = readdir(d)) != NULL) {
+                unsigned char a[12], b[12];
+                uint32_t size;
+                int which = known_wad(e->d_name);
+                if (which < 0)
+                    continue;
+                snprintf(src, sizeof(src), "%s/%s", dir, e->d_name);
+                snprintf(dst, sizeof(dst), "%s/wad/%s", g_dir, kWads[which].file);
+                size = wad_size(src, a);
+                if (size == 0) {
+                    err = "The game file on the USB stick is damaged.";
+                    break;
+                }
+                if (wad_size(dst, b) == size && memcmp(a, b, 12) == 0)
+                    continue;
+                err = copy_wad(src, which, size);
             }
-            if (wad_size(dst, b) == size && memcmp(a, b, 12) == 0)
-                continue;
-            err = copy_wad(src, which, size);
+            closedir(d);
         }
-        closedir(d);
     }
     return err;
 }
@@ -609,9 +613,9 @@ static void wait_for_wads(void) {
                              g_n_wads > 0 ? "Press the knob to continue" : "Press the knob to try again"));
         else
             PAINT(ui_message(cx, g_disp.surf_w, g_disp.surf_h, "Insert the USB stick",
-                             "The game files are not on the hard disk yet. Insert the stick that has "
-                             "the DOOM folder with a WAD file in it, for example freedoom1.wad, "
-                             "doom1.wad or your own doom.wad.",
+                             "The game files are not on the hard disk yet. Insert the USB stick "
+                             "that has the FREEDOOM folder with a WAD file in it, for example "
+                             "freedoom1.wad.",
                              "BACK leaves"));
         while (c != UI_PRESS) {
             c = input_ui_event();
@@ -807,7 +811,7 @@ int main(int argc, char **argv) {
         printf("doom: %u KB free, zone %u MB\n", (unsigned)(ram / 1024u), zone);
     }
     if (zone == 0)
-        DG_Fatal("The iDrive has too little free memory right now. Restart it and try again.");
+        DG_Fatal("The headunit has too little free memory right now. Restart it and try again.");
 
     snprintf(wad_path, sizeof(wad_path), "%s/wad/%s", g_dir, kWads[which].file);
     snprintf(mb, sizeof(mb), "%u", zone);

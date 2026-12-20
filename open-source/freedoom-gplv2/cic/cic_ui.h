@@ -1,7 +1,7 @@
 #ifndef CIC_UI_H
 #define CIC_UI_H
 
-/* DOOM start page in the stock CIC menu style. Drawing only. */
+/* Freedoom start page in the native CIC menu style. Drawing only. */
 
 #include <stdlib.h>
 #include <string.h>
@@ -91,7 +91,7 @@ static void ui_controls(gf_context_t cx, int x, int strafe) {
 static void ui_start(gf_context_t cx, int w, int h, const ui_row_t *rows, int n, int sel, int strafe) {
     int i;
 
-    bmw_panel(cx, w, h, 66, "DOOM", 1);
+    bmw_panel(cx, w, h, 66, "FREEDOOM", 1);
     for (i = 0; i < n; i++) {
         int y = 78 + i * UI_ROW_H;
         bmw_text(cx, UI_X + 18, y + 36, rows[i].label, &kCapSans40, BMW_TEXT, BMW_PANEL);
@@ -115,16 +115,18 @@ static void ui_licenses(gf_context_t cx, int w, int h) {
     int tx = UI_X + 18;
     int sep_w = 815;
 
-    bmw_panel(cx, w, h, 66, "DOOM", 1);
-    bmw_text(cx, tx, 122, "Open-Source Licenses & Source", &kCapSans40, BMW_TEXT, BMW_PANEL);
-    bmw_separator(cx, tx, 144, sep_w);
+    bmw_panel(cx, w, h, 66, "FREEDOOM", 1);
+    bmw_text(cx, tx, 118, "Open-Source Licenses & Source", &kCapSans40, BMW_TEXT, BMW_PANEL);
+    bmw_separator(cx, tx, 138, sep_w);
 
-    bmw_text(cx, tx, 186, "Engine: doomgeneric / id Software Doom (GNU GPLv2)", &kCapSans30, BMW_TEXT, BMW_PANEL);
-    bmw_text(cx, tx, 224, "Game data: Freedoom Phase 1 (BSD 3-Clause License)", &kCapSans30, BMW_TEXT, BMW_PANEL);
-    bmw_text(cx, tx, 262, "Full texts included: LICENSE.txt & COPYING.txt", &kCapSans30, BMW_DIM, BMW_PANEL);
-    bmw_text(cx, tx, 312, "GPLv2 Source Code Repository:", &kCapSans30, BMW_TITLE, BMW_PANEL);
-    bmw_text(cx, tx, 348, "github.com/TBogdanE/CIC-Hub-Ultimate", &kCapSans30, BMW_TEXT, BMW_PANEL);
-    bmw_text(cx, tx, 434, "Scan QR for GPLv2 source  |  BACK or Press to return", &kCapSans30, BMW_DIM, BMW_PANEL);
+    bmw_text(cx, tx, 174, "Engine: doomgeneric / Chocolate Doom (GNU GPLv2)", &kCapSans30, BMW_TEXT, BMW_PANEL);
+    bmw_text(cx, tx, 208, "(C) 1993-1996 id Software, Inc. & Contributors", &kCapSans30, BMW_DIM, BMW_PANEL);
+    bmw_text(cx, tx, 246, "Game data: Freedoom Phase 1 (BSD 3-Clause)", &kCapSans30, BMW_TEXT, BMW_PANEL);
+    bmw_text(cx, tx, 280, "(C) 2001-2024 Freedoom Project Contributors", &kCapSans30, BMW_DIM, BMW_PANEL);
+    bmw_text(cx, tx, 318, "NO WARRANTY (AS-IS). Full texts: LICENSE & COPYING", &kCapSans30, BMW_DIM, BMW_PANEL);
+    bmw_text(cx, tx, 360, "GPLv2 Source Code (Free & Open Source):", &kCapSans30, BMW_TITLE, BMW_PANEL);
+    bmw_text(cx, tx, 394, "github.com/TBogdanE/CIC-Hub-Ultimate", &kCapSans30, BMW_TEXT, BMW_PANEL);
+    bmw_text(cx, tx, 440, "Scan QR for GPLv2 source  |  BACK/Press to return", &kCapSans30, BMW_DIM, BMW_PANEL);
 
     if (qr_encode_byte_m((const uint8_t *)kSourceUrl, (int)strlen(kSourceUrl), &qr) > 0) {
         int scale = 5;
@@ -176,7 +178,7 @@ static void ui_paragraph(gf_context_t cx, int x, int y, int w, int max_rows, con
 }
 
 static void ui_message(gf_context_t cx, int w, int h, const char *title, const char *text, const char *hint) {
-    bmw_panel(cx, w, h, 66, "DOOM", 1);
+    bmw_panel(cx, w, h, 66, "FREEDOOM", 1);
     bmw_text(cx, UI_X + 18, 130, title, &kCapSans40, BMW_TEXT, BMW_PANEL);
     bmw_separator(cx, UI_X + 18, 154, 1230 - UI_X - 18);
     ui_paragraph(cx, UI_X + 18, 200, 1230 - UI_X - 18, 5, text);
