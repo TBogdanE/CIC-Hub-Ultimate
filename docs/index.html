@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIC Hub Ultimate — Custom Apps Suite &amp; USB Installer</title>
+  <meta name="description" content="Windows desktop utility &amp; verified USB installer for classic CIC infotainment systems. Live Cockpit, Performance Timer, Ambient Mode, Error Snake, Freedoom, and clean Stock Uninstall." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="beta-corner" id="betaCorner">BETA</div>
+
+  <!-- Auth & Payment Redirect Stage (hidden on normal landing visits) -->
+  <main class="stage hidden" id="authStage">
+    <!-- 1. Email Confirmed -->
+    <section class="card hidden" id="viewConfirmed">
+      <div class="brand-row"><span>CIC Hub Ultimate</span><span>TBE Dev</span></div>
+      <div class="status-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 10.5l3.8 3.8L15.5 6"/>
+        </svg>
+      </div>
+      <h1>Email Confirmed</h1>
+      <p>Your <strong>CIC Hub</strong> account is verified. You can close this tab, return to the <strong>CIC Hub</strong> desktop app, and sign in with your email and password.</p>
+      <div class="foot">CIC Hub Ultimate · TBE Dev</div>
+    </section>
+
+    <!-- 2. Password Recovery -->
+    <section class="card hidden" id="viewRecovery">
+      <div class="brand-row"><span>CIC Hub Ultimate</span><span>Password Reset</span></div>
+      <h1>Set New Password</h1>
+      <p>Choose a new password for your CIC Hub account (minimum 8 characters).</p>
+
+      <form class="form-stack" id="recoveryForm" novalidate>
+        <label class="field">
+          <span>New Password</span>
+          <input type="password" id="newPass" minlength="8" autocomplete="new-password" placeholder="Min. 8 characters" required />
+        </label>
+        <label class="field">
+          <span>Confirm Password</span>
+          <input type="password" id="confirmPass" minlength="8" autocomplete="new-password" placeholder="Re-enter password" required />
+        </label>
+        <div class="msg hidden" id="recoveryMsg"></div>
+        <button type="submit" class="btn btn-accent" id="btnUpdatePass">Update Password</button>
+      </form>
+      <div class="foot">After updating, sign in inside the CIC Hub desktop app.</div>
+    </section>
+
+    <!-- 3. Payment Received -->
+    <section class="card hidden" id="viewPayment">
+      <div class="brand-row"><span>CIC Hub Ultimate</span><span>License</span></div>
+      <div class="status-icon" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 10.5l3.8 3.8L15.5 6"/>
+        </svg>
+      </div>
+      <h1>Payment Received</h1>
+      <p>Thank you! Your license is being activated and signed for your vehicle VIN.</p>
+      <p>Return to the <strong>CIC Hub</strong> desktop app and click <strong>I've Paid — Check License Status</strong> to unlock your apps.</p>
+      <div class="foot">You can safely close this browser tab.</div>
+    </section>
+
+    <!-- 4. Error -->
+    <section class="card hidden" id="viewError">
+      <div class="brand-row"><span>CIC Hub Ultimate</span><span>Notice</span></div>
+      <div class="status-icon err" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 6l8 8M14 6l-8 8"/>
+        </svg>
+      </div>
+      <h1 id="errTitle">Link Expired or Invalid</h1>
+      <p id="errDesc">This confirmation link is no longer valid. Open the CIC Hub app and request a new link or sign in.</p>
+      <div class="foot">CIC Hub Ultimate · TBE Dev</div>
+    </section>
+  </main>
+
+  <!-- 5. Public Product Landing Page -->
+  <div class="landing-shell hidden" id="viewLanding">
+    <header class="site-nav">
+      <div class="site-nav-inner">
+        <a class="nav-brand" href="#top">
+          <span>CIC Hub Ultimate</span>
+          <span class="nav-beta">BETA</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#apps">Included Apps</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="./legal.html#terms">Legal</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-coffee btn-auto nav-cta" href="https://buymeacoffee.com/tbogdane" target="_blank" rel="noopener">Buy Me a Coffee &nearr;</a>
+          <a class="btn btn-accent btn-auto nav-cta" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download App</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <h1>Bring Classic CIC Infotainment Back to Life</h1>
+          <p class="hero-lead">
+            A clean Windows USB installer and custom apps suite built by an independent developer. Format FAT32 (MBR) sticks safely, install verified custom HDD apps, and keep full stock reversibility.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-accent btn-auto" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub for Windows</a>
+            <a class="btn btn-ghost btn-auto" href="#pricing">Lifetime License — &euro;15 <span class="price-strike">&euro;20</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Included Apps -->
+      <section class="section" id="apps">
+        <div class="container">
+          <div class="section-head">
+            <h2>Included Custom Apps Suite</h2>
+            <p>After a single one-time Flash plugin setup, every app installs and updates strictly on HDD — zero Flash writes and no reboot required.</p>
+          </div>
+          <div class="apps-grid">
+            <article class="app-card">
+              <h3>Live Cockpit</h3>
+              <p>Real-time dashboard showing live speed, RPM, coolant/oil temperatures, fuel level, and trip telemetry directly on your CIC screen.</p>
+              <div class="app-status-row"><span class="status-badge status-working">Working</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Live Data Reader</h3>
+              <p>Separate companion add-on for Live Cockpit that tracks detailed trip data since engine start and daily trip statistics.</p>
+              <div class="app-status-row"><span class="status-badge status-working">Working &middot; Live Cockpit Add-On</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Performance Timer</h3>
+              <p>Built-in acceleration timer for 0–100 km/h and split-speed runs using live vehicle telemetry.</p>
+              <div class="app-status-row"><span class="status-badge status-improving">Working &middot; Improving</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Ambient Mode</h3>
+              <p>Clean, distraction-free ambient screen tailored for night driving on the CIC display.</p>
+              <div class="app-status-row"><span class="status-badge status-working">Working</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Error Snake</h3>
+              <p>Classic retro Snake mini-game controlled via your rotary controller, complete with saved high score.</p>
+              <div class="app-status-row"><span class="status-badge status-working">Working</span></div>
+            </article>
+            <article class="app-card">
+              <h3>System Information</h3>
+              <p>Inspect firmware details, installed custom apps, and telemetry status without modifying anything.</p>
+              <div class="app-status-row"><span class="status-badge status-working">Working</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Freedoom</h3>
+              <p>Retro FPS port powered by Freedoom Phase 1 (BSD) and the open-source GPLv2 Doom engine.</p>
+              <div class="app-status-row"><span class="status-badge status-working">Working</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Fault Memory</h3>
+              <p>Read-only diagnostic fault memory viewer that reads stored codes and lets you save a report.</p>
+              <div class="app-status-row"><span class="status-badge status-wip">Work in Progress &middot; Unavailable</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Welcome Sound</h3>
+              <p>Plays a clean startup welcome chime automatically when your CIC unit boots.</p>
+              <div class="app-status-row"><span class="status-badge status-wip">Work in Progress &middot; Unavailable</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <h2>How It Works</h2>
+            <p>Plug and play solution.</p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-badge">STEP 01</span>
+              <h3>Create Account &amp; Register Your VIN</h3>
+              <p>Download <strong>CIC Hub</strong>, sign up, and enter your 17-character vehicle VIN.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-badge">STEP 02</span>
+              <h3>Check OBD Coding &amp; Optional Test USB</h3>
+              <p>Inside the app you have full <strong>How To</strong> instructions and a free, read-only <strong>Compatibility Check</strong> USB test before you buy.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-badge">STEP 03</span>
+              <h3>Unlock License &amp; Flash Plugin (Once)</h3>
+              <p>Purchase your 1-VIN lifetime license. Your license is issued immediately.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-badge">STEP 04</span>
+              <h3>Install, Update, or Uninstall Anytime</h3>
+              <p>Select any apps in the built-in <strong>App Store</strong> and install them onto HDD with zero Flash writes. Want to go back to stock? Use the included <strong>Uninstall Custom Apps</strong> USB tool — or directly from the main menu!</p>
+            </div>
+          </div>
+          <div class="callout-note">
+            <strong>OBD Coding &amp; Compatibility Check Note:</strong> The free Compatibility Check inside the app is <strong>purely indicative</strong> — it only checks whether the relevant OBD coding flags are currently enabled on your headunit. Depending on vehicle and firmware version, some cars require all 4 parameters (<code class="obd-param">A4A_REMOTE_APPS</code>, <code class="obd-param">REMOTE_HMI</code>, <code class="obd-param">A4A</code>, <code class="obd-param">TERMINAL_UI</code>) set to <code>aktiv</code>, while on other cars enabling <code class="obd-param">TERMINAL_UI</code> (HMI Terminal) alone is sufficient. This can be done very fast with common OBD coding tools like BimmerCode, Carly, NCS Expert, etc.
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing (Full Width) & Story (Below) -->
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <h2>Simple One-Time Pricing</h2>
+            <p>No subscriptions, no recurring fees. Pay once per vehicle VIN.</p>
+          </div>
+          <div class="pricing-stack">
+            <div class="pricing-card">
+              <div class="pricing-header-row">
+                <div class="brand-row" style="gap:12px;">
+                  <span>LIFETIME LICENSE</span>
+                  <span class="tag-chip">1 VEHICLE VIN</span>
+                </div>
+                <span class="promo-chip">Launch Discount &middot; Until Jan 1, 2027</span>
+              </div>
+              <div class="price-row">
+                <span class="price-big">&euro;15</span>
+                <span class="price-old">&euro;20</span>
+                <span class="price-meta">one-time payment (+ applicable VAT · discounted from &euro;20 until January 1, 2027)</span>
+              </div>
+              <ul class="check-list">
+                <li><span class="check-mark">&check;</span><span>Lifetime license in App Store</span></li>
+                <li><span class="check-mark">&check;</span><span>Full Custom Apps suite (Live Cockpit, Live Data Reader, Performance Timer, Ambient Mode, Error Snake, System Info, Freedoom &amp; upcoming apps)</span></li>
+                <li><span class="check-mark">&check;</span><span>Ongoing updates &amp; fixes to included apps — <strong>free forever</strong></span></li>
+                <li><span class="check-mark">&check;</span><span>Complete stock <strong>Uninstall Custom Apps</strong> USB tool</span></li>
+              </ul>
+              <div style="padding-top:6px;">
+                <a class="btn btn-accent" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub to Get Started</a>
+                <p style="font-size:12px;color:var(--text-muted);margin-top:10px;">
+                  Checkout is started securely from inside the CIC Hub desktop app after verifying your email and 17-character VIN. Review our <a class="legal-link" href="./legal.html#terms">Terms</a> &amp; <a class="legal-link" href="./legal.html#refunds">Refund Policy</a>.
+                </p>
+              </div>
+            </div>
+
+            <div class="story-card">
+              <h3>Built by One Independent Developer</h3>
+              <p>
+                This project started out of pure passion — exploring, reverse-engineering, and bringing modern, useful apps to classic CIC infotainment hardware that still has plenty of life left in it.
+              </p>
+              <p>
+                Months of research, bench hardware, a custom CIC emulator, and careful zero-FPU engineering went into building these tools safely. The one-time license helps recover part of that investment and fund ongoing fixes and new apps.
+              </p>
+              <p>
+                Everything is built independently with zero affiliation with any automotive brand. Want to support development even more?
+              </p>
+              <div class="story-actions">
+                <a class="btn btn-coffee btn-auto" href="https://buymeacoffee.com/tbogdane" target="_blank" rel="noopener">Buy Me a Coffee &nearr;</a>
+                <a class="btn btn-ghost btn-auto" href="mailto:tbogdane.co@gmail.com">Contact Support: tbogdane.co@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What does the free Compatibility Check actually test?</summary>
+              <p>It is a 100% read-only USB test (zero Flash writes) available inside the desktop app after signing up. Its result is purely indicative — it only reports whether the OBD coding flags are currently enabled. Some cars require all 4 parameters (<code class="obd-param">A4A_REMOTE_APPS</code>, <code class="obd-param">REMOTE_HMI</code>, <code class="obd-param">A4A</code>, <code class="obd-param">TERMINAL_UI</code>), while others work with <code class="obd-param">TERMINAL_UI</code> (HMI Terminal) alone.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Which headunits and USB sticks are supported?</summary>
+              <p>CIC Hub is strictly for classic <strong>CIC Professional</strong> headunits (it does <strong>not</strong> support CCC, NBT, or NBT EVO). Installation must be done through the <strong>glovebox USB port</strong> (not the center armrest port) using a clean <strong>FAT32 (MBR)</strong> USB flash drive (4–32 GB recommended).</p>
+            </details>
+            <details class="faq-item">
+              <summary>My car has a retrofitted CIC — which VIN should I enter?</summary>
+              <p>The license verifies the VIN stored internally inside your CIC headunit. If your retrofitted CIC was properly coded to your vehicle&rsquo;s VIN, enter your car&rsquo;s VIN. If the unit still holds a <strong>donor VIN</strong> from another vehicle, you must enter the <strong>CIC headunit&rsquo;s internal VIN</strong> rather than the chassis/registration VIN.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is it safe for my headunit — is there a risk of bricking?</summary>
+              <p>Step 1 installs the plugin into an isolated folder without modifying stock plugins, and every Flash file written to your USB stick is automatically flushed (<code>fsync</code>) and SHA-256 read-back verified. Always keep the engine running during the ~1–2 minute Flash installation. Step 2 (installing and updating apps) runs strictly on HDD with zero Flash writes.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does it work on macOS? Do I need an OBD cable?</summary>
+              <p>The CIC Hub desktop app runs on <strong>Windows 10 / 11 (64-bit)</strong> only (macOS is not supported). To enable the OBD coding flags (<code class="obd-param">A4A_REMOTE_APPS</code>, <code class="obd-param">REMOTE_HMI</code>, <code class="obd-param">A4A</code>, <code class="obd-param">TERMINAL_UI</code>) if they are not already active on your headunit, you will need your own OBD adapter/coding tool (such as BimmerCode, Carly, NCS Expert, or ProTool).</p>
+            </details>
+            <details class="faq-item">
+              <summary>Windows shows &ldquo;Windows protected your PC&rdquo; — is it safe?</summary>
+              <p>Yes. Because CIC Hub is built by an independent developer without a costly commercial EV code-signing certificate, Windows SmartScreen may display an unknown-publisher warning on first launch. Click <strong>More info &rarr; Run anyway</strong>. Every downloaded package is cryptographically verified by SHA-256 before writing to USB.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I uninstall everything and return my CIC unit to stock?</summary>
+              <p>Yes. CIC Hub includes a verified <strong>Uninstall Custom Apps</strong> USB tool that removes the entire Custom Apps plugin and <code>license.lic</code> from NOR Flash (<code>/mnt/EFS_RO/Hmi/data/ro/Plugins/CAP</code>) as well as the runtime, logs, and all installed apps from HDD (<code>/mnt/hbdebug/customapps</code>), leaving stock plugins untouched.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How many vehicles does one license cover?</summary>
+              <p>Each lifetime license (&euro;15 launch offer until Jan 1, 2027; &euro;20 regular) is signed for one (1) specific 17-character vehicle VIN (1 account = 1 VIN). You can edit your VIN inside the app before paying; once issued, the VIN is locked.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How are payments, VAT, and refunds handled?</summary>
+              <p>All payments, applicable VAT/sales tax, and invoices are processed securely by <strong>Polar.sh</strong> as Merchant of Record. Because your unique VIN-bound license (<code>license.lic</code>) is generated immediately upon payment, <strong>purchases are final and non-refundable</strong> for change of mind, missing OBD coding, or entering an incorrect VIN (except where mandatory consumer law applies or for accidental duplicate payments). <strong>Made a typo in your VIN?</strong> Email <a class="legal-link" href="mailto:tbogdane.co@gmail.com">tbogdane.co@gmail.com</a> before opening a payment dispute and we will gladly review your case. See our <a class="legal-link" href="./legal.html#refunds">Refund Policy</a> for full details.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Need help or forgot your password?</summary>
+              <p>Use <strong>Forgot password?</strong> directly inside the CIC Hub app to reset your password via email, or reach out anytime at <a class="legal-link" href="mailto:tbogdane.co@gmail.com">tbogdane.co@gmail.com</a>.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color:var(--text);">CIC Hub Ultimate · TBE Dev</strong><br />
+          Independent community infotainment software (BETA). Zero affiliation with any automotive manufacturer.<br />
+          Support: <a class="legal-link" href="mailto:tbogdane.co@gmail.com">tbogdane.co@gmail.com</a>
+        </div>
+        <div class="footer-links">
+          <a class="legal-link" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Releases</a>
+          <a class="legal-link" href="./legal.html#terms">Terms of Service</a>
+          <a class="legal-link" href="./legal.html#refunds">Refund Policy</a>
+          <a class="legal-link" href="./legal.html#privacy">Privacy (GDPR)</a>
+          <a class="legal-link" href="./legal.html#oss">Open Source</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = 'https://uuvxofdjzbltyxcyqukg.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_Y3rjPj9SvvuefxTOyYnfKQ_yQM4xLhB';
+
+      const query = new URLSearchParams(window.location.search);
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const getParam = (k) => hash.get(k) || query.get(k) || '';
+
+      const showAuthCard = (id) => {
+        document.getElementById('authStage').classList.remove('hidden');
+        document.getElementById(id).classList.remove('hidden');
+      };
+
+      const errorCode = getParam('error') || getParam('error_code');
+      const errorDesc = getParam('error_description');
+      const type = getParam('type');
+      // Read sensitive access_token STRICTLY from URL fragment (#hash), never query string, and clear URL immediately
+      const accessToken = hash.get('access_token') || '';
+      if (accessToken || hash.get('refresh_token')) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      const payment = getParam('payment');
+
+      if (errorCode || errorDesc) {
+        document.getElementById('errDesc').textContent =
+          (errorDesc || errorCode).replace(/\+/g, ' ');
+        showAuthCard('viewError');
+        return;
+      }
+
+      if (payment === 'success') {
+        showAuthCard('viewPayment');
+        return;
+      }
+
+      if (type === 'recovery' && accessToken) {
+        showAuthCard('viewRecovery');
+        const form = document.getElementById('recoveryForm');
+        const msg = document.getElementById('recoveryMsg');
+        const btn = document.getElementById('btnUpdatePass');
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          msg.classList.add('hidden');
+          const p1 = document.getElementById('newPass').value;
+          const p2 = document.getElementById('confirmPass').value;
+          if (p1.length < 8) {
+            msg.textContent = 'Password must be at least 8 characters.';
+            msg.className = 'msg';
+            return;
+          }
+          if (p1 !== p2) {
+            msg.textContent = 'Passwords do not match.';
+            msg.className = 'msg';
+            return;
+          }
+          btn.disabled = true;
+          try {
+            const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+              method: 'PUT',
+              headers: {
+                apikey: SUPABASE_KEY,
+                Authorization: `Bearer ${accessToken}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ password: p1 }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.msg || data.error_description || data.error || `HTTP ${res.status}`);
+            }
+            msg.textContent = 'Password updated. You can now sign in inside CIC Hub.';
+            msg.className = 'msg ok';
+            form.reset();
+            window.history.replaceState({}, document.title, window.location.pathname);
+          } catch (err) {
+            msg.textContent = err.message || String(err);
+            msg.className = 'msg';
+          } finally {
+            btn.disabled = false;
+          }
+        });
+        return;
+      }
+
+      if (type === 'signup' || type === 'email' || type === 'email_change' || accessToken || query.get('code')) {
+        showAuthCard('viewConfirmed');
+        window.history.replaceState({}, document.title, window.location.pathname);
+        return;
+      }
+
+      // Normal public visit: show full product landing page
+      document.getElementById('betaCorner').classList.add('hidden');
+      document.getElementById('viewLanding').classList.remove('hidden');
+    })();
+  </script>
+</body>
+</html>
