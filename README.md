@@ -14,13 +14,11 @@ Windows desktop utility & USB installer for classic **CIC** infotainment systems
 - **One-Time Flash Plugin + VIN-Bound License:** cryptographically signed (`Ed25519`) per-VIN license (`license.lic`) issued automatically upon purchase.
 - **TBE Dev Custom Apps Suite (HDD-only installs & updates — zero Flash writes after Step 1):**
   - **Live Cockpit** — live vehicle telemetry dashboard *(Working)*
-  - **Live Data Reader** — separate companion add-on for Live Cockpit tracking trip stats since engine start & daily trips *(Working)*
+  - **Live Data Reader** — companion add-on for Live Cockpit (must run in the background to supply live vehicle data for Pages 2 and 3 of Live Cockpit) *(Working)*
   - **Performance Timer** — acceleration timing & stats *(Working · Improving)*
   - **Ambient Mode** — clean ambient screen *(Working)*
   - **Error Snake** — retro arcade mini-game *(Working)*
-  - **System Information** — read-only firmware & app status *(Working)*
   - **Freedoom** — retro FPS port, open-source BSD/GPLv2 assets & engine *(Working)*
-  - **Fault Memory** — read-only fault code reader *(Work in Progress · Unavailable)*
   - **Welcome Sound** — custom startup chime *(Work in Progress · Unavailable)*
 - **Free Read-Only Compatibility Check:** available inside the desktop app after creating an account (indicative check for OBD coding flags; zero Flash writes).
 - **Clean Stock Uninstall Tool:** removes both Flash plugin/license and HDD runtime/apps completely, restoring stock behavior.
