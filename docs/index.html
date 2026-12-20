@@ -91,7 +91,7 @@
         </nav>
         <div class="nav-actions">
           <a class="btn btn-coffee btn-auto nav-cta" href="https://buymeacoffee.com/tbogdane" target="_blank" rel="noopener">Buy Me a Coffee &nearr;</a>
-          <a class="btn btn-accent btn-auto nav-cta" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download App</a>
+          <a class="btn btn-accent btn-auto nav-cta" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download App</a>
         </div>
       </div>
     </header>
@@ -105,9 +105,12 @@
             A clean Windows USB installer and custom apps suite built by an independent developer. Format FAT32 (MBR) sticks safely, install verified custom HDD apps, and keep full stock reversibility.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-accent btn-auto" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub for Windows</a>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub for Windows</a>
             <a class="btn btn-ghost btn-auto" href="#pricing">Lifetime License — &euro;15 <span class="price-strike">&euro;20</span></a>
           </div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:14px;">
+            Windows 10 / 11 (64-bit) &middot; <a class="legal-link" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Portable version, checksums &amp; all releases &nearr;</a>
+          </p>
         </div>
       </section>
 
@@ -234,7 +237,7 @@
                 <li><span class="check-mark">&check;</span><span>Complete stock <strong>Uninstall Custom Apps</strong> USB tool</span></li>
               </ul>
               <div style="padding-top:6px;">
-                <a class="btn btn-accent" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub to Get Started</a>
+                <a class="btn btn-accent" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub to Get Started</a>
                 <p style="font-size:12px;color:var(--text-muted);margin-top:10px;">
                   Checkout is started securely from inside the CIC Hub desktop app after verifying your email and 17-character VIN. Review our <a class="legal-link" href="./legal.html#terms">Terms</a> &amp; <a class="legal-link" href="./legal.html#refunds">Refund Policy</a>.
                 </p>
@@ -426,6 +429,25 @@
       // Normal public visit: show full product landing page
       document.getElementById('betaCorner').classList.add('hidden');
       document.getElementById('viewLanding').classList.remove('hidden');
+
+      // Auto-detect latest *-Setup.exe from GitHub Releases (falls back silently to /releases if none published yet)
+      fetch('https://api.github.com/repos/TBogdanE/CIC-Hub-Ultimate/releases/latest', {
+        headers: { Accept: 'application/vnd.github+json' },
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((rel) => {
+          if (!rel || !Array.isArray(rel.assets)) return;
+          const setup =
+            rel.assets.find((a) => /setup\.exe$/i.test(String(a?.name || ''))) ||
+            rel.assets.find((a) => /\.exe$/i.test(String(a?.name || '')));
+          const dlUrl = String(setup?.browser_download_url || '');
+          if (!dlUrl.startsWith('https://github.com/TBogdanE/CIC-Hub-Ultimate/releases/download/')) return;
+          document.querySelectorAll('a[data-download-exe="1"]').forEach((a) => {
+            a.setAttribute('href', dlUrl);
+            a.removeAttribute('target');
+          });
+        })
+        .catch(() => {});
     })();
   </script>
 </body>
