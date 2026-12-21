@@ -397,6 +397,23 @@ code {
   font-weight: 500;
 }
 
+.hero-beta-note {
+  max-width: 660px;
+  margin: 22px auto 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.hero-beta-note strong {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
 .section {
   padding: 46px 0;
   border-top: 1px solid var(--hairline);
