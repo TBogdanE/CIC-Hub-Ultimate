@@ -6,6 +6,9 @@ Windows desktop utility & USB installer for classic **CIC** infotainment systems
 > **Download Latest Windows App:** https://github.com/TBogdanE/CIC-Hub-Ultimate/releases  
 > **Support:** tbogdane.co@gmail.com
 
+> [!IMPORTANT]
+> **BETA Notice:** Everything in CIC Hub and all included apps is currently in **BETA** — some features and behavior may vary from vehicle to vehicle depending on CIC firmware, hardware variant, or OBD coding. Provided **"AS IS"** without warranties — see [Terms of Service & Disclaimer](https://tbogdane.github.io/CIC-Hub-Ultimate/legal.html#terms).
+
 ---
 
 ## What It Includes
@@ -27,7 +30,7 @@ Windows desktop utility & USB installer for classic **CIC** infotainment systems
 
 ## Pricing & Licensing
 
-- **One-Time Lifetime License: €15** *(launch discount from ~~€20~~ until January 1, 2027 — 1 Vehicle VIN)*
+- **One-Time Lifetime License: €15 + tax** *(launch discount from ~~€20~~ until January 1, 2027 — 1 Vehicle VIN)*
 - Ongoing updates & fixes to included apps — **free forever**.
 - Payments, VAT/sales tax, and invoices are handled securely by **Polar.sh** (Merchant of Record).
 - 1 account = 1 registered 17-character VIN.

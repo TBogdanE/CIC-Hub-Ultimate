@@ -311,14 +311,26 @@ code {
 
 .nav-brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 7px;
+  align-items: center;
+  gap: 8px;
   text-decoration: none;
   color: var(--text);
   font-family: var(--font);
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.02em;
+}
+
+.nav-logo {
+  display: block;
+  flex: 0 0 auto;
+  border-radius: 6px;
+}
+
+.brand-with-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .nav-beta {
