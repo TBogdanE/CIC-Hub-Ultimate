@@ -30,7 +30,7 @@ Windows desktop utility & USB installer for classic **CIC** infotainment systems
 
 ## Pricing & Licensing
 
-- **One-Time Lifetime License: €15 + tax** *(launch discount from ~~€20~~ until January 1, 2027 — 1 Vehicle VIN)*
+- **One-Time Lifetime License: €15 + tax** *(launch discount from ~~€20~~ until December 23, 2026, then €20 — 1 Vehicle VIN)*
 - Ongoing updates & fixes to included apps — **free forever**.
 - Payments, VAT/sales tax, and invoices are handled securely by **Polar.sh** (Merchant of Record).
 - 1 account = 1 registered 17-character VIN.
