@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CIC Hub Ultimate — Custom Apps Suite &amp; USB Installer</title>
-  <meta name="description" content="Windows desktop utility &amp; verified USB installer for classic CIC infotainment systems. Live Cockpit, Performance Timer, Ambient Mode, Error Snake, Freedoom, and clean Stock Uninstall." />
+  <meta name="description" content="Windows desktop utility &amp; verified USB installer for classic CIC infotainment systems. Live Cockpit, Sport Displays, Fault Memory, Performance Timer, Ambient Mode, games, and clean Stock Uninstall." />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="shortcut icon" href="./icon.ico" />
@@ -126,50 +126,92 @@
         <div class="container">
           <div class="section-head">
             <h2>Included Custom Apps Suite</h2>
-            <p>After a single one-time Flash plugin setup, every app installs and updates strictly on HDD — zero Flash writes and no reboot required.</p>
+            <p>After a single one-time Flash plugin setup, every app installs and updates strictly on HDD — zero Flash writes. A few apps ask for one CIC restart after installing.</p>
           </div>
           <div class="apps-banner">More apps are coming!</div>
+          <h3 class="apps-group">Beta<span>Usable, still being improved. What you see depends on your car.</span></h3>
           <div class="apps-grid">
             <article class="app-card">
               <h3>Live Cockpit</h3>
-              <p>Real-time dashboard showing live speed, RPM, coolant/oil temperatures, fuel level, and trip telemetry directly on your CIC screen.</p>
-              <div class="app-status-row"><span class="status-badge">Working</span></div>
+              <p>Speed, RPM, temperatures, fuel, range and trip data live on the CIC screen, in two looks: Standard and Sport.</p>
+              <div class="app-status-row"><span class="status-badge">Beta 1.5</span></div>
             </article>
             <article class="app-card">
-              <h3>Live Data Reader</h3>
-              <p>Companion add-on for Live Cockpit — must run in the background to supply live vehicle data for Pages 2 and 3 of Live Cockpit.</p>
-              <div class="app-status-row"><span class="status-badge">Working &middot; Live Cockpit Add-On</span></div>
+              <h3>Sport Displays</h3>
+              <p>Power, torque, boost, rail pressure and temperatures, read from the engine and shown as large dials or large values.</p>
+              <div class="app-status-row"><span class="status-badge">Beta 1.0</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Fault Memory</h3>
+              <p>Reads the fault codes of the control units and shows which are present and which are stored. It can also ask a control unit to clear them. Clearing does not repair the cause and is not confirmed in a car yet.</p>
+              <div class="app-status-row"><span class="status-badge">Beta 2.0</span></div>
+            </article>
+            <article class="app-card">
+              <h3>DPF Life</h3>
+              <p>Shows what the engine reports about its diesel particulate filter. It only reads and does not start a regeneration. The values are not confirmed in a car yet.</p>
+              <div class="app-status-row"><span class="status-badge">Beta 1.0</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Mini View</h3>
+              <p>One or two values of your choice, such as speed or coolant temperature, next to the clock of the CIC menus.</p>
+              <div class="app-status-row"><span class="status-badge">Beta 1.0 &middot; Not tested in a car yet</span></div>
             </article>
             <article class="app-card">
               <h3>Performance Timer</h3>
-              <p>Built-in acceleration timer for 0–100 km/h and split-speed runs using live vehicle telemetry.</p>
-              <div class="app-status-row"><span class="status-badge">Working &middot; Improving</span></div>
+              <p>Acceleration timer for 0–100 km/h and split-speed runs.</p>
+              <div class="app-status-row"><span class="status-badge">Beta</span></div>
             </article>
             <article class="app-card">
               <h3>Ambient Mode</h3>
-              <p>Clean, distraction-free ambient screen tailored for night driving on the CIC display.</p>
-              <div class="app-status-row"><span class="status-badge">Working</span></div>
+              <p>A calm, dark screen for night driving: the clock, with speed, RPM and temperatures.</p>
+              <div class="app-status-row"><span class="status-badge">Beta</span></div>
+            </article>
+            <article class="app-card">
+              <h3>Live Data Reader</h3>
+              <p>Add-on for Live Cockpit. Runs in the background and supplies the data for pages 2 and 3.</p>
+              <div class="app-status-row"><span class="status-badge">Beta</span></div>
+            </article>
+            <article class="app-card">
+              <h3>System Information</h3>
+              <p>Shows which CIC hardware, software and coding you have, and whether Android Auto fits it. It only reads.</p>
+              <div class="app-status-row"><span class="status-badge">Beta &middot; Not tested in a car yet</span></div>
             </article>
             <article class="app-card">
               <h3>Error Snake</h3>
-              <p>Classic retro Snake mini-game controlled via your rotary controller, complete with saved high score.</p>
-              <div class="app-status-row"><span class="status-badge">Working</span></div>
+              <p>Snake game for the rotary controller: collect trailers, dodge the warnings. The best score is saved. Only while parked.</p>
+              <div class="app-status-row"><span class="status-badge">Beta</span></div>
             </article>
             <article class="app-card">
               <h3>Freedoom</h3>
-              <p>Retro FPS port powered by Freedoom Phase 1 (BSD) and the open-source GPLv2 Doom engine.</p>
-              <div class="app-status-row"><span class="status-badge">Working</span></div>
+              <p>Retro FPS powered by Freedoom Phase 1 (BSD) and the open-source GPLv2 Doom engine. Only while parked.</p>
+              <div class="app-status-row"><span class="status-badge">Beta</span></div>
+            </article>
+          </div>
+          <h3 class="apps-group">Alpha<span>Early versions. They may not work on your car.</span></h3>
+          <div class="apps-grid">
+            <article class="app-card">
+              <h3>xDrive Switch</h3>
+              <p>Turns xDrive off, so you drive with rear-wheel drive only, and turns it back on from the CIC screen. <a class="legal-link" href="#xdrive-switch" style="text-decoration: underline">Read the warning first</a>.</p>
+              <div class="app-status-row"><span class="status-badge">Alpha &middot; Paid add-on &middot; &euro;5 + tax</span></div>
             </article>
             <article class="app-card">
-              <h3>Welcome Sound</h3>
-              <p>Plays a clean startup welcome chime automatically when your CIC unit boots.</p>
-              <div class="app-status-row"><span class="status-badge">Work in Progress &middot; Unavailable</span></div>
+              <h3>MP4 Player</h3>
+              <p>Plays videos from the USB stick or the hard disk, after you convert them on your PC with the included tool. Only while parked.</p>
+              <div class="app-status-row"><span class="status-badge">Alpha 1.0 &middot; Not tested in a car yet</span></div>
             </article>
-            <article class="app-card app-planned">
-              <h3>AWD / RWD Switch</h3>
-              <p>Planned AWD / rear-wheel-drive control utility directly from your CIC screen.</p>
-              <div class="app-status-row"><span class="status-badge">Planned</span></div>
+            <article class="app-card">
+              <h3>Fuel Log</h3>
+              <p>Keeps your refuellings and works out consumption and cost. Exports to USB.</p>
+              <div class="app-status-row"><span class="status-badge">Alpha &middot; Not tested in a car yet</span></div>
             </article>
+            <article class="app-card">
+              <h3>Driving Log</h3>
+              <p>Records your trips in the background, with speed, RPM and temperatures. Exports to USB.</p>
+              <div class="app-status-row"><span class="status-badge">Alpha &middot; Not tested in a car yet</span></div>
+            </article>
+          </div>
+          <h3 class="apps-group">Planned<span></span></h3>
+          <div class="apps-grid">
             <article class="app-card app-planned">
               <h3>Retro 32-bit Emulator</h3>
               <p>Planned 32-bit retro console emulator running natively on CIC hardware while parked.</p>
@@ -180,6 +222,34 @@
               <p>Planned classic desktop-style interface experiment for CIC displays.</p>
               <div class="app-status-row"><span class="status-badge">Planned</span></div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- xDrive Switch -->
+      <section class="section" id="xdrive-switch">
+        <div class="container">
+          <div class="section-head">
+            <h2>xDrive Switch <span class="tag-chip">ALPHA</span></h2>
+            <p>Paid add-on: &euro;5 + tax, one-time, for one vehicle VIN. You need a Custom Apps license first. Bought inside the CIC Hub app.</p>
+          </div>
+          <div class="warning-box" role="note">
+            <h3>WARNING. READ THIS FIRST</h3>
+            <p>xDrive Switch changes how your car drives. With xDrive off, only the rear wheels are driven: the car can lose grip and slide more easily, especially on wet, snowy or slippery roads. Switch only while the car is standing still. Use it only where it is legal and safe. You are always responsible for how you drive.</p>
+            <p>You use this app at your own risk. As far as the law allows, we are not responsible for any damage to the car, its parts, other property or people, or for any effect on warranty, insurance or road approval.</p>
+            <p>This app is in ALPHA: it is still being tested and may not work on your car.</p>
+          </div>
+          <div class="story-card">
+            <h3>What it does</h3>
+            <p>Turns xDrive off, so you drive with rear-wheel drive only, and turns it back on, directly from the CIC screen. No laptop needed.</p>
+            <h3>How it works</h3>
+            <p>The app does not flash, code or modify any control unit. It only sends a temporary command to the car: the same factory diagnostic command that is already built into the control unit. xDrive comes back by itself after the ignition is switched off. The car may store a fault entry saying that the clutch was switched off by diagnosis.</p>
+            <p>This is an independent app. It is not made or approved by the car manufacturer.</p>
+            <h3>Which cars</h3>
+            <p>Works: E90 with xDrive, tested on our own car. E91 and E92 use the same control units.</p>
+            <p>Should work, not confirmed in a car yet: E60, E61, E70, E71, E84, F01, F02, F06, F07, F10, F11, F12, F13, F20, F21, F25, F30, F31 with xDrive and CIC.</p>
+            <p>Does not work: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
+            <p>The app recognises your car by its control units and stays locked if it does not know them. Run the free Compatibility Check before you buy.</p>
           </div>
         </div>
       </section>
@@ -240,7 +310,7 @@
               </div>
               <ul class="check-list">
                 <li><span class="check-mark">&check;</span><span>Lifetime license in App Store</span></li>
-                <li><span class="check-mark">&check;</span><span>Full Custom Apps suite (Live Cockpit, Live Data Reader, Performance Timer, Ambient Mode, Error Snake, Freedoom, Welcome Sound &amp; upcoming apps)</span></li>
+                <li><span class="check-mark">&check;</span><span>All Beta and Alpha apps above, except the paid add-on xDrive Switch</span></li>
                 <li><span class="check-mark">&check;</span><span>Ongoing updates &amp; fixes to included apps — <strong>free forever</strong></span></li>
                 <li><span class="check-mark">&check;</span><span>Complete stock <strong>Uninstall Custom Apps</strong> USB tool</span></li>
               </ul>
