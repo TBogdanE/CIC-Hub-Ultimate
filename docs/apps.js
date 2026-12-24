@@ -1,4 +1,4 @@
-/* The details page of an app, opened by its card or by a link such as #app-live-cockpit; the AWD ON/OFF demo and its popup. */
+/* The details page of an app, opened by its card or by a link such as #app-live-cockpit; the AWD ON/OFF section and its popup. */
 (function () {
   const open = () => {
     const id = window.location.hash.slice(1);
@@ -10,7 +10,7 @@
     }
   };
 
-  document.querySelectorAll('dialog.app-dialog').forEach((d) => {
+  document.querySelectorAll('dialog').forEach((d) => {
     d.addEventListener('click', (e) => {
       if (e.target === d || e.target.closest('[data-close]')) d.close();
     });
@@ -30,15 +30,13 @@
     );
   });
 
-  document.querySelectorAll('.awd-demo').forEach((demo) => {
-    const buttons = demo.querySelectorAll('[data-set]');
-    const set = (to) => {
-      demo.dataset.awd = to;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === to)));
-    };
-    buttons.forEach((b) => b.addEventListener('click', () => set(b.dataset.set)));
-    demo.querySelectorAll('img').forEach((i) => i.addEventListener('click', () => set(demo.dataset.awd === 'on' ? 'off' : 'on')));
-  });
+  const awd = document.getElementById('awd');
+  awd.querySelectorAll('[data-set]').forEach((b) =>
+    b.addEventListener('click', () => {
+      awd.dataset.awd = b.dataset.set;
+      awd.querySelectorAll('[data-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    })
+  );
 
   window.addEventListener('hashchange', open);
   open();
@@ -56,7 +54,10 @@
   if (popup && !window.location.hash && !document.getElementById('viewLanding').classList.contains('hidden') && !store((l) => l.getItem(SEEN))) {
     setTimeout(() => {
       if (document.querySelector('dialog[open]') || window.location.hash) return;
+      popup.querySelector('.awd-popup-car').prepend(awd.querySelector('.awd-car').cloneNode(true));
       popup.showModal();
+      const turn = setInterval(() => (popup.dataset.awd = popup.dataset.awd === 'on' ? 'off' : 'on'), 2600);
+      popup.addEventListener('close', () => clearInterval(turn));
       store((l) => l.setItem(SEEN, '1'));
     }, 1200);
   }

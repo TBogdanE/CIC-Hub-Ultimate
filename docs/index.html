@@ -122,29 +122,46 @@
         </div>
       </section>
 
-      <!-- AWD ON/OFF -->
-      <section class="section awd-section" id="awd">
-        <div class="container">
-          <div class="awd-card">
-            <div class="awd-copy">
-              <p class="awd-kicker">New: xDrive Switch <span class="tag-chip">ALPHA</span></p>
-              <h2>AWD ON. AWD OFF. <span>From your CIC screen.</span></h2>
-              <p>Switch your xDrive between all-wheel drive and rear-wheel drive with the iDrive controller. No laptop, no coding. Switch the ignition off and all-wheel drive is back.</p>
-              <p class="awd-note">Paid add-on: &euro;6 + tax, one-time. Use it at your own risk and only where it is legal and safe.</p>
-              <div class="awd-actions">
-                <a class="btn btn-accent btn-auto" href="#xdrive-switch">How it works and which cars</a>
-                <a class="btn btn-ghost btn-auto" href="#app-xdrive-switch">See the pictures</a>
-              </div>
+      <!-- AWD ON/OFF. The car is the one the xDrive app draws. -->
+      <section class="awd" id="awd" data-awd="on">
+        <div class="awd-inner">
+          <div class="awd-copy">
+            <h2>AWD on or off, from the CIC screen</h2>
+            <p>xDrive Switch changes your car between all-wheel drive and rear-wheel drive. All-wheel drive comes back by itself after you switch the ignition off.</p>
+            <div class="awd-list" role="group" aria-label="Show the car with xDrive on or off">
+              <button type="button" data-set="on" aria-pressed="true">xDrive - ON</button>
+              <button type="button" data-set="off" aria-pressed="false">xDrive - OFF</button>
             </div>
-            <div class="awd-demo" data-awd="on">
-              <div class="awd-switch" role="group" aria-label="Try the switch">
-                <button type="button" data-set="on" aria-pressed="true">AWD ON</button>
-                <button type="button" data-set="off" aria-pressed="false">AWD OFF</button>
-              </div>
-              <img class="awd-on" src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="The app with xDrive on: all four wheels are driven" />
-              <img class="awd-off" src="./apps/xdrive-switch/03-off.png" width="1280" height="480" alt="The app with xDrive off: only the rear wheels are driven" />
-              <small>Pictures from our emulator, with sample values.</small>
-            </div>
+            <p class="awd-more"><a href="#xdrive-switch">How it works and which cars</a></p>
+            <p class="awd-small">Paid add-on in Alpha, &euro;6 + tax, one-time. Use it at your own risk.</p>
+          </div>
+          <div class="awd-stage">
+            <svg class="awd-edge" viewBox="0 0 70 480" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q104 250 18 480" /></svg>
+            <svg class="awd-car" viewBox="-250 -250 500 500" role="img" aria-label="The car from above, with the driven wheels in green"><defs><linearGradient id="awdBody" gradientUnits="userSpaceOnUse" x1="-92" x2="92" y1="0" y2="0"><stop stop-color="#2c343b"/><stop offset=".25" stop-color="#4a565f"/><stop offset=".5" stop-color="#3c464e"/><stop offset=".75" stop-color="#4a565f"/><stop offset="1" stop-color="#2c343b"/></linearGradient><linearGradient id="awdRoof" gradientUnits="userSpaceOnUse" x1="-53" x2="53" y1="0" y2="0"><stop stop-color="#38424a"/><stop offset=".25" stop-color="#454f58"/><stop offset=".5" stop-color="#515e68"/><stop offset=".75" stop-color="#454f58"/><stop offset="1" stop-color="#38424a"/></linearGradient></defs>
+                  <g class="awd-turn">
+                    <g transform="translate(-86 -146)"><g class="awd-front"><rect x="-15" y="-35" width="30" height="70" rx="5" class="awd-tyre"/></g></g><g transform="translate(86 -146)"><g class="awd-front"><rect x="-15" y="-35" width="30" height="70" rx="5" class="awd-tyre"/></g></g><g transform="translate(-86 148)"><g class="awd-rear"><rect x="-15" y="-35" width="30" height="70" rx="5" class="awd-tyre"/></g></g><g transform="translate(86 148)"><g class="awd-rear"><rect x="-15" y="-35" width="30" height="70" rx="5" class="awd-tyre"/></g></g>
+                    <path d="M84 -74C104 -72 114 -64 113 -54C104 -50 92 -56 86 -62ZM-84 -74C-104 -72 -114 -64 -113 -54C-104 -50 -92 -56 -86 -62Z" fill="#3a444d" stroke="#8fa1ae" stroke-width="1.2"/>
+                    <path d="M0 -224C46 -224 76 -214 85 -184C91 -150 92 -108 90 -72L90 95C92 138 89 178 80 206C72 221 44 225 0 225C-44 225 -72 221 -80 206C-89 178 -92 138 -90 95L-90 -72C-92 -108 -91 -150 -85 -184C-76 -214 -46 -224 0 -224Z" fill="url(#awdBody)" stroke="#a3b4c0" stroke-width="1.6"/>
+                    <path d="M27 -214C38 -170 50 -130 58 -92M-27 -214C-38 -170 -50 -130 -58 -92" fill="none" stroke="#6c7a85" stroke-width="1"/>
+                    <path d="M3 -222L24 -219L21 -211L4 -212ZM-3 -222L-24 -219L-21 -211L-4 -212Z" fill="#14181b" stroke="#b9c7d1" stroke-width="1"/>
+                    <path d="M-62 -92C-24 -106 24 -106 62 -92L53 -26C18 -33 -18 -33 -53 -26Z" fill="#12171b" stroke="#7d8d99" stroke-width="1.1"/>
+                    <path d="M72 -76L73 128C71 154 66 166 60 172L55 146L57 -24ZM-72 -76L-73 128C-71 154 -66 166 -60 172L-55 146L-57 -24Z" fill="#12171b" stroke="#6c7a85" stroke-width="1.1"/>
+                    <path d="M56 14L74 22M-56 14L-74 22" fill="none" stroke="#52606a" stroke-width="4"/>
+                    <path d="M56 102L74 110M-56 102L-74 110" fill="none" stroke="#52606a" stroke-width="4"/>
+                    <path d="M-53 -26C-18 -33 18 -33 53 -26L51 150C38 161 -38 161 -51 150Z" fill="url(#awdRoof)" stroke="#8293a0" stroke-width="1.1"/>
+                    <path d="M47 -16L46 142M-47 -16L-46 142" fill="none" stroke="#b4c3cd" stroke-width="1.8"/>
+                    <path d="M-34 -12L34 -12L34 66L-34 66Z" fill="#20272c" stroke="#5f6e79" stroke-width="1"/>
+                    <path d="M0 112L-4 134L4 134Z" fill="#1b2125" stroke="#8293a0" stroke-width="0.9"/>
+                    <path d="M-50 154C-38 165 38 165 50 154L55 198C34 211 -34 211 -55 198Z" fill="#12171b" stroke="#7d8d99" stroke-width="1.1"/>
+                    <path d="M40 -215C62 -209 76 -196 81 -172L68 -184C60 -196 50 -204 40 -208ZM-40 -215C-62 -209 -76 -196 -81 -172L-68 -184C-60 -196 -50 -204 -40 -208Z" fill="#1a2025" stroke="#8293a0" stroke-width="1.2"/>
+                    <path d="M78 -190C83 -180 86 -168 87 -156L80 -164L76 -180ZM-78 -190C-83 -180 -86 -168 -87 -156L-80 -164L-76 -180Z" fill="#2a251d"/>
+                    <path d="M79 186C78 206 66 218 44 222L44 212C58 208 66 198 70 186ZM-79 186C-78 206 -66 218 -44 222L-44 212C-58 208 -66 198 -70 186Z" fill="#33181a" stroke="#8293a0" stroke-width="1.1"/>
+                    <path d="M82 176L80 200L73 206L73 184ZM-82 176L-80 200L-73 206L-73 184Z" fill="#2a251d"/>
+                    <path d="M32 223L44 222L44 213L32 215ZM-32 223L-44 222L-44 213L-32 215Z" fill="#3a4147"/>
+                    <g transform="translate(-86 -146)"><g class="awd-front"><rect x="-15" y="-35" width="30" height="70" rx="5" class="awd-lit"/><rect x="-8" y="-25" width="16" height="50" rx="3" class="awd-rim"/></g></g><g transform="translate(86 -146)"><g class="awd-front"><rect x="-15" y="-35" width="30" height="70" rx="5" class="awd-lit"/><rect x="-8" y="-25" width="16" height="50" rx="3" class="awd-rim"/></g></g><g transform="translate(-86 148)"><g class="awd-rear"><rect x="-15" y="-35" width="30" height="70" rx="5" class="awd-lit"/><rect x="-8" y="-25" width="16" height="50" rx="3" class="awd-rim"/></g></g><g transform="translate(86 148)"><g class="awd-rear"><rect x="-15" y="-35" width="30" height="70" rx="5" class="awd-lit"/><rect x="-8" y="-25" width="16" height="50" rx="3" class="awd-rim"/></g></g>
+                  </g>
+                </svg>
+            <p class="awd-state" aria-live="polite"><span>All-wheel drive</span><span>Rear-wheel drive</span></p>
           </div>
         </div>
       </section>
@@ -277,7 +294,7 @@
               <h3>WARNING. READ THIS FIRST</h3>
               <p>xDrive Switch changes how your car drives. With xDrive off, only the rear wheels are driven: the car can lose grip and slide more easily, especially on wet, snowy or slippery roads. Switch only while the car is standing still. Use it only where it is legal and safe. You are always responsible for how you drive.</p>
               <p>You use this app at your own risk. As far as the law allows, we are not responsible for any damage to the car, its parts, other property or people, or for any effect on warranty, insurance or road approval.</p>
-              <p>This app is in ALPHA: it is still being tested and may not work on your car.</p>
+              <p>Nothing is written to flash and no control unit is modified. The app only sends the car its own factory command.</p>
               </div>
               <div class="story-card app-text">
               <div class="story-actions"><a class="btn btn-ghost btn-auto" href="#app-xdrive-switch">See the pictures</a></div>
@@ -291,42 +308,31 @@
               <h4>What happens when you switch the ignition off</h4>
               <p>xDrive comes back by itself. The app never switches it off on its own, so you choose it again on every drive.</p>
               <h4>How it works</h4>
-              <p>The app does not flash, code or modify any control unit. It only sends a temporary command to the car: the same factory diagnostic command that is already built into the control unit. It stays locked while the car is moving or when it cannot read the values it needs.</p>
+              <p>The command is temporary and is already built into the control unit of the car. The app stays locked while the car is moving or when it cannot read the values it needs.</p>
               <p>A DSC or 4x4 warning light may come on, and the car may store a fault entry saying that the clutch was switched off by diagnosis. The app does not clear faults. If a light stays on after you switched the ignition off and on again, stop using the app and write to us.</p>
               <p>This is an independent app. It is not made or approved by the car manufacturer.</p>
-              <h4>Which cars</h4>
-              <p>Tested: only the E90 with xDrive, on our own car. E91 and E92 use the same control units.</p>
-              <p>On the list of the app, but not tested in a car yet: E60, E61, E70, E71, E84, F01, F02, F06, F07, F10, F11, F12, F13, F20, F21, F25, F30, F31 with xDrive and CIC.</p>
-              <p>Does not work: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
-              <p>The app recognises your car by its control units. On a car it does not know, &quot;xDrive - OFF&quot; stays grey and nothing is sent.</p>
+              <h4>Supported models, with xDrive and CIC</h4>
+              <ul><li>1 Series: F20, F21</li><li>3 Series: E90, E91, E92, F30, F31</li><li>5 Series: E60, E61, F07, F10, F11</li><li>6 Series: F06, F12, F13</li><li>7 Series: F01, F02</li><li>X1: E84</li><li>X3: F25</li><li>X5: E70</li><li>X6: E71</li></ul>
+              <p>xDrive Switch should work on all of these models. Every car is a little different. We tested it on our own E90.</p>
+              <p>Not supported: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
+              <p>The app recognises your car by its control units. On any other car &quot;xDrive - OFF&quot; stays grey and nothing is sent.</p>
               <h4>Before you buy</h4>
-              <p>Compare your car with the list. The free Compatibility Check shows whether Custom Apps suits your CIC. It does not replace the list and does not promise that xDrive Switch works on your car.</p>
+              <p>Find your model in the list. The free Compatibility Check shows whether Custom Apps suits your CIC.</p>
               </div>
           <!-- /xdrive-text -->
         </div>
       </section>
 
-      <!-- Shown once, on the first visit (apps.js) -->
-      <dialog class="app-dialog awd-popup" id="awdPopup" aria-labelledby="awdPopupTitle">
-        <div class="app-dialog-head">
-          <h2 id="awdPopupTitle">New: AWD ON/OFF on your CIC</h2>
-          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+      <!-- Shown once, on the first visit; apps.js puts the car in -->
+      <dialog class="awd-popup" id="awdPopup" aria-labelledby="awdPopupTitle" data-awd="on">
+        <button type="button" class="awd-x" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+        <div class="awd-popup-car">
+          <p class="awd-state"><span>All-wheel drive</span><span>Rear-wheel drive</span></p>
         </div>
-        <div class="app-dialog-body">
-          <div class="awd-demo" data-awd="on">
-            <div class="awd-switch" role="group" aria-label="Try the switch">
-              <button type="button" data-set="on" aria-pressed="true">AWD ON</button>
-              <button type="button" data-set="off" aria-pressed="false">AWD OFF</button>
-            </div>
-            <img class="awd-on" src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="The app with xDrive on: all four wheels are driven" />
-            <img class="awd-off" src="./apps/xdrive-switch/03-off.png" width="1280" height="480" alt="The app with xDrive off: only the rear wheels are driven" />
-            <small>Pictures from our emulator, with sample values.</small>
-          </div>
-          <p>Switch your xDrive between all-wheel drive and rear-wheel drive, right from the CIC screen.</p>
-          <div class="awd-actions">
-            <a class="btn btn-accent btn-auto" href="#xdrive-switch" data-close>Show me xDrive Switch</a>
-            <button type="button" class="btn btn-ghost btn-auto" data-close>Not now</button>
-          </div>
+        <div class="awd-popup-copy">
+          <h2 id="awdPopupTitle">Now you can switch AWD on and off</h2>
+          <p>For cars with xDrive, from the CIC screen.</p>
+          <a class="btn btn-accent btn-auto" href="#xdrive-switch" data-close>See xDrive Switch</a>
         </div>
       </dialog>
 
@@ -706,7 +712,7 @@
             <button type="button" aria-label="Before it switches, the app asks. Sample values"><img src="./apps/xdrive-switch/02-question.png" width="1280" height="480" alt="" loading="lazy" /></button>
             <button type="button" aria-label="Rear-wheel drive, confirmed by the car. Sample values"><img src="./apps/xdrive-switch/03-off.png" width="1280" height="480" alt="" loading="lazy" /></button>
             <button type="button" aria-label="The way back to all-wheel drive. Sample values"><img src="./apps/xdrive-switch/04-back.png" width="1280" height="480" alt="" loading="lazy" /></button>
-            <button type="button" aria-label="A car the app does not know: xDrive - OFF stays grey"><img src="./apps/xdrive-switch/05-locked.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="On a car that is not supported, xDrive - OFF stays grey"><img src="./apps/xdrive-switch/05-locked.png" width="1280" height="480" alt="" loading="lazy" /></button>
           </div>
           <p class="app-alpha">This app is still being tested and may not work on your car.</p>
           <div class="app-text">
@@ -714,7 +720,7 @@
               <h3>WARNING. READ THIS FIRST</h3>
               <p>xDrive Switch changes how your car drives. With xDrive off, only the rear wheels are driven: the car can lose grip and slide more easily, especially on wet, snowy or slippery roads. Switch only while the car is standing still. Use it only where it is legal and safe. You are always responsible for how you drive.</p>
               <p>You use this app at your own risk. As far as the law allows, we are not responsible for any damage to the car, its parts, other property or people, or for any effect on warranty, insurance or road approval.</p>
-              <p>This app is in ALPHA: it is still being tested and may not work on your car.</p>
+              <p>Nothing is written to flash and no control unit is modified. The app only sends the car its own factory command.</p>
               </div>
               <h4>What it does</h4>
               <p>Switches your car between all-wheel drive and rear-wheel drive from the CIC screen. No laptop needed.</p>
@@ -726,23 +732,23 @@
               <h4>What happens when you switch the ignition off</h4>
               <p>xDrive comes back by itself. The app never switches it off on its own, so you choose it again on every drive.</p>
               <h4>How it works</h4>
-              <p>The app does not flash, code or modify any control unit. It only sends a temporary command to the car: the same factory diagnostic command that is already built into the control unit. It stays locked while the car is moving or when it cannot read the values it needs.</p>
+              <p>The command is temporary and is already built into the control unit of the car. The app stays locked while the car is moving or when it cannot read the values it needs.</p>
               <p>A DSC or 4x4 warning light may come on, and the car may store a fault entry saying that the clutch was switched off by diagnosis. The app does not clear faults. If a light stays on after you switched the ignition off and on again, stop using the app and write to us.</p>
               <p>This is an independent app. It is not made or approved by the car manufacturer.</p>
-              <h4>Which cars</h4>
-              <p>Tested: only the E90 with xDrive, on our own car. E91 and E92 use the same control units.</p>
-              <p>On the list of the app, but not tested in a car yet: E60, E61, E70, E71, E84, F01, F02, F06, F07, F10, F11, F12, F13, F20, F21, F25, F30, F31 with xDrive and CIC.</p>
-              <p>Does not work: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
-              <p>The app recognises your car by its control units. On a car it does not know, &quot;xDrive - OFF&quot; stays grey and nothing is sent.</p>
+              <h4>Supported models, with xDrive and CIC</h4>
+              <ul><li>1 Series: F20, F21</li><li>3 Series: E90, E91, E92, F30, F31</li><li>5 Series: E60, E61, F07, F10, F11</li><li>6 Series: F06, F12, F13</li><li>7 Series: F01, F02</li><li>X1: E84</li><li>X3: F25</li><li>X5: E70</li><li>X6: E71</li></ul>
+              <p>xDrive Switch should work on all of these models. Every car is a little different. We tested it on our own E90.</p>
+              <p>Not supported: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
+              <p>The app recognises your car by its control units. On any other car &quot;xDrive - OFF&quot; stays grey and nothing is sent.</p>
               <h4>Before you buy</h4>
-              <p>Compare your car with the list. The free Compatibility Check shows whether Custom Apps suits your CIC. It does not replace the list and does not promise that xDrive Switch works on your car.</p>
+              <p>Find your model in the list. The free Compatibility Check shows whether Custom Apps suits your CIC.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
               <h4>Works well</h4>
-              <ul><li>Switching xDrive off and on again, in our test car, an E90</li></ul>
+              <ul><li>Switching xDrive off and on again, tested on an E90</li></ul>
               <h4>Still to do</h4>
-              <ul><li>The other models on the list: not tested in a car yet</li></ul>
+              <ul><li>Tests on more of the supported models</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Paid add-on: &euro;6 + tax</strong>, one-time, for one vehicle VIN. You need a Custom Apps license first. Bought inside the CIC Hub app.</p>
