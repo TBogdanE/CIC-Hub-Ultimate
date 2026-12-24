@@ -240,7 +240,7 @@
             <article class="app-card app-open">
               <div class="app-cover app-cover-none" aria-hidden="true">Freedoom</div>
               <h3><a href="#app-freedoom">Freedoom</a></h3>
-              <p>Free retro FPS (Freedoom Phase 1, BSD license), playable with the rotary controller while parked.</p>
+              <p>Free retro shooter, played with the controller while parked.</p>
               <div class="app-status-row"><span class="status-badge">Beta</span></div>
             </article>
           </div>
@@ -292,20 +292,17 @@
           <!-- xdrive-text: written by tools/build-apps.mjs -->
               <div class="warning-box" role="note">
               <h3>WARNING. READ THIS FIRST</h3>
-              <p>xDrive Switch changes how your car drives. With xDrive off, only the rear wheels are driven: the car can lose grip and slide more easily, especially on wet, snowy or slippery roads. Switch only while the car is standing still. Use it only where it is legal and safe. You are always responsible for how you drive.</p>
-              <p>You use this app at your own risk. As far as the law allows, we are not responsible for any damage to the car, its parts, other property or people, or for any effect on warranty, insurance or road approval.</p>
+              <p>With xDrive off, only the rear wheels are driven and the car can slide more easily, especially on wet or snowy roads. Use it only where it is legal and safe.</p>
+              <p>You use this app at your own risk. As far as the law allows, we are not responsible for damage to the car, its parts, other property or people, or for effects on warranty, insurance or road approval.</p>
               <p>Nothing is written to flash and no control unit is modified. The app only sends the car its own factory command.</p>
               </div>
               <div class="story-card app-text">
               <h4>What it does</h4>
               <p>Switches your car between all-wheel drive and rear-wheel drive from the CIC screen. No laptop needed.</p>
-              <p>xDrive - ON is all-wheel drive (AWD): the engine can drive all four wheels. This is the normal state of the car.</p>
-              <p>xDrive - OFF is rear-wheel drive (RWD): the clutch in the transfer case stays open, so only the rear wheels are driven.</p>
-              <h4>Supported models, with xDrive and CIC</h4>
+              <h4>Supported models</h4>
               <ul><li>1 Series: F20, F21</li><li>3 Series: E90, E91, E92, F30, F31</li><li>5 Series: E60, E61, F07, F10, F11</li><li>6 Series: F06, F12, F13</li><li>7 Series: F01, F02</li><li>X1: E84</li><li>X3: F25</li><li>X5: E70</li><li>X6: E71</li></ul>
-              <p>xDrive Switch should work on all of these models. Every car is a little different. We tested it on our own E90.</p>
+              <p>With xDrive and CIC, it should work on all of these models, but every car is a little different. We tested it on our own E90.</p>
               <p>Not supported: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
-              <p>The app recognises your car by its control units. On any other car &quot;xDrive - OFF&quot; stays grey and nothing is sent.</p>
               <div class="story-actions"><a class="btn btn-accent btn-auto" href="#app-xdrive-switch">Pictures and how to switch</a></div>
               </div>
           <!-- /xdrive-text -->
@@ -347,19 +344,14 @@
             <button type="button" aria-label="Choose the values you want to see"><img src="./apps/live-cockpit/04-values.png" width="1280" height="480" alt="" loading="lazy" /></button>
           </div>
           <div class="app-text">
-              <p>Full screen driving data with two looks, Standard and Sport: speed, RPM, coolant, oil and outside temperature, battery, fuel and range. The car is shown from above with its lights and doors, and a Trip page keeps consumption, average speed and the warm-up of the engine.</p>
-              <p>Pages 2 and 3 need the Live Data Reader app installed as well.</p>
-              <p>The available values depend on the car. If something is missing or wrong on yours, tell us in the Feedback section of the CIC Hub app which car you have and what you see.</p>
-              <p>After you install it, restart the CIC.</p>
-              <p>The optional xDrive view shows how the torque is shared between the axles. If the car does not give the real value, the app shows an estimate and marks it &quot;estimated&quot;.</p>
+              <p>Your driving data on the full screen, in two looks: Standard and Sport. You see speed, RPM, temperatures, battery, fuel and range, and your car from above with its lights and doors. The Trip page shows consumption and average speed.</p>
+              <p>The xDrive view shows how the torque is shared between the axles. If the car does not give the real value, it is marked &quot;estimated&quot;.</p>
+              <p>Pages 2 and 3 also need the Live Data Reader app. Some cars show fewer values. If one is wrong on yours, tell us in Issues in the CIC Hub app.</p>
+              <p>Restart the CIC after you install it.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <ul><li>Torque and power, with coolant and oil temperature read from the engine</li><li>Gear, and the music that is playing at the bottom of the screen</li><li>xDrive view: torque read from the transfer case where the car gives it, otherwise marked &quot;estimated&quot;</li><li>Speed from the DSC unit, with other sources as fallback</li><li>Options &gt; Data sources: choose where a value comes from</li></ul>
-              <h4>Works well</h4>
-              <ul><li>The speed, the values and the real xDrive torque split, in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Gear and music line: checked only in the emulator so far</li></ul>
+              <ul><li>Torque and power</li><li>xDrive view</li><li>Gear and the music that is playing</li><li>Works in our test car, an E90</li><li>Still to do: a test in the car of the gear and music</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -385,17 +377,13 @@
             <button type="button" aria-label="Second page: turn the knob to change. Sample values"><img src="./apps/sport-displays/01-values.png" width="1280" height="480" alt="" loading="lazy" /></button>
           </div>
           <div class="app-text">
-              <p>Two large dials for power and torque, with smaller values below them: boost, rail pressure, oil, coolant and intake air temperature, air pressure. Turn the controller to make the dials smaller and the values bigger, with a bar for the engine speed and the gear.</p>
-              <p>In Options you choose the values and the end of the scales (maximum power, torque and rpm). This only changes the drawing.</p>
-              <p>After you install it, restart the CIC.</p>
-              <p>Which values are shown depends on the car. If the app does not know your engine it says so. It only reads, it does not change anything on the car.</p>
+              <p>Two large dials for power and torque, with boost, temperatures and pressures below them. Turn the controller for smaller dials and bigger values, with engine speed and gear.</p>
+              <p>In Options you choose the values and the end of the scales. It only reads. Some cars show fewer values, and the app tells you if it does not know your engine.</p>
+              <p>Restart the CIC after you install it.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <h4>Works well</h4>
-              <ul><li>Power, torque and the other values, in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>The movement of the dials is not smooth yet, it still lags. The fix comes with the next update</li></ul>
+              <ul><li>First version</li><li>Works in our test car, an E90</li><li>Still to do: the dials lag. The fix comes with the next update</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -417,18 +405,13 @@
             <figcaption>Control units and their faults, with sample faults</figcaption>
           </figure>
           <div class="app-text">
-              <p>Lists the control units that answer on the left and their stored faults on the right. Many codes have a short text, the others show only the number.</p>
-              <p>How to use it: switch on the ignition, open the app and wait about a minute until everything is read.</p>
-              <p>The faults of one unit or of all units can be cleared. Clear only while the car is standing still, with the ignition on and the engine off. Clearing a code does not repair the fault, and it comes back if the cause is still there. Write the codes down first.</p>
-              <p>Which units answer depends on the car.</p>
+              <p>Shows the control units of your car and their stored faults. Many faults have a short text, the others show only the code.</p>
+              <p>Switch on the ignition, open the app and wait about a minute.</p>
+              <p>You can clear the faults of one unit or of all units. Do it only while standing still, with the ignition on and the engine off, and write the codes down first. Clearing does not repair the fault. Which units answer depends on the car.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <ul><li>New pages: control units on the left, their faults on the right</li><li>Texts for common faults</li><li>Clear the faults of one unit or of all units</li><li>New way to reach the control units, for E and F series</li></ul>
-              <h4>Works well</h4>
-              <ul><li>Reading and clearing faults, in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Other cars: not confirmed yet</li><li>More fault texts: some codes show only the number</li></ul>
+              <ul><li>New pages, with texts for common faults</li><li>Clear the faults of one unit or of all units</li><li>Works in our test car, an E90</li><li>Still to do: more fault texts and tests on other cars</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -450,17 +433,12 @@
             <figcaption>The filter as the engine reports it, with sample values</figcaption>
           </figure>
           <div class="app-text">
-              <p>Shows what the engine knows about the diesel particulate filter: soot load, oil ash, exhaust temperature, differential pressure, whether a regeneration is requested or running, the distance since the last one and how much filter life is left.</p>
-              <p>How to use it: switch on the ignition, open the app and wait until the engine answers. It only reads, it cannot start or stop a regeneration.</p>
-              <p>For diesel engines only. An engine the app does not know shows &quot;This engine is not supported&quot;. If the engine gives no filter values, the app says &quot;No DPF data from the engine&quot;.</p>
-              <p>Which values are shown depends on the car.</p>
+              <p>For diesel cars. Shows the soot and ash in the particulate filter, the exhaust temperature, the distance since the last regeneration and how much filter life is left. You also see when a regeneration is running.</p>
+              <p>Switch on the ignition, open the app and wait for the values. It only reads, it cannot start a regeneration. Some engines give fewer values or none.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <h4>Works well</h4>
-              <ul><li>The app opens and runs in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Filter values: not confirmed yet, our test car has no particulate filter</li></ul>
+              <ul><li>First version</li><li>Still to do: a test on a car with a particulate filter</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -486,17 +464,13 @@
             <button type="button" aria-label="Choose the two values"><img src="./apps/mini-view/01-settings.png" width="1280" height="480" alt="" loading="lazy" /></button>
           </div>
           <div class="app-text">
-              <p>Shows one or two values next to the clock while you use the normal menus. Choose from coolant, oil, boost, engine speed, speed, power, torque, outside temperature, range and fuel.</p>
-              <p>How to use it: open the app, choose First value and Second value, then tick &quot;Show by the clock&quot;. The values appear after you close the app, and again after every start of the CIC. Untick it to remove them.</p>
-              <p>After you install it, restart the CIC.</p>
-              <p>Which values are shown depends on the car.</p>
+              <p>Shows one or two values next to the clock while you use the normal menus: temperatures, boost, speed, RPM, power, torque, range or fuel.</p>
+              <p>Choose the two values, tick &quot;Show by the clock&quot; and close the app. The values come back after every start of the CIC. Some cars have fewer values.</p>
+              <p>Restart the CIC after you install it.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <h4>Works well</h4>
-              <ul><li>The values next to the clock, in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Other cars: not confirmed yet</li></ul>
+              <ul><li>First version</li><li>Works in our test car, an E90</li><li>Still to do: tests on other cars</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -522,19 +496,14 @@
             <button type="button" aria-label="During a run, sample drive"><img src="./apps/perf-timer/01-running.png" width="1280" height="480" alt="" loading="lazy" /></button>
           </div>
           <div class="app-text">
-              <p>Measures acceleration (0-50, 0-100, 0-150, 0-200 km/h), rolling runs such as 50-100, 80-120 and 100-200 km/h, 1/8 and 1/4 mile, and braking from 100 km/h. The best results are kept.</p>
-              <p>There are two styles, chosen in Options. Classic is the default. Modern measures all ranges at once and has a graph and a history of the last 60 runs.</p>
-              <p>The times come from the speed the car sends. Which values are shown depends on the car.</p>
-              <p>After you install it, restart the CIC.</p>
-              <p>Use it only where it is legal and safe.</p>
+              <p>Measures 0-50, 0-100, 0-150 and 0-200 km/h, rolling runs such as 80-120, 1/8 and 1/4 mile, and braking from 100 km/h. Your best results are saved.</p>
+              <p>Choose the Modern style in Options to measure everything at once, with a graph and your last 60 runs.</p>
+              <p>The times use the speed that the car reports. Use it only where it is legal and safe.</p>
+              <p>Restart the CIC after you install it.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <ul><li>Options &gt; Modern: all ranges measured at once, with graph and history</li><li>Brake bar works without a brake pressure signal</li><li>Speed from the DSC unit, with other sources as fallback</li><li>Options &gt; Data sources and Collect logs</li></ul>
-              <h4>Works well</h4>
-              <ul><li>The app runs in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>The times have not been compared with a GPS timer</li></ul>
+              <ul><li>New Modern style with graph and history</li><li>Works in our test car, an E90</li><li>Still to do: compare the times with a GPS timer</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -561,17 +530,13 @@
             <button type="button" aria-label="Top bar"><img src="./apps/ambient/02-bar.png" width="1280" height="480" alt="" loading="lazy" /></button>
           </div>
           <div class="app-text">
-              <p>A dark, calm screen for the CIC: the clock in the middle, and speed, RPM, coolant and outside temperature below it. There is also a thin bar for the top of the screen with the same values.</p>
-              <p>After you install it, restart the CIC.</p>
-              <p>Turn the controller or press a key to close it. Which values are shown depends on the car.</p>
+              <p>A dark, calm screen with a large clock. Below it you see speed, RPM, coolant and outside temperature. A thin bar with the same values can stay at the top of the screen.</p>
+              <p>Turn the controller or press a key to close it. Some cars show fewer values.</p>
+              <p>Restart the CIC after you install it.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <ul><li>Speed from the DSC unit, with other sources as fallback</li></ul>
-              <h4>Works well</h4>
-              <ul><li>The app runs in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Other cars may show fewer values</li></ul>
+              <ul><li>More reliable speed reading</li><li>Works in our test car, an E90</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -593,7 +558,8 @@
             <figcaption>Status page</figcaption>
           </figure>
           <div class="app-text">
-              <p>Runs in the background and reads live vehicle data for pages 2 and 3 of Live Cockpit. It only reads, it does not change anything on the car. Open it once and check that the status is On.</p>
+              <p>Gives Live Cockpit the data for its pages 2 and 3. It works in the background and only reads.</p>
+              <p>Open it once and check that the status is On.</p>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -615,16 +581,12 @@
             <figcaption>An example unit. Yours shows its own data</figcaption>
           </figure>
           <div class="app-text">
-              <p>One page with the type of the CIC, its software and HMI build, the video processor image, a connected USB stick, an installed Android Auto plugin and four coding values. It also tells whether this CIC suits Android Auto.</p>
-              <p>Open it from Custom Apps, there is nothing to set. It only reads, it does not change the coding.</p>
-              <p>If your software is not known to the app, the coding rows show &quot;--&quot;. A phone on the USB port is not shown, only a stick.</p>
+              <p>Shows which CIC and which software your car has, and how it is coded. It also tells you whether your CIC suits Android Auto.</p>
+              <p>There is nothing to set, and it only reads. If the app does not know your software version, the coding shows &quot;--&quot;.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <h4>Works well</h4>
-              <ul><li>The page opens and shows its data, in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Software versions the app does not know: the coding rows show &quot;--&quot;</li></ul>
+              <ul><li>First version</li><li>Works in our test car, an E90</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -646,17 +608,14 @@
             <figcaption>Three trailers collected, warnings on the road</figcaption>
           </figure>
           <div class="app-text">
-              <p>A Snake game played with the controller. Tilt or turn it to steer. Collect the green marks to add trailers and stay away from the warning lights, they take a trailer away. From the fourth pickup there can be oil on the road, which makes the train slide. The best score is saved. Play only while parked.</p>
-              <p>There is no sound in the car yet, although the first page has a row for it.</p>
-              <p>After you install it, restart the CIC.</p>
+              <p>A Snake game for the controller. Tilt or turn it to steer. Collect the green marks to add trailers and avoid the warning lights and the oil on the road. Your best score is saved.</p>
+              <p>There is no sound in the car yet.</p>
+              <p>Play only while parked.</p>
+              <p>Restart the CIC after you install it.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <ul><li>Lamps on the car: indicators, brake lights, a flash of the headlights for a pickup</li><li>Oil on the road</li></ul>
-              <h4>Works well</h4>
-              <ul><li>The game, in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Sound: nothing was heard in our test car. The fix comes with a later update</li></ul>
+              <ul><li>The lights of the car flash while you play</li><li>Oil on the road</li><li>Still to do: sound</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -674,7 +633,8 @@
         </div>
         <div class="app-dialog-body">
           <div class="app-text">
-              <p>Freedoom Phase 1 on an open source retro FPS engine (GPLv2), played with the controller. It is the largest app in the store, so the copy to the CIC takes longer. Play only while parked.</p>
+              <p>The free game Freedoom Phase 1 (BSD license) on an open source engine (GPLv2). You play it with the controller.</p>
+              <p>It is the largest app in the store, so installing it takes longer. Play only while parked.</p>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -692,51 +652,38 @@
         </div>
         <div class="app-dialog-body">
           <figure class="app-gallery">
-            <img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="All-wheel drive, with sample values" loading="lazy" />
-            <figcaption>All-wheel drive, with sample values</figcaption>
+            <img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="All-wheel drive, sample values" loading="lazy" />
+            <figcaption>All-wheel drive, sample values</figcaption>
           </figure>
           <div class="app-thumbs">
-            <button type="button" class="active" aria-label="All-wheel drive, with sample values"><img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
-            <button type="button" aria-label="The notice when you open it for the first time"><img src="./apps/xdrive-switch/01-notice.png" width="1280" height="480" alt="" loading="lazy" /></button>
-            <button type="button" aria-label="Before it switches, the app asks. Sample values"><img src="./apps/xdrive-switch/02-question.png" width="1280" height="480" alt="" loading="lazy" /></button>
-            <button type="button" aria-label="Rear-wheel drive, confirmed by the car. Sample values"><img src="./apps/xdrive-switch/03-off.png" width="1280" height="480" alt="" loading="lazy" /></button>
-            <button type="button" aria-label="The way back to all-wheel drive. Sample values"><img src="./apps/xdrive-switch/04-back.png" width="1280" height="480" alt="" loading="lazy" /></button>
-            <button type="button" aria-label="On a car that is not supported, xDrive - OFF stays grey"><img src="./apps/xdrive-switch/05-locked.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" class="active" aria-label="All-wheel drive, sample values"><img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="The notice at the first start"><img src="./apps/xdrive-switch/01-notice.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="The app asks before it switches"><img src="./apps/xdrive-switch/02-question.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Rear-wheel drive, sample values"><img src="./apps/xdrive-switch/03-off.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Back to all-wheel drive"><img src="./apps/xdrive-switch/04-back.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="A car that is not supported"><img src="./apps/xdrive-switch/05-locked.png" width="1280" height="480" alt="" loading="lazy" /></button>
           </div>
           <div class="app-text">
               <div class="warning-box" role="note">
               <h3>WARNING. READ THIS FIRST</h3>
-              <p>xDrive Switch changes how your car drives. With xDrive off, only the rear wheels are driven: the car can lose grip and slide more easily, especially on wet, snowy or slippery roads. Switch only while the car is standing still. Use it only where it is legal and safe. You are always responsible for how you drive.</p>
-              <p>You use this app at your own risk. As far as the law allows, we are not responsible for any damage to the car, its parts, other property or people, or for any effect on warranty, insurance or road approval.</p>
+              <p>With xDrive off, only the rear wheels are driven and the car can slide more easily, especially on wet or snowy roads. Use it only where it is legal and safe.</p>
+              <p>You use this app at your own risk. As far as the law allows, we are not responsible for damage to the car, its parts, other property or people, or for effects on warranty, insurance or road approval.</p>
               <p>Nothing is written to flash and no control unit is modified. The app only sends the car its own factory command.</p>
               </div>
               <h4>What it does</h4>
               <p>Switches your car between all-wheel drive and rear-wheel drive from the CIC screen. No laptop needed.</p>
-              <p>xDrive - ON is all-wheel drive (AWD): the engine can drive all four wheels. This is the normal state of the car.</p>
-              <p>xDrive - OFF is rear-wheel drive (RWD): the clutch in the transfer case stays open, so only the rear wheels are driven.</p>
-              <h4>How to switch</h4>
-              <ol><li>Park on level ground, engine running, gearbox in N or P, handbrake on.</li><li>Open xDrive and wait about 30 seconds, until it says &quot;Ready&quot;. On some models it first says &quot;Drive a few metres, then stop&quot;.</li><li>Choose &quot;xDrive - OFF&quot;, read the question and choose &quot;Yes&quot;. &quot;No&quot; is always selected first.</li><li>The picture of the car shows rear-wheel drive only after the car has confirmed it.</li></ol>
-              <p>To go back, choose &quot;xDrive - ON&quot; and &quot;Yes&quot;, again while standing still.</p>
-              <h4>What happens when you switch the ignition off</h4>
-              <p>xDrive comes back by itself. The app never switches it off on its own, so you choose it again on every drive.</p>
-              <h4>How it works</h4>
-              <p>The command is temporary and is already built into the control unit of the car. The app stays locked while the car is moving or when it cannot read the values it needs.</p>
-              <p>A DSC or 4x4 warning light may come on, and the car may store a fault entry saying that the clutch was switched off by diagnosis. The app does not clear faults. If a light stays on after you switched the ignition off and on again, stop using the app and write to us.</p>
-              <p>This is an independent app. It is not made or approved by the car manufacturer.</p>
-              <h4>Supported models, with xDrive and CIC</h4>
+              <h4>How to use it</h4>
+              <ol><li>Park on level ground with the engine running, in N or P, handbrake on.</li><li>Open xDrive and wait until it says &quot;Ready&quot;, about 30 seconds. Some models ask you to drive a few metres first.</li><li>Choose &quot;xDrive - OFF&quot;, then &quot;Yes&quot;. Choose &quot;xDrive - ON&quot; to go back.</li></ol>
+              <p>xDrive comes back on by itself after you switch the ignition off.</p>
+              <p>A DSC or 4x4 warning light may come on and a fault may be stored. If the light stays on after you switch the ignition off and on, stop using the app and tell us in Issues in the CIC Hub app.</p>
+              <h4>Supported models</h4>
               <ul><li>1 Series: F20, F21</li><li>3 Series: E90, E91, E92, F30, F31</li><li>5 Series: E60, E61, F07, F10, F11</li><li>6 Series: F06, F12, F13</li><li>7 Series: F01, F02</li><li>X1: E84</li><li>X3: F25</li><li>X5: E70</li><li>X6: E71</li></ul>
-              <p>xDrive Switch should work on all of these models. Every car is a little different. We tested it on our own E90.</p>
+              <p>With xDrive and CIC, it should work on all of these models, but every car is a little different. We tested it on our own E90.</p>
               <p>Not supported: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
-              <p>The app recognises your car by its control units. On any other car &quot;xDrive - OFF&quot; stays grey and nothing is sent.</p>
-              <h4>Before you buy</h4>
-              <p>Find your model in the list. The free Compatibility Check shows whether Custom Apps suits your CIC.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <h4>Works well</h4>
-              <ul><li>Switching xDrive off and on again, tested on an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Tests on more of the supported models</li></ul>
+              <ul><li>First version</li><li>Switching off and on works in our test car, an E90</li><li>Still to do: tests on more of the supported models</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Paid add-on: &euro;6 + tax</strong>, one-time, for one vehicle VIN. You need a Custom Apps license first. Bought inside the CIC Hub app.</p>
@@ -763,19 +710,14 @@
           </div>
           <p class="app-alpha">This app is still being tested and may not work on your car.</p>
           <div class="app-text">
-              <p>Add New saves a refuelling: date, mileage, litres, price per litre and whether the tank was filled to the top. The app fills in the mileage and the tank level when the car sends them. Statistics shows consumption, distance, cost and average price, and needs at least two refuellings.</p>
-              <p>Set the capacity of your tank in Settings first. Values the app works out by itself are marked &quot;estimated&quot;.</p>
-              <p>Export All Data saves the log on a USB stick as a JSON file or shows it as QR codes for your phone. The QR codes hold the newest refuellings when the log is long.</p>
-              <p>After you install it, restart the CIC.</p>
-              <p>Deleting the app deletes the log too, an update keeps it.</p>
-              <p>Which values are shown depends on the car.</p>
+              <p>Choose Add New after each refuelling and save the date, mileage, litres and price. After two refuellings you see your consumption, cost and average price.</p>
+              <p>Set the size of your tank in Settings first. Some cars fill in the mileage and the tank level by themselves.</p>
+              <p>Export saves the log on a USB stick or shows it as QR codes. Deleting the app deletes the log.</p>
+              <p>Restart the CIC after you install it.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <h4>Works well</h4>
-              <ul><li>The app opens and runs in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Mileage and tank level filled in by the car: not confirmed yet</li></ul>
+              <ul><li>First version</li><li>Still to do: a test in the car of the automatic mileage and tank level</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -798,18 +740,14 @@
           </figure>
           <p class="app-alpha">This app is still being tested and may not work on your car.</p>
           <div class="app-text">
-              <p>Switch Recording on and the CIC records every trip while the engine runs, also when the app is closed. Recording is off until you switch it on.</p>
-              <p>Logs shows each trip: distance, duration, average and highest speed, highest rpm, water and oil temperature and battery voltage. Interval sets how often a row is saved. Export copies the trips to a USB stick as files, and a trip can be shown as a QR code.</p>
-              <p>With navigation the position of the car is saved too. The trips stay on the CIC and on your stick, the app does not send them anywhere.</p>
-              <p>After you install it, restart the CIC. Deleting the app deletes the trips too, an update keeps them.</p>
-              <p>Which values are shown depends on the car.</p>
+              <p>Switch Recording on and the CIC records every trip, also when the app is closed. For each trip you see distance, duration, speed, RPM, temperatures and battery voltage.</p>
+              <p>Export copies the trips to a USB stick, or shows one as a QR code.</p>
+              <p>With navigation, the position is saved too. The trips stay on the CIC and on your stick. Deleting the app deletes them.</p>
+              <p>Restart the CIC after you install it.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <h4>Works well</h4>
-              <ul><li>The app opens and runs in our test car, an E90</li></ul>
-              <h4>Still to do</h4>
-              <ul><li>Long trips, export and the position from navigation: not confirmed in a car yet</li></ul>
+              <ul><li>First version</li><li>Still to do: tests in the car with long trips, export and position</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
