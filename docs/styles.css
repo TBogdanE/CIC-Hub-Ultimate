@@ -1022,14 +1022,20 @@ body:has(.app-dialog[open]) {
 }
 
 .app-text > p,
+.app-text > ol,
 .app-text > ul {
   max-width: 70ch;
   margin-top: 10px;
   color: var(--text-secondary);
 }
 
+.app-text ol,
 .app-text ul {
   padding-left: 20px;
+}
+
+.story-card.app-text {
+  gap: 0;
 }
 
 .app-text h3 {

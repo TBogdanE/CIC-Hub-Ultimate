@@ -250,24 +250,37 @@
             <h2>xDrive Switch <span class="tag-chip">ALPHA</span></h2>
             <p>Paid add-on: &euro;6 + tax, one-time, for one vehicle VIN. You need a Custom Apps license first. Bought inside the CIC Hub app.</p>
           </div>
-          <div class="warning-box" role="note">
-            <h3>WARNING. READ THIS FIRST</h3>
-            <p>xDrive Switch changes how your car drives. With xDrive off, only the rear wheels are driven: the car can lose grip and slide more easily, especially on wet, snowy or slippery roads. Switch only while the car is standing still. Use it only where it is legal and safe. You are always responsible for how you drive.</p>
-            <p>You use this app at your own risk. As far as the law allows, we are not responsible for any damage to the car, its parts, other property or people, or for any effect on warranty, insurance or road approval.</p>
-            <p>This app is in ALPHA: it is still being tested and may not work on your car.</p>
-          </div>
-          <div class="story-card">
-            <h3>What it does</h3>
-            <p>Turns xDrive off, so you drive with rear-wheel drive only, and turns it back on, directly from the CIC screen. No laptop needed.</p>
-            <h3>How it works</h3>
-            <p>The app does not flash, code or modify any control unit. It only sends a temporary command to the car: the same factory diagnostic command that is already built into the control unit. xDrive comes back by itself after the ignition is switched off. The car may store a fault entry saying that the clutch was switched off by diagnosis.</p>
-            <p>This is an independent app. It is not made or approved by the car manufacturer.</p>
-            <h3>Which cars</h3>
-            <p>Works: E90 with xDrive, tested on our own car. E91 and E92 use the same control units.</p>
-            <p>Should work, not confirmed in a car yet: E60, E61, E70, E71, E84, F01, F02, F06, F07, F10, F11, F12, F13, F20, F21, F25, F30, F31 with xDrive and CIC.</p>
-            <p>Does not work: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
-            <p>The app recognises your car by its control units and stays locked if it does not know them. Run the free Compatibility Check before you buy.</p>
-          </div>
+          <!-- xdrive-text: written by tools/build-apps.mjs -->
+              <div class="warning-box" role="note">
+              <h3>WARNING. READ THIS FIRST</h3>
+              <p>xDrive Switch changes how your car drives. With xDrive off, only the rear wheels are driven: the car can lose grip and slide more easily, especially on wet, snowy or slippery roads. Switch only while the car is standing still. Use it only where it is legal and safe. You are always responsible for how you drive.</p>
+              <p>You use this app at your own risk. As far as the law allows, we are not responsible for any damage to the car, its parts, other property or people, or for any effect on warranty, insurance or road approval.</p>
+              <p>This app is in ALPHA: it is still being tested and may not work on your car.</p>
+              </div>
+              <div class="story-card app-text">
+              <div class="story-actions"><a class="btn btn-ghost btn-auto" href="#app-xdrive-switch">See the pictures</a></div>
+              <h4>What it does</h4>
+              <p>Switches your car between all-wheel drive and rear-wheel drive from the CIC screen. No laptop needed.</p>
+              <p>xDrive - ON is all-wheel drive (AWD): the engine can drive all four wheels. This is the normal state of the car.</p>
+              <p>xDrive - OFF is rear-wheel drive (RWD): the clutch in the transfer case stays open, so only the rear wheels are driven.</p>
+              <h4>How to switch</h4>
+              <ol><li>Park on level ground, engine running, gearbox in N or P, handbrake on.</li><li>Open xDrive and wait about 30 seconds, until it says &quot;Ready&quot;. On some models it first says &quot;Drive a few metres, then stop&quot;.</li><li>Choose &quot;xDrive - OFF&quot;, read the question and choose &quot;Yes&quot;. &quot;No&quot; is always selected first.</li><li>The picture of the car shows rear-wheel drive only after the car has confirmed it.</li></ol>
+              <p>To go back, choose &quot;xDrive - ON&quot; and &quot;Yes&quot;, again while standing still.</p>
+              <h4>What happens when you switch the ignition off</h4>
+              <p>xDrive comes back by itself. The app never switches it off on its own, so you choose it again on every drive.</p>
+              <h4>How it works</h4>
+              <p>The app does not flash, code or modify any control unit. It only sends a temporary command to the car: the same factory diagnostic command that is already built into the control unit. It stays locked while the car is moving or when it cannot read the values it needs.</p>
+              <p>A DSC or 4x4 warning light may come on, and the car may store a fault entry saying that the clutch was switched off by diagnosis. The app does not clear faults. If a light stays on after you switched the ignition off and on again, stop using the app and write to us.</p>
+              <p>This is an independent app. It is not made or approved by the car manufacturer.</p>
+              <h4>Which cars</h4>
+              <p>Tested: only the E90 with xDrive, on our own car. E91 and E92 use the same control units.</p>
+              <p>On the list of the app, but not tested in a car yet: E60, E61, E70, E71, E84, F01, F02, F06, F07, F10, F11, F12, F13, F20, F21, F25, F30, F31 with xDrive and CIC.</p>
+              <p>Does not work: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
+              <p>The app recognises your car by its control units. On a car it does not know, &quot;xDrive - OFF&quot; stays grey and nothing is sent.</p>
+              <h4>Before you buy</h4>
+              <p>Compare your car with the list. The free Compatibility Check shows whether Custom Apps suits your CIC. It does not replace the list and does not promise that xDrive Switch works on your car.</p>
+              </div>
+          <!-- /xdrive-text -->
         </div>
       </section>
 
@@ -593,15 +606,16 @@
           </figure>
           <div class="app-text">
               <p>A Snake game played with the controller. Tilt or turn it to steer. Collect the green marks to add trailers and stay away from the warning lights, they take a trailer away. From the fourth pickup there can be oil on the road, which makes the train slide. The best score is saved. Play only while parked.</p>
-              <p>Sound can be switched on or off on the first page. After you install it, restart the CIC.</p>
+              <p>There is no sound in the car yet, although the first page has a row for it.</p>
+              <p>After you install it, restart the CIC.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
-              <ul><li>Lamps on the car: indicators, brake lights, a flash of the headlights for a pickup</li><li>Oil on the road</li><li>Sound for the engine, pickups and warnings, with an On / Off row</li></ul>
+              <ul><li>Lamps on the car: indicators, brake lights, a flash of the headlights for a pickup</li><li>Oil on the road</li></ul>
               <h4>Works well</h4>
               <ul><li>The game, in our test car, an E90</li></ul>
               <h4>Still to do</h4>
-              <ul><li>Sound: not confirmed in a car yet</li></ul>
+              <ul><li>Sound: nothing was heard in our test car. The fix comes with a later update</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
@@ -637,12 +651,16 @@
         </div>
         <div class="app-dialog-body">
           <figure class="app-gallery">
-            <img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="xDrive on, with sample values" loading="lazy" />
-            <figcaption>xDrive on, with sample values</figcaption>
+            <img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="All-wheel drive, with sample values" loading="lazy" />
+            <figcaption>All-wheel drive, with sample values</figcaption>
           </figure>
           <div class="app-thumbs">
-            <button type="button" class="active" aria-label="xDrive on, with sample values"><img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" class="active" aria-label="All-wheel drive, with sample values"><img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
             <button type="button" aria-label="The notice when you open it for the first time"><img src="./apps/xdrive-switch/01-notice.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Before it switches, the app asks. Sample values"><img src="./apps/xdrive-switch/02-question.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Rear-wheel drive, confirmed by the car. Sample values"><img src="./apps/xdrive-switch/03-off.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="The way back to all-wheel drive. Sample values"><img src="./apps/xdrive-switch/04-back.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="A car the app does not know: xDrive - OFF stays grey"><img src="./apps/xdrive-switch/05-locked.png" width="1280" height="480" alt="" loading="lazy" /></button>
           </div>
           <p class="app-alpha">This app is still being tested and may not work on your car.</p>
           <div class="app-text">
@@ -653,22 +671,32 @@
               <p>This app is in ALPHA: it is still being tested and may not work on your car.</p>
               </div>
               <h4>What it does</h4>
-              <p>Turns xDrive off, so you drive with rear-wheel drive only, and turns it back on, directly from the CIC screen. No laptop needed.</p>
+              <p>Switches your car between all-wheel drive and rear-wheel drive from the CIC screen. No laptop needed.</p>
+              <p>xDrive - ON is all-wheel drive (AWD): the engine can drive all four wheels. This is the normal state of the car.</p>
+              <p>xDrive - OFF is rear-wheel drive (RWD): the clutch in the transfer case stays open, so only the rear wheels are driven.</p>
+              <h4>How to switch</h4>
+              <ol><li>Park on level ground, engine running, gearbox in N or P, handbrake on.</li><li>Open xDrive and wait about 30 seconds, until it says &quot;Ready&quot;. On some models it first says &quot;Drive a few metres, then stop&quot;.</li><li>Choose &quot;xDrive - OFF&quot;, read the question and choose &quot;Yes&quot;. &quot;No&quot; is always selected first.</li><li>The picture of the car shows rear-wheel drive only after the car has confirmed it.</li></ol>
+              <p>To go back, choose &quot;xDrive - ON&quot; and &quot;Yes&quot;, again while standing still.</p>
+              <h4>What happens when you switch the ignition off</h4>
+              <p>xDrive comes back by itself. The app never switches it off on its own, so you choose it again on every drive.</p>
               <h4>How it works</h4>
-              <p>The app does not flash, code or modify any control unit. It only sends a temporary command to the car: the same factory diagnostic command that is already built into the control unit. xDrive comes back by itself after the ignition is switched off. The car may store a fault entry saying that the clutch was switched off by diagnosis.</p>
+              <p>The app does not flash, code or modify any control unit. It only sends a temporary command to the car: the same factory diagnostic command that is already built into the control unit. It stays locked while the car is moving or when it cannot read the values it needs.</p>
+              <p>A DSC or 4x4 warning light may come on, and the car may store a fault entry saying that the clutch was switched off by diagnosis. The app does not clear faults. If a light stays on after you switched the ignition off and on again, stop using the app and write to us.</p>
               <p>This is an independent app. It is not made or approved by the car manufacturer.</p>
               <h4>Which cars</h4>
-              <p>Works: E90 with xDrive, tested on our own car. E91 and E92 use the same control units.</p>
-              <p>Should work, not confirmed in a car yet: E60, E61, E70, E71, E84, F01, F02, F06, F07, F10, F11, F12, F13, F20, F21, F25, F30, F31 with xDrive and CIC.</p>
+              <p>Tested: only the E90 with xDrive, on our own car. E91 and E92 use the same control units.</p>
+              <p>On the list of the app, but not tested in a car yet: E60, E61, E70, E71, E84, F01, F02, F06, F07, F10, F11, F12, F13, F20, F21, F25, F30, F31 with xDrive and CIC.</p>
               <p>Does not work: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
-              <p>The app recognises your car by its control units and stays locked if it does not know them. Run the free Compatibility Check before you buy.</p>
+              <p>The app recognises your car by its control units. On a car it does not know, &quot;xDrive - OFF&quot; stays grey and nothing is sent.</p>
+              <h4>Before you buy</h4>
+              <p>Compare your car with the list. The free Compatibility Check shows whether Custom Apps suits your CIC. It does not replace the list and does not promise that xDrive Switch works on your car.</p>
           </div>
           <div class="app-text app-news">
               <h3>What's new</h3>
               <h4>Works well</h4>
               <ul><li>Switching xDrive off and on again, in our test car, an E90</li></ul>
               <h4>Still to do</h4>
-              <ul><li>The other models on the list: not confirmed in a car yet</li></ul>
+              <ul><li>The other models on the list: not tested in a car yet</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Paid add-on: &euro;6 + tax</strong>, one-time, for one vehicle VIN. You need a Custom Apps license first. Bought inside the CIC Hub app.</p>
@@ -691,7 +719,8 @@
           </figure>
           <p class="app-alpha">This app is still being tested and may not work on your car.</p>
           <div class="app-text">
-              <p>Make a folder named CICMP4 on the USB stick and put your MP4 files in it. Watch plays them from the stick. Manage copies them to the hard disk of the CIC, plays them from there and deletes them. OPTION switches to full screen, and leaving the app ends the video.</p>
+              <p>Not ready for normal use yet. In our test car, videos did not start from the USB stick, and videos copied to the CIC played at about 1 picture per second, without sound. We are working on it.</p>
+              <p>Make a folder named CICMP4 on the USB stick and put your MP4 files in it. Watch is meant to play them from the stick. Manage copies them to the hard disk of the CIC, plays them from there and deletes them. OPTION switches to full screen, and leaving the app ends the video.</p>
               <p>Most videos have to be converted first. Use MP4 with MPEG-4 video, 640 x 360, at most 30 pictures per second, and mono AAC sound at 32 kHz. The app tells you when it cannot play a file.</p>
               <p>The picture is shown only while the car is parked, unless you change this in Settings. The driver must not watch videos while driving.</p>
               <p>After you install it, restart the CIC.</p>
@@ -699,9 +728,9 @@
           <div class="app-text app-news">
               <h3>What's new</h3>
               <h4>Works well</h4>
-              <ul><li>The app opens and runs in our test car, an E90</li></ul>
+              <ul><li>Copying videos from the stick to the CIC, in our test car, an E90</li></ul>
               <h4>Still to do</h4>
-              <ul><li>Sound: not confirmed in a car yet</li><li>Most videos still have to be converted on a PC first</li></ul>
+              <ul><li>Playing from the USB stick: videos do not start</li><li>Playing from the CIC: about 1 picture per second</li><li>Sound: there is none yet</li><li>Most videos have to be converted on a PC first</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>

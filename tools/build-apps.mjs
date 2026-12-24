@@ -32,14 +32,19 @@ const isHeading = (l) => l.length < 50 && !/[.:!?,;]$/.test(l);
 function lines(text) {
   const out = [];
   let list = [];
+  let tag = 'ul';
   const flush = () => {
-    if (list.length) out.push(`<ul>${list.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`);
+    if (list.length) out.push(`<${tag}>${list.map((l) => `<li>${esc(l)}</li>`).join('')}</${tag}>`);
     list = [];
   };
   for (const raw of text.split('\n')) {
     const l = raw.trim();
-    if (l.startsWith('- ')) {
-      list.push(l.slice(2));
+    const item = l.match(/^(-|\d+\.) (.*)/);
+    if (item) {
+      const t = item[1] === '-' ? 'ul' : 'ol';
+      if (t !== tag) flush();
+      tag = t;
+      list.push(item[2]);
       continue;
     }
     flush();
@@ -50,15 +55,15 @@ function lines(text) {
 }
 
 /** A text that starts with WARNING has that part, up to the first empty line, in a box. */
-function description(text) {
-  if (!text.startsWith('WARNING')) return lines(text);
+function description(text, wrap = (html) => html) {
+  if (!text.startsWith('WARNING')) return wrap(lines(text));
   const end = text.indexOf('\n\n');
   const [head, ...rest] = text.slice(0, end < 0 ? undefined : end).split('\n');
   return `<div class="warning-box" role="note">
               <h3>${esc(head)}</h3>
               ${rest.map((l) => `<p>${esc(l)}</p>`).join('\n              ')}
               </div>
-              ${end < 0 ? '' : lines(text.slice(end))}`;
+              ${end < 0 ? '' : wrap(lines(text.slice(end)))}`;
 }
 
 function readApp(id) {
@@ -154,6 +159,12 @@ put('app-cards', CHANNELS.map(([c, label, note]) => [apps.filter((a) => a.channe
           <div class="apps-grid">${l.map(card).join('')}
           </div>`).join(''));
 put('app-pages', apps.map(dialog).join(''));
+const xdrive = apps.find((a) => a.id === 'xdrive-switch');
+put('xdrive-text', !xdrive ? '' : `
+              ${description(xdrive.longDescription, (h) => `<div class="story-card app-text">
+              <div class="story-actions"><a class="btn btn-ghost btn-auto" href="#app-xdrive-switch">See the pictures</a></div>
+              ${h}
+              </div>`)}`);
 fs.writeFileSync(page, html.replace(/[ \t]+$/gm, '').replace(/\n/g, '\r\n'));
 
 for (const a of apps) console.log(`${a.name} [${state(a)}], ${a.pictures.length} picture(s)${a.notes ? ', what\'s new' : ''}`);
