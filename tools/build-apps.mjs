@@ -15,6 +15,8 @@ const CHANNELS = [
   ['beta', 'Beta', 'Usable, still being improved. What you see depends on your car.'],
   ['alpha', 'Alpha', 'Early versions. They may not work on your car.'],
 ];
+/** Apps that are not in the store yet: take the name out of this list to show the app again. */
+const NOT_YET = ['mp4-player'];
 /** The order of the cards; an app that is not named here comes last. */
 const ORDER = [
   'live-cockpit', 'sport-displays', 'fault-codes', 'dpf-life', 'mini-view', 'perf-timer', 'ambient', 'live-data',
@@ -134,6 +136,7 @@ const dialog = (a) => `
 
 const rank = (a) => (ORDER.includes(a.id) ? ORDER.indexOf(a.id) : ORDER.length);
 const apps = fs.readdirSync(source).filter((d) => fs.existsSync(path.join(source, d, 'app.json')))
+  .filter((d) => !NOT_YET.includes(d))
   .map(readApp).filter(Boolean).sort((a, b) => rank(a) - rank(b));
 
 const out = path.join(root, 'docs', 'apps');
