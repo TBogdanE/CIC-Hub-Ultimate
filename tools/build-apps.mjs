@@ -56,6 +56,14 @@ function lines(text) {
   return out.join('\n              ');
 }
 
+/** The front page has the warning, what the app does and the models; the rest is on the page of the app. */
+function short(text) {
+  const parts = text.split('\n\n');
+  const kept = parts.filter((p, i) => !i || /^(What it does|Supported models)/.test(p));
+  if (kept.length !== 3) throw new Error('xdrive-switch: the parts for the front page are missing');
+  return kept.join('\n\n');
+}
+
 /** A text that starts with WARNING has that part, up to the first empty line, in a box. */
 function description(text, wrap = (html) => html) {
   if (!text.startsWith('WARNING')) return wrap(lines(text));
@@ -105,7 +113,7 @@ const dialog = (a) => `
         <div class="app-dialog-head">
           <div>
             <h2 id="app-${a.id}-name">${esc(a.name)}</h2>
-            <p>by ${esc(a.author || 'TBE Dev')} &middot; ${esc(state(a))}</p>
+            <p>${esc(state(a))}</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -116,7 +124,7 @@ const dialog = (a) => `
           </figure>${a.pictures.length > 1 ? `
           <div class="app-thumbs">${a.pictures.map((p, i) => `
             <button type="button"${i ? '' : ' class="active"'} aria-label="${esc(p.caption || `Picture ${i + 1}`)}"><img src="${src(a, p)}"${p.size} alt="" loading="lazy" /></button>`).join('')}
-          </div>` : ''}` : ''}${a.channel === 'alpha' ? `
+          </div>` : ''}` : ''}${a.channel === 'alpha' && !a.longDescription?.startsWith('WARNING') ? `
           <p class="app-alpha">This app is still being tested and may not work on your car.</p>` : ''}
           <div class="app-text">
               ${description(a.longDescription || a.description)}
@@ -164,9 +172,9 @@ put('app-cards', CHANNELS.map(([c, label, note]) => [apps.filter((a) => a.channe
 put('app-pages', apps.map(dialog).join(''));
 const xdrive = apps.find((a) => a.id === 'xdrive-switch');
 put('xdrive-text', !xdrive ? '' : `
-              ${description(xdrive.longDescription, (h) => `<div class="story-card app-text">
-              <div class="story-actions"><a class="btn btn-ghost btn-auto" href="#app-xdrive-switch">See the pictures</a></div>
+              ${description(short(xdrive.longDescription), (h) => `<div class="story-card app-text">
               ${h}
+              <div class="story-actions"><a class="btn btn-accent btn-auto" href="#app-xdrive-switch">Pictures and how to switch</a></div>
               </div>`)}`);
 fs.writeFileSync(page, html.replace(/[ \t]+$/gm, '').replace(/\n/g, '\r\n'));
 

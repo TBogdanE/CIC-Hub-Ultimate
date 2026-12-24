@@ -171,7 +171,7 @@
         <div class="container">
           <div class="section-head">
             <h2>Included Custom Apps Suite</h2>
-            <p>After a single one-time Flash plugin setup, every app installs and updates strictly on HDD — zero Flash writes. Most apps ask for one CIC restart after installing. Click an app to see its pictures and details.</p>
+            <p>Set up your CIC once, then install and update apps from a USB stick. Click an app to see its pictures and details.</p>
           </div>
           <div class="apps-banner">More apps are coming!</div>
           <!-- app-cards: written by tools/build-apps.mjs -->
@@ -297,27 +297,16 @@
               <p>Nothing is written to flash and no control unit is modified. The app only sends the car its own factory command.</p>
               </div>
               <div class="story-card app-text">
-              <div class="story-actions"><a class="btn btn-ghost btn-auto" href="#app-xdrive-switch">See the pictures</a></div>
               <h4>What it does</h4>
               <p>Switches your car between all-wheel drive and rear-wheel drive from the CIC screen. No laptop needed.</p>
               <p>xDrive - ON is all-wheel drive (AWD): the engine can drive all four wheels. This is the normal state of the car.</p>
               <p>xDrive - OFF is rear-wheel drive (RWD): the clutch in the transfer case stays open, so only the rear wheels are driven.</p>
-              <h4>How to switch</h4>
-              <ol><li>Park on level ground, engine running, gearbox in N or P, handbrake on.</li><li>Open xDrive and wait about 30 seconds, until it says &quot;Ready&quot;. On some models it first says &quot;Drive a few metres, then stop&quot;.</li><li>Choose &quot;xDrive - OFF&quot;, read the question and choose &quot;Yes&quot;. &quot;No&quot; is always selected first.</li><li>The picture of the car shows rear-wheel drive only after the car has confirmed it.</li></ol>
-              <p>To go back, choose &quot;xDrive - ON&quot; and &quot;Yes&quot;, again while standing still.</p>
-              <h4>What happens when you switch the ignition off</h4>
-              <p>xDrive comes back by itself. The app never switches it off on its own, so you choose it again on every drive.</p>
-              <h4>How it works</h4>
-              <p>The command is temporary and is already built into the control unit of the car. The app stays locked while the car is moving or when it cannot read the values it needs.</p>
-              <p>A DSC or 4x4 warning light may come on, and the car may store a fault entry saying that the clutch was switched off by diagnosis. The app does not clear faults. If a light stays on after you switched the ignition off and on again, stop using the app and write to us.</p>
-              <p>This is an independent app. It is not made or approved by the car manufacturer.</p>
               <h4>Supported models, with xDrive and CIC</h4>
               <ul><li>1 Series: F20, F21</li><li>3 Series: E90, E91, E92, F30, F31</li><li>5 Series: E60, E61, F07, F10, F11</li><li>6 Series: F06, F12, F13</li><li>7 Series: F01, F02</li><li>X1: E84</li><li>X3: F25</li><li>X5: E70</li><li>X6: E71</li></ul>
               <p>xDrive Switch should work on all of these models. Every car is a little different. We tested it on our own E90.</p>
               <p>Not supported: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
               <p>The app recognises your car by its control units. On any other car &quot;xDrive - OFF&quot; stays grey and nothing is sent.</p>
-              <h4>Before you buy</h4>
-              <p>Find your model in the list. The free Compatibility Check shows whether Custom Apps suits your CIC.</p>
+              <div class="story-actions"><a class="btn btn-accent btn-auto" href="#app-xdrive-switch">Pictures and how to switch</a></div>
               </div>
           <!-- /xdrive-text -->
         </div>
@@ -341,7 +330,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-live-cockpit-name">Live Cockpit</h2>
-            <p>by TBE Dev &middot; Beta 1.5</p>
+            <p>Beta 1.5</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -382,7 +371,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-sport-displays-name">Sport Displays</h2>
-            <p>by TBE Dev &middot; Beta 1.0</p>
+            <p>Beta 1.0</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -418,7 +407,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-fault-codes-name">Fault Memory</h2>
-            <p>by TBE Dev &middot; Beta 2.0</p>
+            <p>Beta 2.0</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -451,7 +440,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-dpf-life-name">DPF Life</h2>
-            <p>by TBE Dev &middot; Beta 1.0</p>
+            <p>Beta 1.0</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -483,7 +472,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-mini-view-name">Mini View</h2>
-            <p>by TBE Dev &middot; Beta 1.0</p>
+            <p>Beta 1.0</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -519,7 +508,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-perf-timer-name">Performance Timer</h2>
-            <p>by TBE Dev &middot; Beta</p>
+            <p>Beta</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -557,7 +546,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-ambient-name">Ambient Mode</h2>
-            <p>by TBE Dev &middot; Beta</p>
+            <p>Beta</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -594,7 +583,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-live-data-name">Live Data Reader</h2>
-            <p>by TBE Dev &middot; Beta</p>
+            <p>Beta</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -616,7 +605,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-system-info-name">System Information</h2>
-            <p>by TBE Dev &middot; Beta</p>
+            <p>Beta</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -647,7 +636,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-bmw-error-snake-name">Error Snake</h2>
-            <p>by TBE Dev &middot; Beta</p>
+            <p>Beta</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -679,7 +668,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-freedoom-name">Freedoom</h2>
-            <p>by TBE Dev &middot; Beta</p>
+            <p>Beta</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -697,7 +686,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-xdrive-switch-name">xDrive Switch</h2>
-            <p>by TBE Dev &middot; Alpha</p>
+            <p>Alpha</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -714,7 +703,6 @@
             <button type="button" aria-label="The way back to all-wheel drive. Sample values"><img src="./apps/xdrive-switch/04-back.png" width="1280" height="480" alt="" loading="lazy" /></button>
             <button type="button" aria-label="On a car that is not supported, xDrive - OFF stays grey"><img src="./apps/xdrive-switch/05-locked.png" width="1280" height="480" alt="" loading="lazy" /></button>
           </div>
-          <p class="app-alpha">This app is still being tested and may not work on your car.</p>
           <div class="app-text">
               <div class="warning-box" role="note">
               <h3>WARNING. READ THIS FIRST</h3>
@@ -760,7 +748,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-fuel-log-name">Fuel Log</h2>
-            <p>by TBE Dev &middot; Alpha</p>
+            <p>Alpha</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>
@@ -799,7 +787,7 @@
         <div class="app-dialog-head">
           <div>
             <h2 id="app-driving-log-name">Driving Log</h2>
-            <p>by TBE Dev &middot; Alpha</p>
+            <p>Alpha</p>
           </div>
           <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
         </div>

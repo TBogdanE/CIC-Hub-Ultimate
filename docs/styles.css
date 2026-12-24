@@ -1038,6 +1038,10 @@ body:has(.app-dialog[open]) {
   gap: 0;
 }
 
+.app-text .story-actions {
+  margin-top: 20px;
+}
+
 .app-text h3 {
   font-size: 16px;
 }
