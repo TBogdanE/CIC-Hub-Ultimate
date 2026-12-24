@@ -27,7 +27,7 @@ Windows desktop utility & USB installer for classic **CIC** infotainment systems
   - **System Information** *(Beta)*: Shows which CIC hardware, software and coding you have, and whether Android Auto fits it. It only reads.
   - **Error Snake** *(Beta)*: Snake game for the rotary controller: collect trailers, dodge the warnings. The best score is saved. Only while parked.
   - **Freedoom** *(Beta)*: Retro FPS powered by Freedoom Phase 1 (BSD) and the open-source GPLv2 Doom engine. Only while parked.
-  - **xDrive Switch** *(Alpha; Paid add-on · €5 + tax)*: Turns xDrive off, so you drive with rear-wheel drive only, and turns it back on from the CIC screen. [Read the warning first](https://tbogdane.github.io/CIC-Hub-Ultimate/#xdrive-switch).
+  - **xDrive Switch** *(Alpha; Paid add-on · €6 + tax)*: Turns xDrive off, so you drive with rear-wheel drive only, and turns it back on from the CIC screen. [Read the warning first](https://tbogdane.github.io/CIC-Hub-Ultimate/#xdrive-switch).
   - **MP4 Player** 1.0 *(Alpha)*: Plays videos from the USB stick or the hard disk, after you convert them on your PC with the included tool. Only while parked.
   - **Fuel Log** *(Alpha)*: Keeps your refuellings and works out consumption and cost. Exports to USB.
   - **Driving Log** *(Alpha)*: Records your trips in the background, with speed, RPM and temperatures. Exports to USB.

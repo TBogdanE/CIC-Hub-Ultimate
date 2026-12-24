@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const LICENSE_PRICE = '&euro;20 + tax';
-const ADDON_PRICE = '&euro;5 + tax';
+const ADDON_PRICE = '&euro;6 + tax';
 const CHANNELS = [
   ['stable', 'Stable', ''],
   ['beta', 'Beta', 'Usable, still being improved. What you see depends on your car.'],
