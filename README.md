@@ -14,7 +14,7 @@ Windows desktop utility & USB installer for classic **CIC** infotainment systems
 ## What It Includes
 
 - **Clean Windows USB Builder:** detects removable USB drives, formats safely to **FAT32 (MBR)**, verifies SHA-256 checksums on every package, and protects system drives.
-- **One-Time Flash Plugin + VIN-Bound License:** cryptographically signed (`Ed25519`) per-VIN license (`license.lic`) issued automatically upon purchase.
+- **Flash Plugin + VIN-Bound License:** cryptographically signed (`Ed25519`) per-VIN license (`license.lic`) issued automatically upon purchase.
 - **TBE Dev Custom Apps Suite (HDD-only installs & updates — zero Flash writes after Step 1):**
   - **Live Cockpit** 1.5 *(Beta)*: Speed, RPM, temperatures, fuel, range and trip data live on the CIC screen, in two looks: Standard and Sport.
   - **Sport Displays** 1.0 *(Beta)*: Power, torque, boost, rail pressure and temperatures, read from the engine and shown as large dials or large values.
@@ -51,7 +51,10 @@ Windows desktop utility & USB installer for classic **CIC** infotainment systems
 3. Review the **How To** section inside the app (OBD coding prerequisites & FAT32 MBR USB guide).
 4. *(Optional)* Run the free read-only **Compatibility Check** USB test inside the app.
    - *Note:* The Compatibility Check is purely indicative — it only reports whether the OBD coding flags are currently enabled. Depending on your vehicle/firmware, Custom Apps require either all 4 flags (`A4A_REMOTE_APPS`, `REMOTE_HMI`, `A4A`, `TERMINAL_UI`) or `TERMINAL_UI` (HMI Terminal).
-5. Unlock your license via **Polar.sh**, prepare your Flash USB (Step 1) and App Store USB (Step 2), and enjoy!
+5. Unlock your license via **Polar.sh** and make the Flash stick. Plug it into the glovebox USB port with the engine running and wait until the CIC restarts by itself.
+6. Make the apps stick in the App Store. In the car choose **Custom Apps > Manage Apps > Install all**, then restart the CIC.
+
+Already have Custom Apps? Install the latest CIC Hub, then do steps 5 and 6 again. The update is free with your license.
 
 ---
 

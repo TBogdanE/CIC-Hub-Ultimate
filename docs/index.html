@@ -171,7 +171,7 @@
         <div class="container">
           <div class="section-head">
             <h2>Included Custom Apps Suite</h2>
-            <p>Set up your CIC once, then install and update apps from a USB stick. Click an app to see its pictures and details.</p>
+            <p>Install and update apps from a USB stick. Click an app to see its pictures and details.</p>
           </div>
           <div class="apps-banner">More apps are coming!</div>
           <!-- app-cards: written by tools/build-apps.mjs -->
@@ -777,13 +777,13 @@
             </div>
             <div class="step-card">
               <span class="step-badge">STEP 03</span>
-              <h3>Unlock License &amp; Flash Plugin (Once)</h3>
-              <p>Purchase your 1-VIN lifetime license. Your license is issued immediately.</p>
+              <h3>Unlock License &amp; Install the Flash Plugin</h3>
+              <p>Buy your license, then make the Flash stick in CIC Hub. Plug it into the <strong>glovebox USB port</strong> with the engine running and wait until the CIC restarts by itself.</p>
             </div>
             <div class="step-card">
               <span class="step-badge">STEP 04</span>
-              <h3>Install, Update, or Uninstall Anytime</h3>
-              <p>Select any apps in the built-in <strong>App Store</strong> and install them onto HDD with zero Flash writes. Want to go back to stock? Use the included <strong>Uninstall Custom Apps</strong> USB tool — or directly from the main menu!</p>
+              <h3>Install Your Apps</h3>
+              <p>Make the apps stick in the <strong>App Store</strong>. In the car choose <strong>Custom Apps &rarr; Manage Apps &rarr; Install all</strong>, then restart the CIC. Want to go back to stock? Use the <strong>Uninstall Custom Apps</strong> USB tool.</p>
             </div>
           </div>
           <div class="callout-note">
@@ -877,8 +877,12 @@
               <p>Yes. Because CIC Hub is built by an independent developer without a costly commercial EV code-signing certificate, Windows SmartScreen may display an unknown-publisher warning on first launch. Click <strong>More info &rarr; Run anyway</strong>. Every downloaded package is cryptographically verified by SHA-256 before writing to USB.</p>
             </details>
             <details class="faq-item">
+              <summary>I already have Custom Apps. How do I update?</summary>
+              <p>Install the latest CIC Hub over your old version. Update the Flash plugin first: make a new Flash stick, plug it in with the engine running and wait until the CIC restarts by itself. Then make a new apps stick, choose <strong>Custom Apps &rarr; Manage Apps &rarr; Install all</strong> and restart the CIC. The update is free with your license.</p>
+            </details>
+            <details class="faq-item">
               <summary>Can I uninstall everything and return my CIC unit to stock?</summary>
-              <p>Yes. CIC Hub includes a verified <strong>Uninstall Custom Apps</strong> USB tool that removes the entire Custom Apps plugin and <code>license.lic</code> from NOR Flash (<code>/mnt/EFS_RO/Hmi/data/ro/Plugins/CAP</code>) as well as the runtime, logs, and all installed apps from HDD (<code>/mnt/hbdebug/customapps</code>), leaving stock plugins untouched.</p>
+              <p>Yes. CIC Hub includes an <strong>Uninstall Custom Apps</strong> USB tool. It removes the Custom Apps plugin, the license and all installed apps, and leaves the stock plugins untouched.</p>
             </details>
             <details class="faq-item">
               <summary>How many vehicles does one license cover?</summary>
