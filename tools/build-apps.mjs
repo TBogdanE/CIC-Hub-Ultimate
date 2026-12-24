@@ -9,6 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const LICENSE_PRICE = '&euro;20 + tax';
+/** The newest installer; it is also in docs/index.html. A newer release is found by the page itself. */
+const SETUP = 'https://github.com/TBogdanE/CIC-Hub-Ultimate/releases/download/V1.1/CIC-Hub-1.1.0-x64-Setup.exe';
 const ADDON_PRICE = '&euro;6 + tax';
 const CHANNELS = [
   ['stable', 'Stable', ''],
@@ -137,7 +139,7 @@ const dialog = (a) => `
             <p>${a.addon
               ? `<strong>Paid add-on: ${ADDON_PRICE}</strong>, one-time, for one vehicle VIN. You need a Custom Apps license first. Bought inside the CIC Hub app.`
               : `<strong>Included in the Custom Apps license: ${LICENSE_PRICE}</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.`}</p>
-            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="${SETUP}">Download CIC Hub</a>
           </div>
         </div>
       </dialog>`;
