@@ -126,90 +126,107 @@
         <div class="container">
           <div class="section-head">
             <h2>Included Custom Apps Suite</h2>
-            <p>After a single one-time Flash plugin setup, every app installs and updates strictly on HDD — zero Flash writes. A few apps ask for one CIC restart after installing.</p>
+            <p>After a single one-time Flash plugin setup, every app installs and updates strictly on HDD — zero Flash writes. Most apps ask for one CIC restart after installing. Click an app to see its pictures and details.</p>
           </div>
           <div class="apps-banner">More apps are coming!</div>
+          <!-- app-cards: written by tools/build-apps.mjs -->
           <h3 class="apps-group">Beta<span>Usable, still being improved. What you see depends on your car.</span></h3>
           <div class="apps-grid">
-            <article class="app-card">
-              <h3>Live Cockpit</h3>
-              <p>Speed, RPM, temperatures, fuel, range and trip data live on the CIC screen, in two looks: Standard and Sport.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/live-cockpit/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-live-cockpit">Live Cockpit</a></h3>
+              <p>Speed, RPM and temperatures live on the CIC screen.</p>
               <div class="app-status-row"><span class="status-badge">Beta 1.5</span></div>
             </article>
-            <article class="app-card">
-              <h3>Sport Displays</h3>
-              <p>Power, torque, boost, rail pressure and temperatures, read from the engine and shown as large dials or large values.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/sport-displays/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-sport-displays">Sport Displays</a></h3>
+              <p>Power and torque dials with boost, temperatures and engine speed.</p>
               <div class="app-status-row"><span class="status-badge">Beta 1.0</span></div>
             </article>
-            <article class="app-card">
-              <h3>Fault Memory</h3>
-              <p>Reads the fault codes of the control units and shows which are present and which are stored. It can also ask a control unit to clear them. Clearing does not repair the cause and is not confirmed in a car yet.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/fault-codes/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-fault-codes">Fault Memory</a></h3>
+              <p>Reads the fault codes stored in the control units of the car.</p>
               <div class="app-status-row"><span class="status-badge">Beta 2.0</span></div>
             </article>
-            <article class="app-card">
-              <h3>DPF Life</h3>
-              <p>Shows what the engine reports about its diesel particulate filter. It only reads and does not start a regeneration. The values are not confirmed in a car yet.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/dpf-life/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-dpf-life">DPF Life</a></h3>
+              <p>Diesel particulate filter: soot, ash and regeneration, for diesel cars.</p>
               <div class="app-status-row"><span class="status-badge">Beta 1.0</span></div>
             </article>
-            <article class="app-card">
-              <h3>Mini View</h3>
-              <p>One or two values of your choice, such as speed or coolant temperature, next to the clock of the CIC menus.</p>
-              <div class="app-status-row"><span class="status-badge">Beta 1.0 &middot; Not tested in a car yet</span></div>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/mini-view/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-mini-view">Mini View</a></h3>
+              <p>One or two car values next to the clock in the CIC menus.</p>
+              <div class="app-status-row"><span class="status-badge">Beta 1.0</span></div>
             </article>
-            <article class="app-card">
-              <h3>Performance Timer</h3>
-              <p>Acceleration timer for 0–100 km/h and split-speed runs.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/perf-timer/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-perf-timer">Performance Timer</a></h3>
+              <p>Acceleration and braking times: 0-100 km/h and more.</p>
               <div class="app-status-row"><span class="status-badge">Beta</span></div>
             </article>
-            <article class="app-card">
-              <h3>Ambient Mode</h3>
-              <p>A calm, dark screen for night driving: the clock, with speed, RPM and temperatures.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/ambient/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-ambient">Ambient Mode</a></h3>
+              <p>Clean dark clock screen with speed, RPM and temperatures.</p>
               <div class="app-status-row"><span class="status-badge">Beta</span></div>
             </article>
-            <article class="app-card">
-              <h3>Live Data Reader</h3>
-              <p>Add-on for Live Cockpit. Runs in the background and supplies the data for pages 2 and 3.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/live-data/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-live-data">Live Data Reader</a></h3>
+              <p>Add-on for Live Cockpit. Supplies the live data for its pages 2 and 3.</p>
               <div class="app-status-row"><span class="status-badge">Beta</span></div>
             </article>
-            <article class="app-card">
-              <h3>System Information</h3>
-              <p>Shows which CIC hardware, software and coding you have, and whether Android Auto fits it. It only reads.</p>
-              <div class="app-status-row"><span class="status-badge">Beta &middot; Not tested in a car yet</span></div>
-            </article>
-            <article class="app-card">
-              <h3>Error Snake</h3>
-              <p>Snake game for the rotary controller: collect trailers, dodge the warnings. The best score is saved. Only while parked.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/system-info/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-system-info">System Information</a></h3>
+              <p>Shows the CIC software, coding and Android Auto compatibility.</p>
               <div class="app-status-row"><span class="status-badge">Beta</span></div>
             </article>
-            <article class="app-card">
-              <h3>Freedoom</h3>
-              <p>Retro FPS powered by Freedoom Phase 1 (BSD) and the open-source GPLv2 Doom engine. Only while parked.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/bmw-error-snake/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-bmw-error-snake">Error Snake</a></h3>
+              <p>Drive the wagon, collect trailers, dodge the warnings.</p>
+              <div class="app-status-row"><span class="status-badge">Beta</span></div>
+            </article>
+            <article class="app-card app-open">
+              <div class="app-cover app-cover-none" aria-hidden="true">Freedoom</div>
+              <h3><a href="#app-freedoom">Freedoom</a></h3>
+              <p>Free retro FPS (Freedoom Phase 1, BSD license), playable with the rotary controller while parked.</p>
               <div class="app-status-row"><span class="status-badge">Beta</span></div>
             </article>
           </div>
           <h3 class="apps-group">Alpha<span>Early versions. They may not work on your car.</span></h3>
           <div class="apps-grid">
-            <article class="app-card">
-              <h3>xDrive Switch</h3>
-              <p>Turns xDrive off, so you drive with rear-wheel drive only, and turns it back on from the CIC screen. <a class="legal-link" href="#xdrive-switch" style="text-decoration: underline">Read the warning first</a>.</p>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-xdrive-switch">xDrive Switch</a></h3>
+              <p>Switch from all-wheel drive to rear-wheel drive on the CIC screen.</p>
               <div class="app-status-row"><span class="status-badge">Alpha &middot; Paid add-on &middot; &euro;5 + tax</span></div>
             </article>
-            <article class="app-card">
-              <h3>MP4 Player</h3>
-              <p>Plays videos from the USB stick or the hard disk, after you convert them on your PC with the included tool. Only while parked.</p>
-              <div class="app-status-row"><span class="status-badge">Alpha 1.0 &middot; Not tested in a car yet</span></div>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/mp4-player/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-mp4-player">MP4 Player</a></h3>
+              <p>Plays MP4 videos from a USB stick or from the CIC.</p>
+              <div class="app-status-row"><span class="status-badge">Alpha 1.0</span></div>
             </article>
-            <article class="app-card">
-              <h3>Fuel Log</h3>
-              <p>Keeps your refuellings and works out consumption and cost. Exports to USB.</p>
-              <div class="app-status-row"><span class="status-badge">Alpha &middot; Not tested in a car yet</span></div>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/fuel-log/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-fuel-log">Fuel Log</a></h3>
+              <p>Keeps your refuellings, consumption and fuel cost.</p>
+              <div class="app-status-row"><span class="status-badge">Alpha</span></div>
             </article>
-            <article class="app-card">
-              <h3>Driving Log</h3>
-              <p>Records your trips in the background, with speed, RPM and temperatures. Exports to USB.</p>
-              <div class="app-status-row"><span class="status-badge">Alpha &middot; Not tested in a car yet</span></div>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/driving-log/00-emulator.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-driving-log">Driving Log</a></h3>
+              <p>Records your trips in the background and exports them.</p>
+              <div class="app-status-row"><span class="status-badge">Alpha</span></div>
             </article>
           </div>
+          <!-- /app-cards -->
           <h3 class="apps-group">Planned<span></span></h3>
           <div class="apps-grid">
             <article class="app-card app-planned">
@@ -253,6 +270,519 @@
           </div>
         </div>
       </section>
+
+      <!-- app-pages: written by tools/build-apps.mjs -->
+      <dialog class="app-dialog" id="app-live-cockpit" aria-labelledby="app-live-cockpit-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-live-cockpit-name">Live Cockpit</h2>
+            <p>by TBE Dev &middot; Beta 1.5</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/live-cockpit/00-emulator.png" width="1280" height="480" alt="On the CIC, with headlights on" loading="lazy" />
+            <figcaption>On the CIC, with headlights on</figcaption>
+          </figure>
+          <div class="app-thumbs">
+            <button type="button" class="active" aria-label="On the CIC, with headlights on"><img src="./apps/live-cockpit/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Standard view"><img src="./apps/live-cockpit/01-standard-car.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Sport view"><img src="./apps/live-cockpit/02-sport-car.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Trip page"><img src="./apps/live-cockpit/03-trip-warm.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Choose the values you want to see"><img src="./apps/live-cockpit/04-values.png" width="1280" height="480" alt="" loading="lazy" /></button>
+          </div>
+          <div class="app-text">
+              <p>Full screen driving data with two looks, Standard and Sport: speed, RPM, coolant, oil and outside temperature, battery, fuel and range. The car is shown from above with its lights and doors, and a Trip page keeps consumption, average speed and the warm-up of the engine.</p>
+              <p>Pages 2 and 3 need the Live Data Reader app installed as well.</p>
+              <p>The available values depend on the car. If something is missing or wrong on yours, write below which car you have and what you see.</p>
+              <p>After you install it, restart the CIC.</p>
+              <p>The optional xDrive view shows how the torque is shared between the axles. If the car does not give the real value, the app shows an estimate and marks it &quot;estimated&quot;.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <ul><li>Torque and power, with coolant and oil temperature read from the engine</li><li>Gear, and the music that is playing at the bottom of the screen</li><li>xDrive view: torque read from the transfer case where the car gives it, otherwise marked &quot;estimated&quot;</li><li>Speed from the DSC unit, with other sources as fallback</li><li>Options &gt; Data sources: choose where a value comes from</li></ul>
+              <h4>Works well</h4>
+              <ul><li>The speed, the values and the real xDrive torque split, in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Gear and music line: checked only in the emulator so far</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-sport-displays" aria-labelledby="app-sport-displays-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-sport-displays-name">Sport Displays</h2>
+            <p>by TBE Dev &middot; Beta 1.0</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/sport-displays/00-emulator.png" width="1280" height="480" alt="Power and torque dials, with sample values" loading="lazy" />
+            <figcaption>Power and torque dials, with sample values</figcaption>
+          </figure>
+          <div class="app-thumbs">
+            <button type="button" class="active" aria-label="Power and torque dials, with sample values"><img src="./apps/sport-displays/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Second page: turn the knob to change. Sample values"><img src="./apps/sport-displays/01-values.png" width="1280" height="480" alt="" loading="lazy" /></button>
+          </div>
+          <div class="app-text">
+              <p>Two large dials for power and torque, with smaller values below them: boost, rail pressure, oil, coolant and intake air temperature, air pressure. Turn the controller to make the dials smaller and the values bigger, with a bar for the engine speed and the gear.</p>
+              <p>In Options you choose the values and the end of the scales (maximum power, torque and rpm). This only changes the drawing.</p>
+              <p>After you install it, restart the CIC.</p>
+              <p>Which values are shown depends on the car. If the app does not know your engine it says so. It only reads, it does not change anything on the car.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <h4>Works well</h4>
+              <ul><li>Power, torque and the other values, in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>The movement of the dials is not smooth yet, it still lags. The fix comes with the next update</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-fault-codes" aria-labelledby="app-fault-codes-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-fault-codes-name">Fault Memory</h2>
+            <p>by TBE Dev &middot; Beta 2.0</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/fault-codes/00-emulator.png" width="1280" height="480" alt="Control units and their faults, with sample faults" loading="lazy" />
+            <figcaption>Control units and their faults, with sample faults</figcaption>
+          </figure>
+          <div class="app-text">
+              <p>Lists the control units that answer on the left and their stored faults on the right. Many codes have a short text, the others show only the number.</p>
+              <p>How to use it: switch on the ignition, open the app and wait about a minute until everything is read.</p>
+              <p>The faults of one unit or of all units can be cleared. Clear only while the car is standing still, with the ignition on and the engine off. Clearing a code does not repair the fault, and it comes back if the cause is still there. Write the codes down first.</p>
+              <p>Which units answer depends on the car.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <ul><li>New pages: control units on the left, their faults on the right</li><li>Texts for common faults</li><li>Clear the faults of one unit or of all units</li><li>New way to reach the control units, for E and F series</li></ul>
+              <h4>Works well</h4>
+              <ul><li>Reading and clearing faults, in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Other cars: not confirmed yet</li><li>More fault texts: some codes show only the number</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-dpf-life" aria-labelledby="app-dpf-life-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-dpf-life-name">DPF Life</h2>
+            <p>by TBE Dev &middot; Beta 1.0</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/dpf-life/00-emulator.png" width="1280" height="480" alt="The filter as the engine reports it, with sample values" loading="lazy" />
+            <figcaption>The filter as the engine reports it, with sample values</figcaption>
+          </figure>
+          <div class="app-text">
+              <p>Shows what the engine knows about the diesel particulate filter: soot load, oil ash, exhaust temperature, differential pressure, whether a regeneration is requested or running, the distance since the last one and how much filter life is left.</p>
+              <p>How to use it: switch on the ignition, open the app and wait until the engine answers. It only reads, it cannot start or stop a regeneration.</p>
+              <p>For diesel engines only. An engine the app does not know shows &quot;This engine is not supported&quot;. If the engine gives no filter values, the app says &quot;No DPF data from the engine&quot;.</p>
+              <p>Which values are shown depends on the car.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <h4>Works well</h4>
+              <ul><li>The app opens and runs in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Filter values: not confirmed yet, our test car has no particulate filter</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-mini-view" aria-labelledby="app-mini-view-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-mini-view-name">Mini View</h2>
+            <p>by TBE Dev &middot; Beta 1.0</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/mini-view/00-emulator.png" width="1280" height="480" alt="Two values next to the clock, with sample values" loading="lazy" />
+            <figcaption>Two values next to the clock, with sample values</figcaption>
+          </figure>
+          <div class="app-thumbs">
+            <button type="button" class="active" aria-label="Two values next to the clock, with sample values"><img src="./apps/mini-view/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Choose the two values"><img src="./apps/mini-view/01-settings.png" width="1280" height="480" alt="" loading="lazy" /></button>
+          </div>
+          <div class="app-text">
+              <p>Shows one or two values next to the clock while you use the normal menus. Choose from coolant, oil, boost, engine speed, speed, power, torque, outside temperature, range and fuel.</p>
+              <p>How to use it: open the app, choose First value and Second value, then tick &quot;Show by the clock&quot;. The values appear after you close the app, and again after every start of the CIC. Untick it to remove them.</p>
+              <p>After you install it, restart the CIC.</p>
+              <p>Which values are shown depends on the car.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <h4>Works well</h4>
+              <ul><li>The values next to the clock, in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Other cars: not confirmed yet</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-perf-timer" aria-labelledby="app-perf-timer-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-perf-timer-name">Performance Timer</h2>
+            <p>by TBE Dev &middot; Beta</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/perf-timer/00-emulator.png" width="1280" height="480" alt="Two runs from 0 to 100 km/h, sample drive" loading="lazy" />
+            <figcaption>Two runs from 0 to 100 km/h, sample drive</figcaption>
+          </figure>
+          <div class="app-thumbs">
+            <button type="button" class="active" aria-label="Two runs from 0 to 100 km/h, sample drive"><img src="./apps/perf-timer/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="During a run, sample drive"><img src="./apps/perf-timer/01-running.png" width="1280" height="480" alt="" loading="lazy" /></button>
+          </div>
+          <div class="app-text">
+              <p>Measures acceleration (0-50, 0-100, 0-150, 0-200 km/h), rolling runs such as 50-100, 80-120 and 100-200 km/h, 1/8 and 1/4 mile, and braking from 100 km/h. The best results are kept.</p>
+              <p>There are two styles, chosen in Options. Classic is the default. Modern measures all ranges at once and has a graph and a history of the last 60 runs.</p>
+              <p>The times come from the speed the car sends. Which values are shown depends on the car.</p>
+              <p>After you install it, restart the CIC.</p>
+              <p>Use it only where it is legal and safe.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <ul><li>Options &gt; Modern: all ranges measured at once, with graph and history</li><li>Brake bar works without a brake pressure signal</li><li>Speed from the DSC unit, with other sources as fallback</li><li>Options &gt; Data sources and Collect logs</li></ul>
+              <h4>Works well</h4>
+              <ul><li>The app runs in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>The times have not been compared with a GPS timer</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-ambient" aria-labelledby="app-ambient-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-ambient-name">Ambient Mode</h2>
+            <p>by TBE Dev &middot; Beta</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/ambient/00-emulator.png" width="1280" height="480" alt="On the CIC" loading="lazy" />
+            <figcaption>On the CIC</figcaption>
+          </figure>
+          <div class="app-thumbs">
+            <button type="button" class="active" aria-label="On the CIC"><img src="./apps/ambient/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Ambient screen"><img src="./apps/ambient/01-ambient.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="Top bar"><img src="./apps/ambient/02-bar.png" width="1280" height="480" alt="" loading="lazy" /></button>
+          </div>
+          <div class="app-text">
+              <p>A dark, calm screen for the CIC: the clock in the middle, and speed, RPM, coolant and outside temperature below it. There is also a thin bar for the top of the screen with the same values.</p>
+              <p>After you install it, restart the CIC.</p>
+              <p>Turn the controller or press a key to close it. Which values are shown depends on the car.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <ul><li>Speed from the DSC unit, with other sources as fallback</li></ul>
+              <h4>Works well</h4>
+              <ul><li>The clock and the values, in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Which values are shown on other cars</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-live-data" aria-labelledby="app-live-data-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-live-data-name">Live Data Reader</h2>
+            <p>by TBE Dev &middot; Beta</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/live-data/00-emulator.png" width="1280" height="480" alt="Status page" loading="lazy" />
+            <figcaption>Status page</figcaption>
+          </figure>
+          <div class="app-text">
+              <p>Runs in the background and reads live vehicle data for pages 2 and 3 of Live Cockpit. It only reads, it does not change anything on the car. Open it once and check that the status is On.</p>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-system-info" aria-labelledby="app-system-info-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-system-info-name">System Information</h2>
+            <p>by TBE Dev &middot; Beta</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/system-info/00-emulator.png" width="1280" height="480" alt="An example unit. Yours shows its own data" loading="lazy" />
+            <figcaption>An example unit. Yours shows its own data</figcaption>
+          </figure>
+          <div class="app-text">
+              <p>One page with the type of the CIC, its software and HMI build, the video processor image, a connected USB stick, an installed Android Auto plugin and four coding values. It also tells whether this CIC suits Android Auto.</p>
+              <p>Open it from Custom Apps, there is nothing to set. It only reads, it does not change the coding.</p>
+              <p>If your software is not known to the app, the coding rows show &quot;--&quot;. A phone on the USB port is not shown, only a stick.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <h4>Works well</h4>
+              <ul><li>The page opens and shows its data, in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Software versions the app does not know: the coding rows show &quot;--&quot;</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-bmw-error-snake" aria-labelledby="app-bmw-error-snake-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-bmw-error-snake-name">Error Snake</h2>
+            <p>by TBE Dev &middot; Beta</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/bmw-error-snake/00-emulator.png" width="1280" height="480" alt="Three trailers collected, warnings on the road" loading="lazy" />
+            <figcaption>Three trailers collected, warnings on the road</figcaption>
+          </figure>
+          <div class="app-text">
+              <p>A Snake game played with the controller. Tilt or turn it to steer. Collect the green marks to add trailers and stay away from the warning lights, they take a trailer away. From the fourth pickup there can be oil on the road, which makes the train slide. The best score is saved. Play only while parked.</p>
+              <p>Sound can be switched on or off on the first page. After you install it, restart the CIC.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <ul><li>Lamps on the car: indicators, brake lights, a flash of the headlights for a pickup</li><li>Oil on the road</li><li>Sound for the engine, pickups and warnings, with an On / Off row</li></ul>
+              <h4>Works well</h4>
+              <ul><li>The game, in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Sound: not confirmed in a car yet</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-freedoom" aria-labelledby="app-freedoom-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-freedoom-name">Freedoom</h2>
+            <p>by TBE Dev &middot; Beta</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <div class="app-text">
+              <p>Freedoom Phase 1 on an open source retro FPS engine (GPLv2), played with the controller. It is the largest app in the store, so the copy to the CIC takes longer. Play only while parked.</p>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-xdrive-switch" aria-labelledby="app-xdrive-switch-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-xdrive-switch-name">xDrive Switch</h2>
+            <p>by TBE Dev &middot; Alpha</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="xDrive on, with sample values" loading="lazy" />
+            <figcaption>xDrive on, with sample values</figcaption>
+          </figure>
+          <div class="app-thumbs">
+            <button type="button" class="active" aria-label="xDrive on, with sample values"><img src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="The notice when you open it for the first time"><img src="./apps/xdrive-switch/01-notice.png" width="1280" height="480" alt="" loading="lazy" /></button>
+          </div>
+          <p class="app-alpha">This app is still being tested and may not work on your car.</p>
+          <div class="app-text">
+              <div class="warning-box" role="note">
+              <h3>WARNING. READ THIS FIRST</h3>
+              <p>xDrive Switch changes how your car drives. With xDrive off, only the rear wheels are driven: the car can lose grip and slide more easily, especially on wet, snowy or slippery roads. Switch only while the car is standing still. Use it only where it is legal and safe. You are always responsible for how you drive.</p>
+              <p>You use this app at your own risk. As far as the law allows, we are not responsible for any damage to the car, its parts, other property or people, or for any effect on warranty, insurance or road approval.</p>
+              <p>This app is in ALPHA: it is still being tested and may not work on your car.</p>
+              </div>
+              <h4>What it does</h4>
+              <p>Turns xDrive off, so you drive with rear-wheel drive only, and turns it back on, directly from the CIC screen. No laptop needed.</p>
+              <h4>How it works</h4>
+              <p>The app does not flash, code or modify any control unit. It only sends a temporary command to the car: the same factory diagnostic command that is already built into the control unit. xDrive comes back by itself after the ignition is switched off. The car may store a fault entry saying that the clutch was switched off by diagnosis.</p>
+              <p>This is an independent app. It is not made or approved by the car manufacturer.</p>
+              <h4>Which cars</h4>
+              <p>Works: E90 with xDrive, tested on our own car. E91 and E92 use the same control units.</p>
+              <p>Should work, not confirmed in a car yet: E60, E61, E70, E71, E84, F01, F02, F06, F07, F10, F11, F12, F13, F20, F21, F25, F30, F31 with xDrive and CIC.</p>
+              <p>Does not work: X6 ActiveHybrid (E72), cars without xDrive, and cars with CCC, NBT or the small-screen CIC.</p>
+              <p>The app recognises your car by its control units and stays locked if it does not know them. Run the free Compatibility Check before you buy.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <h4>Works well</h4>
+              <ul><li>Switching xDrive off and on again, in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>The other models from the list above: not confirmed in a car yet</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Paid add-on: &euro;5 + tax</strong>, one-time, for one vehicle VIN. You need a Custom Apps license first. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-mp4-player" aria-labelledby="app-mp4-player-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-mp4-player-name">MP4 Player</h2>
+            <p>by TBE Dev &middot; Alpha 1.0</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/mp4-player/00-emulator.png" width="1280" height="480" alt="A test video with the progress bar" loading="lazy" />
+            <figcaption>A test video with the progress bar</figcaption>
+          </figure>
+          <p class="app-alpha">This app is still being tested and may not work on your car.</p>
+          <div class="app-text">
+              <p>Make a folder named CICMP4 on the USB stick and put your MP4 files in it. Watch plays them from the stick. Manage copies them to the hard disk of the CIC, plays them from there and deletes them. OPTION switches to full screen, and leaving the app ends the video.</p>
+              <p>Most videos have to be converted first. Use MP4 with MPEG-4 video, 640 x 360, at most 30 pictures per second, and mono AAC sound at 32 kHz. The app tells you when it cannot play a file.</p>
+              <p>The picture is shown only while the car is parked, unless you change this in Settings. The driver must not watch videos while driving.</p>
+              <p>After you install it, restart the CIC.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <h4>Works well</h4>
+              <ul><li>The app opens and runs in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Sound: not confirmed in a car yet</li><li>Most videos still have to be converted on a PC first</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-fuel-log" aria-labelledby="app-fuel-log-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-fuel-log-name">Fuel Log</h2>
+            <p>by TBE Dev &middot; Alpha</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/fuel-log/00-emulator.png" width="1280" height="480" alt="Statistics, with sample refuellings" loading="lazy" />
+            <figcaption>Statistics, with sample refuellings</figcaption>
+          </figure>
+          <div class="app-thumbs">
+            <button type="button" class="active" aria-label="Statistics, with sample refuellings"><img src="./apps/fuel-log/00-emulator.png" width="1280" height="480" alt="" loading="lazy" /></button>
+            <button type="button" aria-label="All refuellings, sample data"><img src="./apps/fuel-log/01-all.png" width="1280" height="480" alt="" loading="lazy" /></button>
+          </div>
+          <p class="app-alpha">This app is still being tested and may not work on your car.</p>
+          <div class="app-text">
+              <p>Add New saves a refuelling: date, mileage, litres, price per litre and whether the tank was filled to the top. The app fills in the mileage and the tank level when the car sends them. Statistics shows consumption, distance, cost and average price, and needs at least two refuellings.</p>
+              <p>Set the capacity of your tank in Settings first. Values the app works out by itself are marked &quot;estimated&quot;.</p>
+              <p>Export All Data saves the log on a USB stick as a JSON file or shows it as QR codes for your phone. The QR codes hold the newest refuellings when the log is long.</p>
+              <p>After you install it, restart the CIC.</p>
+              <p>Deleting the app deletes the log too, an update keeps it.</p>
+              <p>Which values are shown depends on the car.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <h4>Works well</h4>
+              <ul><li>The app opens and runs in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Mileage and tank level filled in by the car: not confirmed yet</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-driving-log" aria-labelledby="app-driving-log-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-driving-log-name">Driving Log</h2>
+            <p>by TBE Dev &middot; Alpha</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/driving-log/00-emulator.png" width="1280" height="480" alt="A made-up trip, with its QR code" loading="lazy" />
+            <figcaption>A made-up trip, with its QR code</figcaption>
+          </figure>
+          <p class="app-alpha">This app is still being tested and may not work on your car.</p>
+          <div class="app-text">
+              <p>Switch Recording on and the CIC records every trip while the engine runs, also when the app is closed. Recording is off until you switch it on.</p>
+              <p>Logs shows each trip: distance, duration, average and highest speed, highest rpm, water and oil temperature and battery voltage. Interval sets how often a row is saved. Export copies the trips to a USB stick as files, and a trip can be shown as a QR code.</p>
+              <p>With navigation the position of the car is saved too. The trips stay on the CIC and on your stick, the app does not send them anywhere.</p>
+              <p>After you install it, restart the CIC. Deleting the app deletes the trips too, an update keeps them.</p>
+              <p>Which values are shown depends on the car.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <h4>Works well</h4>
+              <ul><li>The app opens and runs in our test car, an E90</li></ul>
+              <h4>Still to do</h4>
+              <ul><li>Long trips, export and the position from navigation: not confirmed in a car yet</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license: &euro;20 + tax</strong>, one-time, for one vehicle VIN. Bought inside the CIC Hub app.</p>
+            <a class="btn btn-accent btn-auto" data-download-exe="1" href="https://github.com/TBogdanE/CIC-Hub-Ultimate/releases" target="_blank" rel="noopener">Download CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <!-- /app-pages -->
 
       <!-- How It Works -->
       <section class="section" id="how-it-works">
@@ -528,5 +1058,6 @@
         .catch(() => {});
     })();
   </script>
+  <script src="./apps.js"></script>
 </body>
 </html>

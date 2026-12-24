@@ -18,19 +18,19 @@ Windows desktop utility & USB installer for classic **CIC** infotainment systems
 - **TBE Dev Custom Apps Suite (HDD-only installs & updates — zero Flash writes after Step 1):**
   - **Live Cockpit** 1.5 *(Beta)*: Speed, RPM, temperatures, fuel, range and trip data live on the CIC screen, in two looks: Standard and Sport.
   - **Sport Displays** 1.0 *(Beta)*: Power, torque, boost, rail pressure and temperatures, read from the engine and shown as large dials or large values.
-  - **Fault Memory** 2.0 *(Beta)*: Reads the fault codes of the control units and shows which are present and which are stored. It can also ask a control unit to clear them. Clearing does not repair the cause and is not confirmed in a car yet.
+  - **Fault Memory** 2.0 *(Beta)*: Reads the fault codes of the control units and shows which are present and which are stored. It can also ask a control unit to clear them. Clearing does not repair the cause.
   - **DPF Life** 1.0 *(Beta)*: Shows what the engine reports about its diesel particulate filter. It only reads and does not start a regeneration. The values are not confirmed in a car yet.
-  - **Mini View** 1.0 *(Beta; Not tested in a car yet)*: One or two values of your choice, such as speed or coolant temperature, next to the clock of the CIC menus.
+  - **Mini View** 1.0 *(Beta)*: One or two values of your choice, such as speed or coolant temperature, next to the clock of the CIC menus.
   - **Performance Timer** *(Beta)*: Acceleration timer for 0–100 km/h and split-speed runs.
   - **Ambient Mode** *(Beta)*: A calm, dark screen for night driving: the clock, with speed, RPM and temperatures.
   - **Live Data Reader** *(Beta)*: Add-on for Live Cockpit. Runs in the background and supplies the data for pages 2 and 3.
-  - **System Information** *(Beta; Not tested in a car yet)*: Shows which CIC hardware, software and coding you have, and whether Android Auto fits it. It only reads.
+  - **System Information** *(Beta)*: Shows which CIC hardware, software and coding you have, and whether Android Auto fits it. It only reads.
   - **Error Snake** *(Beta)*: Snake game for the rotary controller: collect trailers, dodge the warnings. The best score is saved. Only while parked.
   - **Freedoom** *(Beta)*: Retro FPS powered by Freedoom Phase 1 (BSD) and the open-source GPLv2 Doom engine. Only while parked.
   - **xDrive Switch** *(Alpha; Paid add-on · €5 + tax)*: Turns xDrive off, so you drive with rear-wheel drive only, and turns it back on from the CIC screen. [Read the warning first](https://tbogdane.github.io/CIC-Hub-Ultimate/#xdrive-switch).
-  - **MP4 Player** 1.0 *(Alpha; Not tested in a car yet)*: Plays videos from the USB stick or the hard disk, after you convert them on your PC with the included tool. Only while parked.
-  - **Fuel Log** *(Alpha; Not tested in a car yet)*: Keeps your refuellings and works out consumption and cost. Exports to USB.
-  - **Driving Log** *(Alpha; Not tested in a car yet)*: Records your trips in the background, with speed, RPM and temperatures. Exports to USB.
+  - **MP4 Player** 1.0 *(Alpha)*: Plays videos from the USB stick or the hard disk, after you convert them on your PC with the included tool. Only while parked.
+  - **Fuel Log** *(Alpha)*: Keeps your refuellings and works out consumption and cost. Exports to USB.
+  - **Driving Log** *(Alpha)*: Records your trips in the background, with speed, RPM and temperatures. Exports to USB.
 - **Free Read-Only Compatibility Check:** available inside the desktop app after creating an account (indicative check for OBD coding flags; zero Flash writes).
 - **Clean Stock Uninstall Tool:** removes both Flash plugin/license and HDD runtime/apps completely, restoring stock behavior.
 
