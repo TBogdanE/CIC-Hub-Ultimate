@@ -87,6 +87,7 @@
           <span class="nav-beta">BETA</span>
         </a>
         <nav class="nav-links" aria-label="Primary">
+          <a class="nav-awd" href="#awd">AWD ON/OFF</a>
           <a href="#apps">Included Apps</a>
           <a href="#how-it-works">How It Works</a>
           <a href="#pricing">Pricing</a>
@@ -118,6 +119,33 @@
           <p class="hero-beta-note">
             <strong>BETA Notice:</strong> Everything is currently in <strong>BETA</strong> &mdash; some features and behavior may vary from vehicle to vehicle depending on CIC firmware, hardware variant, or OBD coding. Provided &ldquo;as is&rdquo; (<a class="legal-link" href="./legal.html#terms">Terms &amp; Disclaimer</a>).
           </p>
+        </div>
+      </section>
+
+      <!-- AWD ON/OFF -->
+      <section class="section awd-section" id="awd">
+        <div class="container">
+          <div class="awd-card">
+            <div class="awd-copy">
+              <p class="awd-kicker">New: xDrive Switch <span class="tag-chip">ALPHA</span></p>
+              <h2>AWD ON. AWD OFF. <span>From your CIC screen.</span></h2>
+              <p>Switch your xDrive between all-wheel drive and rear-wheel drive with the iDrive controller. No laptop, no coding. Switch the ignition off and all-wheel drive is back.</p>
+              <p class="awd-note">Paid add-on: &euro;6 + tax, one-time. Use it at your own risk and only where it is legal and safe.</p>
+              <div class="awd-actions">
+                <a class="btn btn-accent btn-auto" href="#xdrive-switch">How it works and which cars</a>
+                <a class="btn btn-ghost btn-auto" href="#app-xdrive-switch">See the pictures</a>
+              </div>
+            </div>
+            <div class="awd-demo" data-awd="on">
+              <div class="awd-switch" role="group" aria-label="Try the switch">
+                <button type="button" data-set="on" aria-pressed="true">AWD ON</button>
+                <button type="button" data-set="off" aria-pressed="false">AWD OFF</button>
+              </div>
+              <img class="awd-on" src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="The app with xDrive on: all four wheels are driven" />
+              <img class="awd-off" src="./apps/xdrive-switch/03-off.png" width="1280" height="480" alt="The app with xDrive off: only the rear wheels are driven" />
+              <small>Pictures from our emulator, with sample values.</small>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -277,6 +305,30 @@
           <!-- /xdrive-text -->
         </div>
       </section>
+
+      <!-- Shown once, on the first visit (apps.js) -->
+      <dialog class="app-dialog awd-popup" id="awdPopup" aria-labelledby="awdPopupTitle">
+        <div class="app-dialog-head">
+          <h2 id="awdPopupTitle">New: AWD ON/OFF on your CIC</h2>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <div class="awd-demo" data-awd="on">
+            <div class="awd-switch" role="group" aria-label="Try the switch">
+              <button type="button" data-set="on" aria-pressed="true">AWD ON</button>
+              <button type="button" data-set="off" aria-pressed="false">AWD OFF</button>
+            </div>
+            <img class="awd-on" src="./apps/xdrive-switch/00-emulator.png" width="1280" height="480" alt="The app with xDrive on: all four wheels are driven" />
+            <img class="awd-off" src="./apps/xdrive-switch/03-off.png" width="1280" height="480" alt="The app with xDrive off: only the rear wheels are driven" />
+            <small>Pictures from our emulator, with sample values.</small>
+          </div>
+          <p>Switch your xDrive between all-wheel drive and rear-wheel drive, right from the CIC screen.</p>
+          <div class="awd-actions">
+            <a class="btn btn-accent btn-auto" href="#xdrive-switch" data-close>Show me xDrive Switch</a>
+            <button type="button" class="btn btn-ghost btn-auto" data-close>Not now</button>
+          </div>
+        </div>
+      </dialog>
 
       <!-- app-pages: written by tools/build-apps.mjs -->
       <dialog class="app-dialog" id="app-live-cockpit" aria-labelledby="app-live-cockpit-name">

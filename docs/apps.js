@@ -1,4 +1,4 @@
-/* The details page of an app: opened by its card or by a link such as #app-live-cockpit. */
+/* The details page of an app, opened by its card or by a link such as #app-live-cockpit; the AWD ON/OFF demo and its popup. */
 (function () {
   const open = () => {
     const id = window.location.hash.slice(1);
@@ -30,6 +30,34 @@
     );
   });
 
+  document.querySelectorAll('.awd-demo').forEach((demo) => {
+    const buttons = demo.querySelectorAll('[data-set]');
+    const set = (to) => {
+      demo.dataset.awd = to;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === to)));
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => set(b.dataset.set)));
+    demo.querySelectorAll('img').forEach((i) => i.addEventListener('click', () => set(demo.dataset.awd === 'on' ? 'off' : 'on')));
+  });
+
   window.addEventListener('hashchange', open);
   open();
+
+  /* Once per visitor, and only on a plain visit: not over a payment or password page, nor over a link to a part of the page */
+  const SEEN = 'cic-awd-popup-seen';
+  const popup = document.getElementById('awdPopup');
+  const store = (f) => {
+    try {
+      return f(window.localStorage);
+    } catch {
+      return null;
+    }
+  };
+  if (popup && !window.location.hash && !document.getElementById('viewLanding').classList.contains('hidden') && !store((l) => l.getItem(SEEN))) {
+    setTimeout(() => {
+      if (document.querySelector('dialog[open]') || window.location.hash) return;
+      popup.showModal();
+      store((l) => l.setItem(SEEN, '1'));
+    }, 1200);
+  }
 })();
