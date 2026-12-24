@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="shortcut icon" href="./icon.ico" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
   <div class="beta-corner" id="betaCorner">BETA</div>
@@ -130,16 +130,16 @@
             <p>For snow play, drifting and sliding, not for daily driving: DSC goes off too. All-wheel drive comes back by itself after you switch the ignition off.</p>
             <div class="awd-list" role="group" aria-label="Show the car with xDrive on or off">
               <button type="button" data-set="on" aria-pressed="true">xDrive - ON</button>
-              <button type="button" class="awd-warn-btn" id="btnAwdWarning" aria-haspopup="dialog" aria-controls="xdriveWarningDialog">
-                <svg class="awd-warn-ico" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 2.5L18 16.5H2L10 2.5Z"/>
-                  <path d="M10 8v4"/>
-                  <circle cx="10" cy="14.2" r="0.6" fill="currentColor"/>
-                </svg>
-                <span>WARNING &mdash; Read This First</span>
-              </button>
               <button type="button" data-set="off" aria-pressed="false">xDrive - OFF</button>
             </div>
+            <button type="button" class="awd-warn-btn" id="btnAwdWarning" aria-haspopup="dialog" aria-controls="xdriveWarningDialog">
+              <svg class="awd-warn-ico" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 2.5L18 16.5H2L10 2.5Z"/>
+                <path d="M10 8v4"/>
+                <circle cx="10" cy="14.2" r="0.6" fill="currentColor"/>
+              </svg>
+              <span>WARNING &mdash; Read This First</span>
+            </button>
             <p class="awd-more"><a href="#xdrive-switch">How it works and which cars</a></p>
             <p class="awd-small">Paid add-on in Alpha, &euro;6 + tax, one-time. Use it at your own risk.</p>
           </div>
@@ -1058,6 +1058,6 @@
         .catch(() => {});
     })();
   </script>
-  <script src="./apps.js"></script>
+  <script src="./apps.js?v=2"></script>
 </body>
 </html>

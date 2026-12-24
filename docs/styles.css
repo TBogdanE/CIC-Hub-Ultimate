@@ -1109,7 +1109,7 @@ body:has(.app-dialog[open]) {
 
 /* The two rows of the app, with the selection of the CIC */
 .awd-list {
-  margin: 26px 0 24px;
+  margin: 26px 0 14px;
   max-width: 330px;
 }
 
@@ -1155,28 +1155,36 @@ body:has(.app-dialog[open]) {
   background: radial-gradient(circle, #f4f7f8 0 4px, transparent 4.8px);
 }
 
-.awd-list button.awd-warn-btn {
-  margin: 8px 0;
-  padding: 10px 14px;
-  gap: 12px;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.55);
+.awd-warn-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 330px;
+  margin: 0 0 22px;
+  padding: 11px 15px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.72);
   border-radius: var(--radius-sm);
   color: #fbbf24;
+  font-family: var(--font);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.02em;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.awd-list button.awd-warn-btn::before {
-  display: none;
-}
-
-.awd-list button.awd-warn-btn:hover {
-  background: rgba(245, 158, 11, 0.22);
-  border-color: rgba(251, 191, 36, 0.85);
+.awd-warn-btn:hover {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: #fbbf24;
   color: #fde68a;
+}
+
+.awd-warn-btn:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
 }
 
 .awd-warn-ico {
@@ -1442,7 +1450,8 @@ body:has(.warn-dialog[open]) {
   .awd-copy h2 {
     font-size: 28px;
   }
-  .awd-list {
+  .awd-list,
+  .awd-warn-btn {
     max-width: none;
   }
   .awd-stage {
