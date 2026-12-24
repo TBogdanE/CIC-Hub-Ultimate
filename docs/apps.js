@@ -38,6 +38,14 @@
     })
   );
 
+  const warnBtn = document.getElementById('btnAwdWarning');
+  const warnDialog = document.getElementById('xdriveWarningDialog');
+  if (warnBtn && warnDialog) {
+    warnBtn.addEventListener('click', () => {
+      if (!warnDialog.open) warnDialog.showModal();
+    });
+  }
+
   window.addEventListener('hashchange', open);
   open();
 

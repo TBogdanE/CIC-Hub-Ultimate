@@ -130,6 +130,14 @@
             <p>For snow play, drifting and sliding, not for daily driving: DSC goes off too. All-wheel drive comes back by itself after you switch the ignition off.</p>
             <div class="awd-list" role="group" aria-label="Show the car with xDrive on or off">
               <button type="button" data-set="on" aria-pressed="true">xDrive - ON</button>
+              <button type="button" class="awd-warn-btn" id="btnAwdWarning" aria-haspopup="dialog" aria-controls="xdriveWarningDialog">
+                <svg class="awd-warn-ico" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 2.5L18 16.5H2L10 2.5Z"/>
+                  <path d="M10 8v4"/>
+                  <circle cx="10" cy="14.2" r="0.6" fill="currentColor"/>
+                </svg>
+                <span>WARNING &mdash; Read This First</span>
+              </button>
               <button type="button" data-set="off" aria-pressed="false">xDrive - OFF</button>
             </div>
             <p class="awd-more"><a href="#xdrive-switch">How it works and which cars</a></p>
@@ -308,6 +316,20 @@
           <!-- /xdrive-text -->
         </div>
       </section>
+
+      <!-- Warning popup opened from the AWD ON/OFF section -->
+      <dialog class="warn-dialog" id="xdriveWarningDialog" aria-labelledby="xdriveWarningTitle">
+        <button type="button" class="awd-x" data-close aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+        <div class="warn-dialog-body">
+          <h3 id="xdriveWarningTitle">WARNING. READ THIS FIRST</h3>
+          <p>Made for snow play, drifting and sliding, in a safe place away from public roads. Not for daily driving: with xDrive off, DSC (stability control) and other 4x4 systems are switched off too, and the car can slide much more easily.</p>
+          <p>You use this app at your own risk. As far as the law allows, we are not responsible for damage to the car, its parts, other property or people, or for effects on warranty, insurance or road approval.</p>
+          <p>Nothing is written to flash and no control unit is modified. The app only sends the car its own factory command.</p>
+          <div class="warn-dialog-actions">
+            <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+          </div>
+        </div>
+      </dialog>
 
       <!-- Shown once, on the first visit; apps.js puts the car in -->
       <dialog class="awd-popup" id="awdPopup" aria-labelledby="awdPopupTitle" data-awd="on">

@@ -1155,6 +1155,34 @@ body:has(.app-dialog[open]) {
   background: radial-gradient(circle, #f4f7f8 0 4px, transparent 4.8px);
 }
 
+.awd-list button.awd-warn-btn {
+  margin: 8px 0;
+  padding: 10px 14px;
+  gap: 12px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  border-radius: var(--radius-sm);
+  color: #fbbf24;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.awd-list button.awd-warn-btn::before {
+  display: none;
+}
+
+.awd-list button.awd-warn-btn:hover {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.85);
+  color: #fde68a;
+}
+
+.awd-warn-ico {
+  flex: none;
+}
+
 .awd-copy .awd-more a {
   color: var(--text);
   font-weight: 600;
@@ -1293,8 +1321,52 @@ body:has(.app-dialog[open]) {
   background: rgba(8, 9, 10, 0.78);
 }
 
-body:has(.awd-popup[open]) {
+body:has(.awd-popup[open]),
+body:has(.warn-dialog[open]) {
   overflow: hidden;
+}
+
+.warn-dialog {
+  position: relative;
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  overflow: auto;
+  padding: 0;
+  background: #1c1810;
+  color: var(--text);
+  border: 1px solid rgba(245, 158, 11, 0.6);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.warn-dialog::backdrop {
+  background: rgba(8, 9, 10, 0.78);
+}
+
+.warn-dialog-body {
+  padding: 26px 32px 24px;
+  background: rgba(245, 158, 11, 0.1);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.warn-dialog-body h3 {
+  margin: 0 36px 12px 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fbbf24;
+}
+
+.warn-dialog-body p + p {
+  margin-top: 12px;
+}
+
+.warn-dialog-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .awd-popup-car {
