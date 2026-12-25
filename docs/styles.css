@@ -363,12 +363,14 @@ code {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .nav-cta {
-  padding: 7px 14px;
+  padding: 7px 13px;
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .container {
