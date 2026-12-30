@@ -19,7 +19,7 @@ const CHANNELS = [
   ['alpha', 'Alpha', 'Early versions. They may not work on your car.'],
 ];
 /** Apps without a card: not in the store yet, or shown only to owners of the add-on. Take a name out to show the app. */
-const NOT_YET = ['mp4-player', 'xdrive-f-test'];
+const NOT_YET = ['mp4-player', 'xdrive-f-test', 'service-mode'];
 /** Apps with a text and pictures of their own on the site. */
 const SITE_TEXT = {
   'service-mode': {
