@@ -110,6 +110,14 @@
     return CLEANABLE_ITEMS.has(lower.replace(/\.crswap$/, ''));
   }
 
+  /**
+   * Chrome and Edge refuse some names in a picked folder, on Windows for example everything that ends in .manifest,
+   * .cfg, .dll or .ini ("Name is not allowed"). No other stick helps, a ZIP does.
+   */
+  function isRefusedName(err) {
+    return err?.name === 'TypeError' && /name is not allowed/i.test(String(err.message));
+  }
+
   /** What went wrong on the stick, in words. Other errors stay as they are. */
   function stickError(err) {
     const texts = {
@@ -718,6 +726,11 @@
         } catch (err) {
           for (const entry of parts[1]) {
             await removeFileInHandle(dirHandle, entry.name).catch(() => {}); // the stick may be gone
+          }
+          if (isRefusedName(err)) {
+            await clearStaleCicArtifactsInHandle(dirHandle).catch(() => {});
+            emit(84, 'This browser may not write one of the files. You get a ZIP instead.');
+            return this.deliverEntries({ entries, target: { mode: 'zip' }, zipFilename, onStep });
           }
           throw stickError(err);
         }
