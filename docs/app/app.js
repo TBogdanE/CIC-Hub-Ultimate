@@ -51,8 +51,7 @@ const state = {
   view: 'welcome', // 'welcome' | 'buy' | 'flash' | 'store' | 'usb' | 'help' | 'contact' | 'garage' | 'licenses'; web: '' = firstPage() chooses
   isWeb: false,
   carId: '', // web: the car of My Garage whose store is open
-  supportsDirectUsb: false,
-  targetMode: 'usb', // 'usb' | 'folder' | 'zip'
+  targetMode: 'usb', // 'usb' | 'folder'. On the web every download is a ZIP
   drives: [],
   selectedDriveLetter: '',
   selectedFolderPath: '',
@@ -554,21 +553,15 @@ function onBrowserBack(e) {
 
 /* ---------- Rendering ---------- */
 function getDestinationShort() {
-  if (state.isWeb && state.targetMode === 'zip') return 'ZIP';
   const drive = getSelectedDrive();
-  if (state.isWeb) return drive ? drive.deviceId : 'ZIP / USB';
   return state.targetMode === 'usb' ? (drive ? drive.deviceId : 'USB') : 'Folder';
 }
 
 function renderSidebarUsb() {
+  if (state.isWeb) return; // the web has no list of sticks
   const dot = $('sidebarUsbDot');
   const text = $('sidebarUsbText');
-  if (state.isWeb && state.targetMode === 'zip') {
-    dot.className = 'dot ok';
-    text.textContent = 'Download ZIP mode';
-    return;
-  }
-  if (!state.isWeb && state.targetMode === 'folder') {
+  if (state.targetMode === 'folder') {
     dot.className = 'dot ok';
     text.textContent = state.selectedFolderPath ? 'Folder ready' : 'Folder mode';
     return;
@@ -576,14 +569,8 @@ function renderSidebarUsb() {
   const drive = getSelectedDrive();
   if (!drive) {
     dot.className = 'dot';
-    text.textContent = state.isWeb ? 'Select USB or ZIP' : 'No USB drive';
-  } else if (drive.looksUnsafeSystemDir) {
-    dot.className = 'dot warn';
-    text.textContent = `${drive.deviceId} · Unsafe folder`;
-  } else if (drive.hasForeignItems) {
-    dot.className = 'dot warn';
-    text.textContent = `${drive.deviceId} · Has other files`;
-  } else if (!state.isWeb && !drive.isFat32) {
+    text.textContent = 'No USB drive';
+  } else if (!drive.isFat32) {
     dot.className = 'dot warn';
     text.textContent = `${drive.deviceId} · ${drive.fileSystem}`;
   } else if (drive.isGpt) {
@@ -594,12 +581,11 @@ function renderSidebarUsb() {
     text.textContent = `${drive.deviceId} · ${drive.itemCount} items`;
   } else {
     dot.className = 'dot ok';
-    text.textContent = state.isWeb ? `${drive.deviceId} · Selected` : `${drive.deviceId} · FAT32`;
+    text.textContent = `${drive.deviceId} · FAT32`;
   }
 }
 
 function renderFlashView() {
-  document.body.classList.toggle('zip-mode', state.isWeb && state.targetMode === 'zip');
   const catalog = getCatalog();
   if (!catalog) return;
 
@@ -608,7 +594,7 @@ function renderFlashView() {
   $('flashMeta').textContent = `Version ${fc.version}`;
 
   const btn = $('btnInstallFlash');
-  btn.textContent = state.isWeb && state.targetMode === 'zip'
+  btn.textContent = state.isWeb
     ? 'Download Flash ZIP'
     : `Install to ${getDestinationShort()}`;
 
@@ -687,7 +673,7 @@ function updateStoreActionBar() {
   $('storeActionBar').classList.toggle('hidden', !show);
   if (show) {
     $('storeSelectedCount').textContent = `${n} ${n === 1 ? 'app' : 'apps'} selected`;
-    $('btnInstallEcosystem').textContent = state.isWeb && state.targetMode === 'zip'
+    $('btnInstallEcosystem').textContent = state.isWeb
       ? 'Download Apps ZIP'
       : `Install to ${getDestinationShort()}`;
   }
@@ -706,81 +692,9 @@ function noDriveText() {
 }
 
 function renderUsbView() {
+  if (state.isWeb) return; // only the steps for the stick, nothing to choose
   const listEl = $('usbList');
   listEl.innerHTML = '';
-
-  if (state.isWeb) {
-    if ($('usbPageSubtitle')) {
-      $('usbPageSubtitle').textContent =
-        'Choose Direct to USB Stick (Chrome/Edge/Brave desktop) or Download Ready-to-Copy ZIP (any browser or OS).';
-    }
-    if ($('webUsbPanel')) $('webUsbPanel').classList.remove('hidden');
-    if ($('webFat32Guide')) $('webFat32Guide').classList.remove('hidden');
-    if ($('btnFormatUsb')) $('btnFormatUsb').classList.add('hidden');
-    if ($('btnChooseFolder')) {
-      $('btnChooseFolder').textContent = 'Select USB Stick Folder';
-      $('btnChooseFolder').classList.toggle('hidden', !state.supportsDirectUsb);
-    }
-    if ($('btnWebModeDirect')) {
-      $('btnWebModeDirect').classList.toggle('active', state.targetMode === 'usb');
-      $('btnWebModeDirect').disabled = !state.supportsDirectUsb;
-    }
-    if ($('webModeDirectDesc') && !state.supportsDirectUsb) {
-      $('webModeDirectDesc').textContent =
-        'Not supported by this browser. Use Download Ready-to-Copy ZIP, or open CIC Hub Web in Chrome/Edge/Brave on desktop.';
-    }
-    if ($('btnWebModeZip')) {
-      $('btnWebModeZip').classList.toggle('active', state.targetMode === 'zip');
-    }
-
-    if (state.targetMode === 'zip') {
-      const row = document.createElement('div');
-      row.className = 'surface-row selected';
-      row.innerHTML = `
-        <div class="item-info">
-          <div class="item-title">Download Ready-to-Copy ZIP Active</div>
-          <div class="item-meta">Every build downloads a verified ZIP (including CAP/license.lic for Step 1). Extract its contents directly to the root of a clean FAT32 (MBR) USB stick.</div>
-        </div>
-        <span class="mono-meta ok">Universal</span>
-      `;
-      listEl.appendChild(row);
-      $('btnCleanUsb').disabled = true;
-      return;
-    }
-
-    const drive = getSelectedDrive();
-    if (!drive) {
-      const row = document.createElement('div');
-      row.className = 'surface-row';
-      row.innerHTML = `
-        <div class="item-info">
-          <div class="item-title">No USB stick folder selected yet</div>
-          <div class="item-meta">Plug in your FAT32 (MBR) USB stick, click <strong>Select USB Stick Folder</strong>, and choose the USB drive root.</div>
-        </div>
-      `;
-      listEl.appendChild(row);
-    } else {
-      const statusText = drive.looksUnsafeSystemDir
-        ? `Blocked (${drive.unsafeMarkers.join(', ')})`
-        : drive.hasForeignItems
-          ? 'Blocked · Has other files'
-          : drive.isEmpty
-            ? 'Empty'
-            : `${drive.itemCount} item(s)`;
-      const row = document.createElement('div');
-      row.className = 'surface-row selected';
-      row.innerHTML = `
-        <div class="item-info">
-          <div class="item-title">${esc(drive.deviceId)}</div>
-          <div class="item-meta">The browser cannot check the format: make sure the stick is FAT32 (MBR)</div>
-        </div>
-        <span class="mono-meta ${drive.looksUnsafeSystemDir || drive.hasForeignItems ? 'warn' : drive.isEmpty ? 'ok' : ''}">${esc(statusText)}</span>
-      `;
-      listEl.appendChild(row);
-    }
-    $('btnCleanUsb').disabled = !drive || drive.isEmpty || drive.looksUnsafeSystemDir || drive.hasForeignItems || state.busy;
-    return;
-  }
 
   if (state.drives.length === 0) {
     const row = document.createElement('div');
@@ -1027,104 +941,7 @@ async function runWithStrictCleanGuard(actionFn) {
   if (state.busy) return;
 
   if (state.isWeb) {
-    if (state.targetMode === 'zip') {
-      await actionFn({ mode: 'zip' });
-      return;
-    }
-    await refreshUsbDrives();
-    const drive = getSelectedDrive();
-    if (!drive) {
-      const actions = [];
-      if (state.supportsDirectUsb) {
-        actions.push({
-          label: 'Select USB Stick Folder',
-          className: 'btn btn-primary',
-          onClick: async () => {
-            closeModal();
-            try {
-              const picked = await window.cicHub.selectFolder();
-              if (!picked) return;
-              state.targetMode = 'usb';
-              await refreshUsbDrives();
-              await runWithStrictCleanGuard(actionFn);
-            } catch (err) {
-              showError('USB Selection Failed', cleanErr(err));
-            }
-          },
-        });
-      }
-      actions.push({
-        label: 'Download Ready-to-Copy ZIP',
-        className: state.supportsDirectUsb ? 'btn btn-ghost' : 'btn btn-primary',
-        onClick: async () => {
-          closeModal();
-          state.targetMode = 'zip';
-          renderAll();
-          await actionFn({ mode: 'zip' });
-        },
-      });
-      openModal({
-        title: 'Choose How to Deliver Files',
-        bodyHtml: state.supportsDirectUsb
-          ? `<p>Select your clean <strong>FAT32 (MBR)</strong> USB stick folder to write directly with SHA-256 read-back verification, or download a ready-to-copy ZIP archive.</p>${fat32Help()}`
-          : `<p>Download a verified ready-to-copy ZIP archive and extract its contents directly to the root of a clean <strong>FAT32 (MBR)</strong> USB stick.</p>${fat32Help()}`,
-        actions,
-      });
-      return;
-    }
-
-    if (drive.looksUnsafeSystemDir || drive.hasForeignItems) {
-      openModal({
-        title: drive.looksUnsafeSystemDir ? 'Unsafe Folder Selected' : 'This Folder Has Other Files',
-        bodyHtml: !drive.looksUnsafeSystemDir
-          ? `<p><strong>${esc(drive.deviceId)}</strong> contains files that are not from CIC Hub: ${drive.foreignItems.map(esc).join(', ')}.</p><p>Nothing was changed. Use an empty USB stick, or move these files somewhere else first.</p>`
-          : `<p><strong>${esc(drive.deviceId)}</strong> looks like a system or personal folder (${esc(drive.unsafeMarkers.join(', '))}). Choose your removable USB stick root instead, or download a ZIP.</p>`,
-        actions: [
-          { label: 'Cancel', className: 'btn btn-ghost', onClick: closeModal },
-          {
-            label: 'Download ZIP Instead',
-            className: 'btn btn-primary',
-            onClick: async () => {
-              closeModal();
-              state.targetMode = 'zip';
-              renderAll();
-              await actionFn({ mode: 'zip' });
-            },
-          },
-        ],
-      });
-      return;
-    }
-
-    if (!drive.isEmpty) {
-      const sample = drive.sampleItems.map(esc).join(', ');
-      openModal({
-        title: `Reset ${drive.deviceId} Before Installing`,
-        bodyHtml: `<p><strong>${esc(drive.deviceId)}</strong> already has CIC Hub files: ${sample}.</p><p>They are deleted before the new ones are written.</p>`,
-        actions: [
-          { label: 'Cancel', className: 'btn btn-ghost', onClick: closeModal },
-          {
-            label: 'Download ZIP Instead',
-            className: 'btn btn-ghost',
-            onClick: async () => {
-              closeModal();
-              await actionFn({ mode: 'zip' });
-            },
-          },
-          {
-            label: `Clean ${drive.deviceId} & Write`,
-            className: 'btn btn-primary',
-            onClick: async () => {
-              closeModal();
-              await actionFn({ mode: 'usb', allowAutoClean: true });
-            },
-          },
-        ],
-      });
-      return;
-    }
-
-    await actionFn({ mode: 'usb', allowAutoClean: false });
+    await actionFn();
     return;
   }
 
@@ -1259,6 +1076,9 @@ function appendProgress({ pct, message }, cls = '') {
 }
 
 /** What to do between the PC and the car. */
+const ZIP_NEXT =
+  'Unpack it and copy what is inside straight onto an empty FAT32 (MBR) stick, not in a folder. All the steps are in its README.';
+
 function stickReady(target) {
   return target.mode === 'folder'
     ? 'Copy what is inside this folder, not the folder itself, to an empty FAT32 stick.'
@@ -1308,7 +1128,7 @@ function finishBuild({ ok, targetDir, summary, errorMsg, deliveryMode = '' }) {
 }
 
 async function executeBuildFlash(target) {
-  beginBuild(`Installing VIN-Licensed Flash Plugin${forCar()}`);
+  beginBuild(`${state.isWeb ? 'Flash ZIP' : 'Installing VIN-Licensed Flash Plugin'}${forCar()}`);
   try {
     const res = await window.cicHub.buildFlashCore({ target, ...carOfStick() });
     await refreshUsbDrives();
@@ -1318,7 +1138,7 @@ async function executeBuildFlash(target) {
       targetDir: res.targetDir,
       deliveryMode: res.deliveryMode || '',
       summary: isZip
-        ? `Downloaded ${res.zipFilename} (${res.filesWritten} files including CAP/license.lic). Extract all files directly to the root of a clean FAT32 (MBR) USB stick, then plug into CIC glovebox port. Take the stick out as soon as the CIC restarts by itself.`
+        ? `Downloaded ${res.zipFilename}. ${ZIP_NEXT}`
         : `Done (${res.filesWritten} files including CAP/license.lic). ${stickReady(target)} Plug USB into CIC glovebox port. Take the stick out as soon as the CIC restarts by itself.`,
     });
   } catch (err) {
@@ -1331,7 +1151,7 @@ async function executeBuildFlash(target) {
 async function executeInstallEcosystem(target) {
   const ids = [...state.selectedEcosystemIds];
   if (ids.length === 0) return;
-  beginBuild(`Installing ${ids.length} ${ids.length === 1 ? 'App' : 'Apps'}${forCar()}`);
+  beginBuild(`${state.isWeb ? 'ZIP with' : 'Installing'} ${ids.length} ${ids.length === 1 ? 'App' : 'Apps'}${forCar()}`);
   try {
     const res = await window.cicHub.buildHddApps({
       selectedAppIds: ids,
@@ -1346,7 +1166,7 @@ async function executeInstallEcosystem(target) {
       targetDir: res.targetDir,
       deliveryMode: res.deliveryMode || '',
       summary: isZip
-        ? `Downloaded ${res.zipFilename} (${res.filesWritten} files). Extract directly to the root of a clean FAT32 (MBR) USB stick, plug into CIC, then Custom Apps > Manage Apps > Install and restart the CIC.`
+        ? `Downloaded ${res.zipFilename}. ${ZIP_NEXT}`
         : `Done (${res.filesWritten} files). ${stickReady(target)} Plug into CIC, then Custom Apps > Manage Apps > Install. When it is done, restart the CIC.`,
     });
   } catch (err) {
@@ -1367,7 +1187,7 @@ async function executeBuildStandalone(pkg, target) {
       targetDir: res.targetDir,
       deliveryMode: res.deliveryMode || '',
       summary: isZip
-        ? `Downloaded ${res.zipFilename} (${res.filesWritten} files). Extract all files directly to the root of a clean FAT32 (MBR) USB stick, then plug into CIC glovebox port.`
+        ? `Downloaded ${res.zipFilename}. ${ZIP_NEXT}`
         : `Done (${res.filesWritten} files). ${stickReady(target)} Plug USB into CIC glovebox port.`,
     });
   } catch (err) {
@@ -1389,7 +1209,7 @@ async function executeBuildCompatibilityCheck(target) {
       targetDir: res.targetDir,
       deliveryMode: res.deliveryMode || '',
       summary: isZip
-        ? `Downloaded ${res.zipFilename} (${res.filesWritten} files). Extract directly to the root of a clean FAT32 (MBR) USB stick, then plug into your CIC glovebox port.`
+        ? `Downloaded ${res.zipFilename}. ${ZIP_NEXT}`
         : `Done (${res.filesWritten} files written). ${stickReady(target)} Plug USB into your CIC glovebox port to run the read-only test.`,
     });
   } catch (err) {
@@ -1437,27 +1257,17 @@ async function openCompatibilityCheckModal() {
 
   const cc = info.compatibilityCheck;
   if (state.isWeb) {
-    const selectedDrive = getSelectedDrive();
-    const webActions = [{ label: 'Close', className: 'btn btn-ghost', onClick: closeModal }];
-    if (state.supportsDirectUsb) {
-      webActions.push({
-        label: selectedDrive ? `Write to ${selectedDrive.deviceId}` : 'Select USB & Write',
-        className: 'btn btn-ghost',
+    const webActions = [
+      { label: 'Close', className: 'btn btn-ghost', onClick: closeModal },
+      {
+        label: 'Download Test ZIP',
+        className: 'btn btn-primary',
         onClick: async () => {
           closeModal();
-          state.targetMode = 'usb';
-          await runWithStrictCleanGuard(executeBuildCompatibilityCheck);
+          await executeBuildCompatibilityCheck();
         },
-      });
-    }
-    webActions.push({
-      label: 'Download Ready-to-Copy ZIP',
-      className: 'btn btn-primary',
-      onClick: async () => {
-        closeModal();
-        await executeBuildCompatibilityCheck({ mode: 'zip' });
       },
-    });
+    ];
     openModal({
       title: 'Compatibility Check (Free Test)',
       wide: true,
@@ -2043,36 +1853,14 @@ function wireEvents() {
     try {
       const picked = await window.cicHub.selectFolder();
       if (picked) {
-        state.targetMode = state.isWeb ? 'usb' : 'folder';
+        state.targetMode = 'folder';
         state.selectedFolderPath = picked;
-        if (state.isWeb) await refreshUsbDrives();
-        else renderAll();
+        renderAll();
       }
     } catch (err) {
       showError('Folder Selection Failed', cleanErr(err));
     }
   });
-  if ($('btnWebModeDirect')) {
-    $('btnWebModeDirect').addEventListener('click', async () => {
-      if (!state.supportsDirectUsb) return;
-      state.targetMode = 'usb';
-      renderAll();
-      if (!getSelectedDrive()) {
-        try {
-          const picked = await window.cicHub.selectFolder();
-          if (picked) await refreshUsbDrives();
-        } catch (err) {
-          showError('USB Selection Failed', cleanErr(err));
-        }
-      }
-    });
-  }
-  if ($('btnWebModeZip')) {
-    $('btnWebModeZip').addEventListener('click', () => {
-      state.targetMode = 'zip';
-      renderAll();
-    });
-  }
   if ($('btnMobileMenu')) {
     $('btnMobileMenu').addEventListener('click', () => {
       if ($('appSidebar')) $('appSidebar').classList.toggle('open');
@@ -2130,14 +1918,12 @@ async function init() {
   const info = await window.cicHub.getAppInfo();
   state.appVersion = info.version || '1.0.0';
   state.isWeb = Boolean(info.isWeb);
-  state.supportsDirectUsb = Boolean(info.supportsDirectUsb);
   if (state.isWeb) {
     state.view = '';
-    state.targetMode = 'zip';
     document.body.classList.add('is-web');
     window.addEventListener('popstate', onBrowserBack);
     window.addEventListener('beforeunload', (e) => {
-      if (state.busy) e.preventDefault(); // the browser asks before it closes a page that still writes the stick
+      if (state.busy) e.preventDefault(); // the browser asks before it closes a page that still makes the ZIP
     });
     if ($('authRememberWrap')) $('authRememberWrap').classList.remove('hidden');
     if ($('authBackSiteWrap')) $('authBackSiteWrap').classList.remove('hidden');

@@ -359,10 +359,10 @@ async function checkPurchase(appId) {
   const name = appName(app);
   openModal({
     title: `${name} Unlocked`,
-    bodyHtml: `<p>Thank you! ${esc(name)} is now unlocked for your VIN. Add it to your USB stick, then install it in the car from <strong>Custom Apps &rarr; Manage Apps &rarr; Install</strong> and restart the CIC.</p>`,
+    bodyHtml: `<p>Thank you! ${esc(name)} is now unlocked for your VIN. Add it to your ${state.isWeb ? 'apps ZIP' : 'USB stick'}, then install it in the car from <strong>Custom Apps &rarr; Manage Apps &rarr; Install</strong> and restart the CIC.</p>`,
     actions: [
       {
-        label: 'Add to USB',
+        label: state.isWeb ? 'Add to ZIP' : 'Add to USB',
         className: 'btn btn-primary',
         onClick: () => {
           selectApp(app);
@@ -452,7 +452,8 @@ function renderAppPageHead() {
     add.className = 'btn btn-primary';
     return;
   }
-  add.textContent = selected ? 'Remove from USB' : 'Add to USB';
+  const target = state.isWeb ? 'ZIP' : 'USB';
+  add.textContent = selected ? `Remove from ${target}` : `Add to ${target}`;
   add.className = `btn ${selected ? 'btn-ghost' : 'btn-primary'}`;
 }
 

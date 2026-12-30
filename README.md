@@ -121,7 +121,7 @@ All apps are in **Beta** or **Alpha**: some things can differ from car to car.
 3. **Make the Flash stick.** Plug it into the glovebox USB port with the engine running and wait until the CIC restarts by itself. Take the stick out as soon as it does.
 4. **Make the apps stick.** In the car choose **Custom Apps > Manage Apps > Install all**, then restart the CIC.
 
-Chrome, Edge and Brave on a computer write the stick directly, an empty FAT32 (MBR) one. Any other browser gives you a ZIP, ready to copy.
+Every download is a ZIP. Unpack it and copy what is inside straight onto an empty FAT32 (MBR) stick, not in a folder. The steps are in the README of the ZIP.
 
 <details>
 <summary><b>Coding and older CIC software: read this before you install</b></summary>

@@ -900,11 +900,11 @@
             </li>
             <li>
               <h3>Install the Flash plugin</h3>
-              <p>Make the Flash stick in CIC Hub. Plug it into the <strong>glovebox USB port</strong> with the engine running and wait until the CIC restarts by itself. Take the stick out as soon as it does.</p>
+              <p>Download the Flash ZIP in CIC Hub, unpack it and copy what is inside onto an empty stick. Plug it into the <strong>glovebox USB port</strong> with the engine running and wait until the CIC restarts by itself. Take the stick out as soon as it does.</p>
             </li>
             <li>
               <h3>Install your apps</h3>
-              <p>Make the apps stick in the <strong>App Store</strong>. In the car choose <strong>Custom Apps &rarr; Manage Apps &rarr; Install all</strong>, then restart the CIC. Want to go back to stock? Use the <strong>Uninstall Custom Apps</strong> USB tool.</p>
+              <p>Download the apps ZIP in the <strong>App Store</strong> and put it on the emptied stick the same way. In the car choose <strong>Custom Apps &rarr; Manage Apps &rarr; Install all</strong>, then restart the CIC. Want to go back to stock? Use the <strong>Uninstall Custom Apps</strong> USB tool.</p>
             </li>
           </ol>
           <div class="before-buy" id="before-you-buy">
@@ -981,11 +981,11 @@
             </details>
             <details class="faq-item">
               <summary>Is it safe for my headunit — is there a risk of bricking?</summary>
-              <p>Step 1 installs the plugin into an isolated folder without modifying stock plugins, and every Flash file written to your USB stick is automatically flushed (<code>fsync</code>) and SHA-256 read-back verified. Always keep the engine running during the ~1–2 minute Flash installation. Step 2 (installing and updating apps) runs strictly on HDD with zero Flash writes.</p>
+              <p>Step 1 installs the plugin into an isolated folder without modifying stock plugins, and CIC Hub checks every package (SHA-256) before you get your ZIP. Always keep the engine running during the ~1–2 minute Flash installation. Step 2 (installing and updating apps) runs strictly on HDD with zero Flash writes.</p>
             </details>
             <details class="faq-item">
               <summary>Does it work on macOS or Linux? Do I need an OBD cable?</summary>
-              <p><strong>Yes!</strong> <a class="legal-link" href="./app/">CIC Hub</a> works directly in your browser on <strong>Windows, macOS, Linux, and mobile</strong> — write directly to a FAT32 (MBR) USB stick in Chrome/Edge/Brave desktop or download a ready-to-copy ZIP on any browser. You format the stick as FAT32 yourself, CIC Hub shows you how. To set <code class="obd-param">REMOTE_HMI</code> to <code>aktiv</code>, if it is not active on your headunit yet, you will need your own OBD adapter/coding tool.</p>
+              <p><strong>Yes!</strong> <a class="legal-link" href="./app/">CIC Hub</a> works directly in your browser on <strong>Windows, macOS, Linux, and mobile</strong>. Every download is a ZIP: unpack it and copy what is inside straight onto an empty FAT32 (MBR) USB stick, not in a folder. The steps are in the README of the ZIP. You format the stick as FAT32 yourself, CIC Hub shows you how. To set <code class="obd-param">REMOTE_HMI</code> to <code>aktiv</code>, if it is not active on your headunit yet, you will need your own OBD adapter/coding tool.</p>
             </details>
             <details class="faq-item" id="windows-app">
               <summary>I use CIC Hub for Windows. What changes for me?</summary>

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://uuvxofdjzbltyxcyqukg.supabase.co" crossorigin />
   <title>CIC Hub Web — Custom Apps &amp; USB Installer</title>
   <link rel="preload" as="font" type="font/woff2" href="./source-sans-3.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=511d0321" />
+  <link rel="stylesheet" href="./styles.css?v=b2b6b886" />
 </head>
 <body>
   <!-- Live Desktop Update Banner (controlled from Admin Panel) -->
@@ -335,7 +335,7 @@
             </button>
           </div>
 
-          <button class="usb-pill hidden" id="sidebarUsbBtn" title="Open Prepare USB">
+          <button class="usb-pill desktop-only hidden" id="sidebarUsbBtn" title="Open Prepare USB">
             <span class="dot" id="sidebarUsbDot"></span>
             <span class="usb-pill-text" id="sidebarUsbText">No USB</span>
           </button>
@@ -397,7 +397,7 @@
                 <li><strong>Add your car</strong><span>Model, year, engine and VIN.</span></li>
                 <li><strong>Buy a license</strong><span id="garageStepBuy">Custom Apps for one car or more. AWD Switch is extra.</span></li>
                 <li><strong>Activate it</strong><span>One license for one car, by its VIN.</span></li>
-                <li><strong>Open its store</strong><span>Choose the apps and write the USB stick.</span></li>
+                <li><strong>Open its store</strong><span>Choose the apps, download the ZIP and copy it to the USB stick.</span></li>
               </ol>
             </div>
 
@@ -436,7 +436,7 @@
                 <div class="item-title">Free Compatibility Check (Informational)</div>
                 <div class="item-desc">Read-only USB test (zero Flash writes). At the top of its report you see whether Custom Apps should work on your CIC, and what has to be coded first. If the report says that it does not work yet or that it is not confirmed, please wait before you buy.</div>
                 <div class="compat-card-foot">
-                  <button type="button" class="btn btn-ghost btn-full" id="btnWelcomeCompatCheck">Prepare Test USB</button>
+                  <button type="button" class="btn btn-ghost btn-full" id="btnWelcomeCompatCheck">Download Test ZIP</button>
                 </div>
               </div>
             </div>
@@ -620,8 +620,8 @@
 
             <ol class="clean-steps">
               <li>Check that <strong>REMOTE_HMI</strong> is active in the CIC coding (see <strong>How To</strong>). You can run the <strong>Compatibility Check</strong> below first.</li>
-              <li class="no-zip">Plug a clean <strong>FAT32 (MBR)</strong> USB stick into your PC and click <strong>Install to USB</strong>.</li>
-              <li class="zip-only">Click <strong>Download Flash ZIP</strong>. Unpack it and put what is inside directly on a clean <strong>FAT32 (MBR)</strong> USB stick, not in a folder.</li>
+              <li class="desktop-only">Plug a clean <strong>FAT32 (MBR)</strong> USB stick into your PC and click <strong>Install to USB</strong>.</li>
+              <li class="web-only">Click <strong>Download Flash ZIP</strong>. Unpack it and put what is inside directly on a clean <strong>FAT32 (MBR)</strong> USB stick, not in a folder. The steps are also in its README.</li>
               <li><strong>Keep the engine running</strong>, wait ~20 seconds after the headunit finishes booting, then insert the USB stick into the glovebox port.</li>
               <li>Wait until CIC finishes installing and reboots automatically. Never turn off the vehicle during installation.</li>
               <li><strong>Take the USB stick out as soon as the CIC restarts by itself</strong>, then open <strong>Custom Apps</strong> once. If the stick stays in, the CIC can restart again.</li>
@@ -637,7 +637,7 @@
                     <div class="item-title" id="compatFlashTitle">CIC Compatibility Check (Informational)</div>
                     <div class="item-desc" id="compatFlashDesc">Read-only USB test. It reads the codings of your CIC. <strong>REMOTE_HMI</strong> must be active.</div>
                   </div>
-                  <button class="btn btn-ghost btn-sm" id="btnFlashCompatCheck">Prepare Test USB</button>
+                  <button class="btn btn-ghost btn-sm" id="btnFlashCompatCheck">Download Test ZIP</button>
                 </div>
               </div>
             </div>
@@ -648,8 +648,8 @@
               </div>
               <div class="surface" id="uninstallList"></div>
               <ol class="clean-steps">
-                <li class="no-zip">Plug a clean <strong>FAT32 (MBR)</strong> USB stick into your PC and click <strong>Uninstall</strong> above.</li>
-                <li class="zip-only">Click <strong>Uninstall</strong> above to download its ZIP. Unpack it and put what is inside directly on a clean <strong>FAT32 (MBR)</strong> USB stick, not in a folder.</li>
+                <li class="desktop-only">Plug a clean <strong>FAT32 (MBR)</strong> USB stick into your PC and click <strong>Uninstall</strong> above.</li>
+                <li class="web-only">Click <strong>Uninstall</strong> above to download its ZIP. Unpack it and put what is inside directly on a clean <strong>FAT32 (MBR)</strong> USB stick, not in a folder. The steps are also in its README.</li>
                 <li><strong>Keep the engine running</strong>, wait ~20 seconds after the headunit finishes booting, then insert the USB stick into the <strong>glovebox USB port</strong>.</li>
                 <li>Wait until CIC finishes uninstalling and reboots automatically. Never turn off the vehicle or unplug the USB stick during uninstall.</li>
               </ol>
@@ -674,7 +674,7 @@
             <header class="page-head page-head-row">
               <div>
                 <h1>App Store</h1>
-                <p>Open an app for details and pictures. Add the ones you want, then write them all to one USB stick.</p>
+                <p>Open an app for details and pictures. Add the ones you want, then download them all in one ZIP for the USB stick.</p>
                 <p class="hidden" id="storeAccess"><strong>Lifetime license</strong></p>
               </div>
               <button class="btn btn-ghost" id="btnRefreshCatalog">
@@ -695,7 +695,7 @@
 
             <details class="surface store-install-guide">
               <summary>How to install apps in your car</summary>
-              <p>After writing the apps folder to your USB stick, plug the stick into the <strong>glovebox USB port</strong>, then on your headunit go to <strong>Vehicle Information &rarr; Custom Apps &rarr; Manage Apps &rarr; Install</strong> and select the apps you want to install. <strong>Do not unplug the USB stick during installation!</strong> When it is done, restart the CIC. Some functions start only after that.</p>
+              <p>Click <strong>Download Apps ZIP</strong>, unpack it and copy what is inside straight onto an empty <strong>FAT32 (MBR)</strong> USB stick, not in a folder. Plug the stick into the <strong>glovebox USB port</strong>, then on your headunit go to <strong>Vehicle Information &rarr; Custom Apps &rarr; Manage Apps &rarr; Install</strong> and select the apps you want to install. <strong>Do not unplug the USB stick during installation!</strong> When it is done, restart the CIC. Some functions start only after that.</p>
             </details>
 
             <div class="section-block">
@@ -735,35 +735,31 @@
             <header class="page-head page-head-row">
               <div>
                 <h1>Prepare USB</h1>
-                <p id="usbPageSubtitle">Reset and format a removable USB drive to FAT32 (MBR) for your CIC headunit.</p>
+                <p class="desktop-only">Reset and format a removable USB drive to FAT32 (MBR) for your CIC headunit.</p>
+                <p class="web-only">Every download is a ZIP. This is how it gets on the USB stick, on any computer.</p>
               </div>
-              <div class="head-actions">
+              <div class="head-actions desktop-only">
                 <button class="btn btn-ghost" id="btnRescanUsb">Rescan</button>
                 <button class="btn btn-ghost" id="btnChooseFolder">Export Folder</button>
               </div>
             </header>
 
-            <div class="surface web-mode-card hidden" id="webUsbPanel">
-              <div class="web-mode-grid">
-                <button type="button" class="web-mode-btn" id="btnWebModeDirect">
-                  <div class="item-title">Direct to USB Stick</div>
-                  <div class="item-meta" id="webModeDirectDesc">Write directly to your FAT32 USB drive with SHA-256 read-back verification (Chrome / Edge / Brave desktop).</div>
-                </button>
-                <button type="button" class="web-mode-btn" id="btnWebModeZip">
-                  <div class="item-title">Download Ready-to-Copy ZIP</div>
-                  <div class="item-meta">Works on any browser, macOS, Linux, or phone. Download the verified ZIP (with license.lic included) and extract it to your FAT32 USB stick.</div>
-                </button>
-              </div>
-            </div>
+            <div class="surface desktop-only" id="usbList"></div>
 
-            <div class="surface" id="usbList"></div>
-
-            <div class="usb-actions">
+            <div class="usb-actions desktop-only">
               <button class="btn btn-primary" id="btnFormatUsb" disabled>Reset &amp; Format FAT32</button>
               <button class="btn btn-ghost" id="btnCleanUsb" disabled>Clean Files Only</button>
             </div>
 
-            <details class="surface web-fat32-guide hidden" id="webFat32Guide" open>
+            <ol class="clean-steps web-only">
+              <li>Format the stick as <strong>FAT32 (MBR)</strong>, as below. It must be empty.</li>
+              <li>Download the ZIP and unpack it on your computer.</li>
+              <li>Open the unpacked folder, select everything in it and copy it <strong>straight onto the stick</strong>, not in a folder. Do not copy the ZIP itself.</li>
+              <li>Look at the stick. For the Flash you must see the folder <code>CAP</code> and the file <code>copie_scr.sh</code>. For the apps you must see the folder <code>CustomAppsByTBE</code>.</li>
+              <li>Eject the stick before you pull it out. First the Flash, then the apps, each one on an empty stick.</li>
+            </ol>
+
+            <details class="surface web-fat32-guide web-only" id="webFat32Guide" open>
               <summary>How to format your USB stick as FAT32 (MBR)</summary>
               <div class="web-fat32-body">
                 <p>A browser cannot format a stick, so do it yourself once, before the first use. Formatting deletes everything on the stick. Use a stick of 4–32 GB, <strong>FAT32</strong> with an <strong>MBR</strong> partition table:</p>
@@ -803,7 +799,7 @@
                   <span class="step-num">2</span>
                   <h2>Install Step 1 — Flash Custom Apps Plugin (<strong class="mandatory-text">MANDATORY</strong> &middot; Once)</h2>
                 </div>
-                <p><strong>This initial step is MANDATORY — without installing the Flash plugin first, apps from the App Store cannot be installed and will not launch on your headunit.</strong> After your license is active, <span class="web-only">click <strong>Open Store</strong> at your car in <strong>My Garage</strong>,</span> open <strong>Install Custom Apps Flash</strong> and write the Flash installer (which automatically includes your VIN-signed <code>CAP/license.lic</code>) to a clean <strong>FAT32 (MBR)</strong> USB stick.</p>
+                <p><strong>This initial step is MANDATORY — without installing the Flash plugin first, apps from the App Store cannot be installed and will not launch on your headunit.</strong> After your license is active, <span class="web-only">click <strong>Open Store</strong> at your car in <strong>My Garage</strong>,</span> open <strong>Install Custom Apps Flash</strong> and click <strong>Download Flash ZIP</strong> (it already has the license of your car in it). Unpack it and copy what is inside straight onto an empty <strong>FAT32 (MBR)</strong> USB stick, not in a folder. The ZIP has a README with all the steps.</p>
                 <p><strong>Keep the engine running</strong> during the entire process. Wait ~20 seconds after the headunit finishes booting, plug the USB stick into the <strong>glovebox USB port</strong>, and wait until the on-screen installer completes and reboots automatically. <strong>Take the stick out as soon as the CIC restarts by itself</strong>, then open <strong>Custom Apps</strong> once.</p>
               </div>
 
@@ -812,7 +808,7 @@
                   <span class="step-num">3</span>
                   <h2>Install Step 2 — Add or Update Apps from App Store (HDD Only)</h2>
                 </div>
-                <p>Open <strong>App Store</strong>, select the apps you want, and write them to a clean <strong>FAT32 (MBR)</strong> USB stick. Plug the stick into the <strong>glovebox USB port</strong>, then on your headunit go to <strong>Vehicle Information &rarr; Custom Apps &rarr; Manage Apps &rarr; Install</strong> and pick the apps you want installed. <strong>Do not unplug the USB stick during installation!</strong></p>
+                <p>Open <strong>App Store</strong>, select the apps you want, and click <strong>Download Apps ZIP</strong>. Unpack it and copy what is inside straight onto an empty <strong>FAT32 (MBR)</strong> USB stick, not in a folder. The ZIP has a README with all the steps. Plug the stick into the <strong>glovebox USB port</strong>, then on your headunit go to <strong>Vehicle Information &rarr; Custom Apps &rarr; Manage Apps &rarr; Install</strong> and pick the apps you want installed. <strong>Do not unplug the USB stick during installation!</strong></p>
                 <p>App installs and updates write strictly to HDD — zero Flash writes. Restart the CIC once after installing, some functions start only after that. You can delete individual apps anytime from <strong>Manage Apps &rarr; Delete</strong>.</p>
               </div>
 
@@ -823,7 +819,7 @@
                 </div>
                 <p>To completely remove Custom Apps and restore your headunit to stock:</p>
                 <ol class="clean-steps">
-                  <li>Open <strong>Install Custom Apps Flash &rarr; Uninstall &rarr; Uninstall Custom Apps</strong> and write the uninstall package to a clean <strong>FAT32 (MBR)</strong> USB stick.</li>
+                  <li>Open <strong>Install Custom Apps Flash &rarr; Uninstall &rarr; Uninstall Custom Apps</strong> to download its ZIP. Unpack it and copy what is inside straight onto an empty <strong>FAT32 (MBR)</strong> USB stick.</li>
                   <li><strong>Keep the engine running</strong>, wait ~20 seconds after the headunit boots, and plug the USB stick into the <strong>glovebox USB port</strong>.</li>
                   <li>Wait for the uninstall screen to complete and reboot automatically. This removes the entire Custom Apps plugin and license from <strong>NOR Flash</strong> (<code>/mnt/EFS_RO/Hmi/data/ro/Plugins/CAP</code>) as well as the runtime, logs, and all installed Custom Apps from <strong>HDD</strong> (<code>/mnt/hbdebug/customapps</code>), leaving stock plugins untouched.</li>
                 </ol>
@@ -1077,12 +1073,12 @@
   <script defer src="./zip-codec.js?v=f1d15dea"></script>
   <script defer src="./web-crypto.js?v=56e0e480"></script>
   <script defer src="./web-auth-service.js?v=cc5eadd5"></script>
-  <script defer src="./web-usb-service.js?v=3c6db1cf"></script>
-  <script defer src="./web-bridge.js?v=13f3284d"></script>
+  <script defer src="./web-usb-service.js?v=84910f49"></script>
+  <script defer src="./web-bridge.js?v=1e7eea93"></script>
   <script defer src="./legal-content.js?v=20d9fde1"></script>
-  <script defer src="./store.js?v=d1b41437"></script>
+  <script defer src="./store.js?v=334ebff1"></script>
   <script defer src="./issues.js?v=1051eba0"></script>
   <script defer src="./garage.js?v=32123fa6"></script>
-  <script defer src="./app.js?v=60273da3"></script>
+  <script defer src="./app.js?v=b69f10e2"></script>
 </body>
 </html>

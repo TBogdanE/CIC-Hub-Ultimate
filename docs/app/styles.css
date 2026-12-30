@@ -115,9 +115,7 @@ html:not(.registrations-closed) .auth-closed,
 
 /* The web app has My Garage, CIC Hub for Windows has one car per account */
 body:not(.is-web) .web-only,
-body.is-web .desktop-only,
-body:not(.zip-mode) .zip-only,
-body.zip-mode .no-zip {
+body.is-web .desktop-only {
   display: none !important;
 }
 

@@ -1,15 +1,13 @@
 'use strict';
 
 /**
- * Browser-native package verifier, Direct-to-USB (File System Access API) writer,
- * and universal Ready-to-Copy ZIP assembler for CIC Hub Web App.
+ * Browser-native package verifier and Ready-to-Copy ZIP assembler for CIC Hub Web App.
+ * It never writes a stick itself: Chrome and Edge on Windows refuse some of our file names (user, 2026-12-31: only ZIPs).
  *
  * Security & Integrity guarantees matching Electron PackBuilder:
  * - Strict HTTPS-only downloads from signed URLs (no custom headers to avoid Storage CORS preflight)
  * - Mandatory SHA-256 verification on every downloaded ZIP & picture before use
  * - Anti-ZIP-slip validation + CRC-32 checks via CicZipCodec
- * - System/project folder safety guard before allowing Clean All on a picked directory
- * - Full SHA-256 read-back verification after writing Flash files & CAP/license.lic directly to USB
  */
 (function initWebUsbService(root, factory) {
   const zipApi =
@@ -26,68 +24,6 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function buildWebUsb(zipApi, cryptoApi) {
   const STICK_APPS_DIR = 'CustomAppsByTBE';
 
-  const STALE_CIC_ARTIFACTS = [
-    'copie_scr.sh',
-    'CAP',
-    'CustomAppsTBE',
-    STICK_APPS_DIR,
-    'UNINSTALL.TAG',
-    'DIAG_ONLY.TAG',
-    'COMPAT_CHECK.TAG',
-    'VINCHECK',
-    'VINCHECK.TAG',
-    'CIC_VIN.TXT',
-    'CIC_COMPAT.TXT',
-    'CA_NOREBOOT',
-    'AAP',
-    'AAHU.CRT',
-    'AAHU.KEY',
-    'CAINSTALL.TXT',
-    'CASPLASH.TXT',
-    'CAUNINSTALL.TXT',
-  ];
-
-  // The only things "Clean" may delete. A browser cannot tell a USB stick from any other folder,
-  // so a folder with anything else in it is never cleaned or written to.
-  const CLEANABLE_ITEMS = new Set(
-    [...STALE_CIC_ARTIFACTS, 'CIC_COMPATIBILITY_REPORT.txt'].map((n) => n.toLowerCase())
-  );
-
-  // Top-level directory names that strongly indicate a system drive, user home, or project repo
-  const FORBIDDEN_SYSTEM_MARKERS = new Set([
-    'windows',
-    'program files',
-    'program files (x86)',
-    'programdata',
-    'users',
-    'system32',
-    'perflogs',
-    'applications',
-    'library',
-    'system',
-    'usr',
-    'etc',
-    'var',
-    'home',
-    'bin',
-    'sbin',
-    'desktop',
-    'documents',
-    'downloads',
-    '.git',
-    'node_modules',
-  ]);
-
-  const IGNORED_OS_VOLUME_ITEMS = new Set([
-    'system volume information',
-    '$recycle.bin',
-    '.spotlight-v100',
-    '.trashes',
-    '.fseventsd',
-    '.temporaryitems',
-    '.ds_store',
-  ]);
-
   const PICTURE_TYPES = {
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
@@ -98,32 +34,11 @@
   const PICTURE_CACHE = 'cichub_pictures_v1';
 
   // The car starts an installer only when it finds copie_scr.sh, and lists an app only when it finds app.meta.
-  // They are written last, so a stick that was pulled out early does nothing in the car.
+  // They come last in the ZIP, so a stick that was pulled out early does nothing in the car.
   const START_FILE = /^copie_scr\.sh$|(^|\/)app\.meta$/;
 
   function startFilesLast(entries) {
     return [entries.filter((e) => !START_FILE.test(e.name)), entries.filter((e) => START_FILE.test(e.name))];
-  }
-
-  /** May "Clean" delete it? "x.crswap" is what the browser leaves behind when x was not finished. */
-  function isCleanable(lower) {
-    return CLEANABLE_ITEMS.has(lower.replace(/\.crswap$/, ''));
-  }
-
-  /** What went wrong on the stick, in words. Other errors stay as they are. */
-  function stickError(err) {
-    const texts = {
-      QuotaExceededError: 'The USB stick is full. Use an empty stick.',
-      NotFoundError:
-        'The USB stick was taken out or stopped answering. Put it back, select it again and write it again before you use it in the car.',
-      NotReadableError: 'The USB stick does not answer properly. Try again with another stick.',
-      InvalidStateError: 'The USB stick changed while it was written. Select it again and write it again.',
-      NoModificationAllowedError:
-        'A file on the USB stick is in use, or the stick is locked. Close other windows that use it and try again.',
-      NotAllowedError: 'The browser may no longer write to this folder. Select the USB stick again and allow the changes.',
-    };
-    const text = texts[err?.name];
-    return text ? new Error(text, { cause: err }) : err;
   }
 
   /** The download link of a file, wherever the catalog lists it. */
@@ -214,130 +129,86 @@
     };
   }
 
-  /** Files the operating system adds by itself ("._x" = macOS copies of file attributes). */
-  function isIgnoredItem(lower) {
-    return IGNORED_OS_VOLUME_ITEMS.has(lower) || lower.startsWith('._');
+  const lines = (...parts) => parts.flat().join('\r\n') + '\r\n';
+
+  /** What must be seen on the stick, read from the files themselves. */
+  function topOfStick(entries) {
+    const folders = [...new Set(entries.filter((e) => e.name.includes('/')).map((e) => e.name.split('/')[0]))].sort();
+    const files = entries.filter((e) => !e.name.includes('/')).map((e) => e.name).sort();
+    return [...folders.map((n) => `      ${n.padEnd(20)}(a folder)`), ...files.map((n) => `      ${n}`), '      README.txt'];
   }
 
-  async function inspectDirectoryHandle(dirHandle) {
-    const visibleItems = [];
-    const unsafeMarkers = [];
-    const foreignItems = [];
-    for await (const [name] of dirHandle.entries()) {
-      const lower = String(name || '').toLowerCase();
-      if (FORBIDDEN_SYSTEM_MARKERS.has(lower)) {
-        unsafeMarkers.push(name);
-      }
-      if (isIgnoredItem(lower)) continue;
-      visibleItems.push(name);
-      if (!isCleanable(lower)) foreignItems.push(name);
-    }
-    return {
-      name: dirHandle.name || 'USB Drive',
-      itemCount: visibleItems.length,
-      isEmpty: visibleItems.length === 0,
-      sampleItems: visibleItems.slice(0, 6),
-      looksUnsafeSystemDir: unsafeMarkers.length > 0,
-      unsafeMarkers: unsafeMarkers.slice(0, 4),
-      hasForeignItems: foreignItems.length > 0,
-      foreignItems: foreignItems.slice(0, 6),
-    };
-  }
+  const README_TITLES = {
+    flash: 'CUSTOM APPS FLASH, STEP 1',
+    apps: 'CUSTOM APPS, STEP 2: THE APPS',
+    uninstall: 'UNINSTALL CUSTOM APPS',
+  };
 
-  /** Throws unless the folder is empty or holds only files made by CIC Hub. */
-  async function assertOnlyCicFiles(dirHandle) {
-    const info = await inspectDirectoryHandle(dirHandle);
-    if (info.looksUnsafeSystemDir) {
-      throw new Error(
-        `Safety block: "${info.name}" looks like a system or personal folder (${info.unsafeMarkers.join(', ')}). Select your removable USB drive root instead.`
-      );
-    }
-    if (info.hasForeignItems) {
-      throw new Error(
-        `Safety block: "${info.name}" contains files that are not from CIC Hub (${info.foreignItems.join(', ')}). Nothing was deleted. Use an empty USB stick, or empty it yourself first.`
-      );
-    }
-    return info;
-  }
+  const README_IN_THE_CAR = {
+    flash: [
+      '1. REMOTE_HMI must be active in the coding of the CIC (see How To in CIC Hub).',
+      '2. Start the engine and keep it running until the end.',
+      '3. Wait about 20 seconds after the CIC has started.',
+      '4. Plug the stick into the USB port in the GLOVEBOX, not the one in the armrest.',
+      '5. Wait until the installer is done and the CIC restarts by itself.',
+      '   Do not switch the car off and do not take the stick out before that.',
+      '6. Take the stick out as soon as the CIC restarts.',
+      '7. Open Vehicle Information > Custom Apps once.',
+      '',
+      'Then download the apps from the App Store of CIC Hub (step 2).',
+      'If you only updated the Flash, install the apps again too.',
+    ],
+    apps: [
+      'Custom Apps Flash (step 1) must already be in the car.',
+      '',
+      '1. Plug the stick into the USB port in the GLOVEBOX, not the one in the armrest.',
+      '2. Open Vehicle Information > Custom Apps > Manage Apps > Install.',
+      '3. Choose the apps. Do not take the stick out while they install.',
+      '4. When it is done, take the stick out and restart the CIC',
+      '   (hold the volume button for about 30 seconds).',
+    ],
+    uninstall: [
+      '1. Start the engine and keep it running until the end.',
+      '2. Wait about 20 seconds after the CIC has started.',
+      '3. Plug the stick into the USB port in the GLOVEBOX, not the one in the armrest.',
+      '4. Wait until it is done and the CIC restarts by itself.',
+      '   Do not switch the car off and do not take the stick out before that.',
+      '5. Take the stick out as soon as the CIC restarts.',
+      '',
+      'This removes Custom Apps, the license and all the apps from the car.',
+    ],
+  };
 
-  async function ensureDirPermission(dirHandle) {
-    if (typeof dirHandle.queryPermission === 'function') {
-      const current = await dirHandle.queryPermission({ mode: 'readwrite' });
-      if (current === 'granted') return true;
-      if (typeof dirHandle.requestPermission === 'function') {
-        const next = await dirHandle.requestPermission({ mode: 'readwrite' });
-        if (next === 'granted') return true;
-      }
-      throw new Error('Write permission was not granted for the selected USB folder.');
-    }
-    return true;
-  }
-
-  async function removeDirectoryEntrySafe(dirHandle, name) {
-    try {
-      await dirHandle.removeEntry(name, { recursive: true });
-    } catch (err) {
-      if (err && (err.name === 'NotFoundError' || err.code === 'ENOENT')) return;
-      throw err;
-    }
-  }
-
-  async function cleanDirectoryHandle(dirHandle) {
-    await ensureDirPermission(dirHandle);
-    await assertOnlyCicFiles(dirHandle);
-    const names = [];
-    for await (const [name] of dirHandle.entries()) names.push(name);
-    for (const name of names) {
-      if (isCleanable(String(name).toLowerCase())) await removeDirectoryEntrySafe(dirHandle, name);
-    }
-    return true;
-  }
-
-  async function clearStaleCicArtifactsInHandle(dirHandle) {
-    for (const name of STALE_CIC_ARTIFACTS) {
-      await removeDirectoryEntrySafe(dirHandle, name);
-    }
-  }
-
-  async function writeFileInHandle(rootHandle, relPath, bytes) {
-    const parts = relPath.split('/');
-    let dir = rootHandle;
-    for (let i = 0; i < parts.length - 1; i++) {
-      dir = await dir.getDirectoryHandle(parts[i], { create: true });
-    }
-    const fileHandle = await dir.getFileHandle(parts[parts.length - 1], { create: true });
-    const writable = await fileHandle.createWritable();
-    try {
-      await writable.write(bytes);
-      await writable.close();
-    } catch (err) {
-      if (typeof writable.abort === 'function') {
-        try {
-          await writable.abort();
-        } catch {
-          // Ignore abort errors
-        }
-      }
-      throw err;
-    }
-  }
-
-  async function removeFileInHandle(rootHandle, relPath) {
-    const parts = relPath.split('/');
-    let dir = rootHandle;
-    for (const part of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(part, { create: false });
-    await dir.removeEntry(parts[parts.length - 1]);
-  }
-
-  async function readFileFromHandle(rootHandle, relPath) {
-    const parts = relPath.split('/');
-    let dir = rootHandle;
-    for (let i = 0; i < parts.length - 1; i++) {
-      dir = await dir.getDirectoryHandle(parts[i], { create: false });
-    }
-    const fileHandle = await dir.getFileHandle(parts[parts.length - 1], { create: false });
-    const file = await fileHandle.getFile();
-    return new Uint8Array(await file.arrayBuffer());
+  /** README.txt of a ZIP: how the files get on the stick, and what to do in the car. Plain ASCII, for every editor. */
+  function stickReadme(kind, entries, { vinEnd = '', apps = [] } = {}) {
+    const title = README_TITLES[kind];
+    return lines(
+      title,
+      '='.repeat(title.length),
+      '',
+      vinEnd ? [`Only for the car with the VIN ending in ${vinEnd}.`, ''] : [],
+      apps.length ? ['Apps in this ZIP:', ...apps.map((a) => `  - ${a}`), ''] : [],
+      'PUT THE FILES ON THE USB STICK',
+      '1. Use a stick of 4 to 32 GB, formatted as FAT32 (MBR).',
+      '2. The stick must be empty. Delete everything that is on it.',
+      '3. Unpack the ZIP on your computer.',
+      '4. Open the unpacked folder, select everything in it and copy it to the stick.',
+      '   Do not copy the ZIP itself, and do not put the files into another folder.',
+      '5. When you open the stick, you must see this:',
+      '',
+      topOfStick(entries),
+      '',
+      '6. Eject the stick before you pull it out of the computer.',
+      '',
+      'IN THE CAR',
+      README_IN_THE_CAR[kind],
+      '',
+      'Nothing happens in the car? Look at the stick again: is it FAT32 (MBR), and do you',
+      'see the files above as soon as you open it? Put it in after the CIC has started,',
+      'not before.',
+      '',
+      'Help: tbogdane.co@gmail.com'
+    ).replace(/[^\x20-\x7e\r\n]/g, '?');
   }
 
   class WebUsbService {
@@ -351,7 +222,6 @@
       this.triggerDownload = triggerDownload;
       this.memCache = new Map(); // sha256 -> Uint8Array (cleared on sign-out / 403)
       this.objectUrls = new Set();
-      this.selectedDirHandle = null;
       this.lastZip = null; // { filename, bytes }
     }
 
@@ -368,14 +238,6 @@
         }
       }
       this.objectUrls.clear();
-    }
-
-    setSelectedDirectoryHandle(dirHandle) {
-      this.selectedDirHandle = dirHandle || null;
-    }
-
-    getSelectedDirectoryHandle() {
-      return this.selectedDirHandle;
     }
 
     async fetchVerifiedBytes(pkg, { onProgress, timeoutMs = 60000 } = {}) {
@@ -654,101 +516,37 @@
       return this.lastZip.filename;
     }
 
-    async deliverEntries({
-      entries,
-      target,
-      zipFilename,
-      verifyReadBack = false,
-      cleanStale = true,
-      onStep,
-    }) {
+    /** Every download is a ZIP. `readme` = { kind, vinEnd, apps } puts README.txt in front of the files. */
+    async deliverZip({ entries, zipFilename, readme = null, onStep }) {
       const emit = (pct, message) => onStep && onStep({ pct, message });
-      const mode = (target && target.mode) || 'zip';
-
-      if (mode === 'zip') {
-        emit(85, `Building ready-to-copy archive (${zipFilename})...`);
-        const zipBytes = await zipApi.writeZip(startFilesLast(entries).flat(), { compress: true });
-        emit(95, `Downloading ${zipFilename}...`);
-        this._downloadZipBytes(zipFilename, zipBytes);
-        emit(100, `Ready! Downloaded ${zipFilename} (${entries.length} files).`);
-        return {
-          deliveryMode: 'zip',
-          zipFilename,
-          zipBytesLength: zipBytes.byteLength,
-          targetDir: zipFilename,
-          filesWritten: entries.length,
-        };
+      const files = startFilesLast(entries).flat();
+      if (readme) {
+        files.unshift({ name: 'README.txt', data: new TextEncoder().encode(stickReadme(readme.kind, entries, readme)) });
       }
-
-      if (mode === 'usb' || mode === 'folder') {
-        const dirHandle = (target && target.dirHandle) || this.selectedDirHandle;
-        if (!dirHandle) {
-          throw new Error('Select a USB folder first, or switch to Download ZIP mode.');
-        }
-        await ensureDirPermission(dirHandle);
-        await assertOnlyCicFiles(dirHandle);
-
-        const parts = startFilesLast(entries);
-        try {
-          if (target && target.allowAutoClean) {
-            emit(76, `Cleaning ${dirHandle.name || 'USB folder'}...`);
-            await cleanDirectoryHandle(dirHandle);
-          } else if (cleanStale) {
-            emit(78, 'Removing old CIC installer files...');
-            await clearStaleCicArtifactsInHandle(dirHandle);
-          }
-
-          emit(82, `Writing ${entries.length} files to ${dirHandle.name || 'USB folder'}...`);
-          let done = 0;
-          for (const part of parts) {
-            for (const entry of part) {
-              await writeFileInHandle(dirHandle, entry.name, entry.data);
-              if (++done % 4 === 0) emit(82 + Math.round((done / entries.length) * 12), `Writing ${entry.name}...`);
-            }
-            if (!verifyReadBack) continue;
-            for (const entry of part) {
-              const expected = await cryptoApi.sha256Hex(entry.data);
-              const actual = await cryptoApi.sha256Hex(await readFileFromHandle(dirHandle, entry.name));
-              if (actual !== expected) {
-                throw new Error(`USB read-back verification failed for ${entry.name}. Try a different USB stick.`);
-              }
-            }
-          }
-          if (verifyReadBack) emit(97, 'Every file was read back and is correct.');
-        } catch (err) {
-          for (const entry of parts[1]) {
-            await removeFileInHandle(dirHandle, entry.name).catch(() => {}); // the stick may be gone
-          }
-          throw stickError(err);
-        }
-
-        const label = dirHandle.name || 'USB Drive';
-        emit(100, `Ready! ${entries.length} files written${verifyReadBack ? ' and verified' : ''} on ${label}.`);
-        return {
-          deliveryMode: 'usb',
-          targetDir: label,
-          filesWritten: entries.length,
-          verifiedReadBack: Boolean(verifyReadBack),
-        };
-      }
-
-      throw new Error(`Unknown destination mode: ${mode}`);
+      emit(85, `Building ready-to-copy archive (${zipFilename})...`);
+      const zipBytes = await zipApi.writeZip(files, { compress: true });
+      emit(95, `Downloading ${zipFilename}...`);
+      this._downloadZipBytes(zipFilename, zipBytes);
+      emit(100, `Ready! Downloaded ${zipFilename} (${files.length} files).`);
+      return {
+        deliveryMode: 'zip',
+        zipFilename,
+        zipBytesLength: zipBytes.byteLength,
+        targetDir: zipFilename,
+        filesWritten: files.length,
+      };
     }
   }
 
   return {
     STICK_APPS_DIR,
-    STALE_CIC_ARTIFACTS,
-    FORBIDDEN_SYSTEM_MARKERS,
     assertSafeDownloadUrl,
     findUrl,
     findPictureInCatalog,
     withChosenVersions,
     stripDownloadUrls,
     sanitizePaidCatalogForRenderer,
-    inspectDirectoryHandle,
-    cleanDirectoryHandle,
-    clearStaleCicArtifactsInHandle,
+    stickReadme,
     WebUsbService,
   };
 });

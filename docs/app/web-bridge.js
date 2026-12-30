@@ -132,10 +132,6 @@ Anything else:
       },
     });
 
-    function supportsDirectUsb() {
-      return Boolean(win && typeof win.showDirectoryPicker === 'function');
-    }
-
     /** What this car may download right now. The server refuses everything else. */
     async function downloadCatalog(carId) {
       if (!authService.isSignedIn()) throw new Error('Sign in to your CIC Hub account first.');
@@ -151,6 +147,8 @@ Anything else:
     const freshUrl = (carId) => async (filename) => usbMod.findUrl((await downloadCatalog(carId)).catalog, filename);
 
     /** Several cars, several files in the Downloads folder: each name says which car it is for. */
+    const vinEnd = (carId) => authService.getCar(carId)?.vin.slice(-7) || '';
+
     function zipName(carId, what) {
       const car = authService.getCar(carId);
       const model = String(car?.model || '').replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '').slice(0, 20);
@@ -170,7 +168,6 @@ Anything else:
         isPackaged: true,
         platform: 'web',
         isWeb: true,
-        supportsDirectUsb: supportsDirectUsb(),
       }),
 
       /* ---------- Account ---------- */
@@ -237,7 +234,7 @@ Anything else:
         };
       },
 
-      buildCompatibilityCheck: async ({ target } = {}) => {
+      buildCompatibilityCheck: async () => {
         const res = await authService.fetchPublicCompatibilityCheck();
         if (!res.available || !res.compatibilityCheck || !res.compatibilityCheck.url) {
           throw new Error('Compatibility Check package is not published on the server yet.');
@@ -249,12 +246,9 @@ Anything else:
           requireCopieScr: false,
           onStep: emitProgress,
         });
-        const delivery = await usbService.deliverEntries({
+        const delivery = await usbService.deliverZip({
           entries: assembled.entries,
-          target: target || { mode: 'zip' },
           zipFilename: 'CIC-Compatibility-Check.zip',
-          verifyReadBack: true,
-          cleanStale: true,
           onStep: emitProgress,
         });
         return {
@@ -291,82 +285,13 @@ Anything else:
 
       community: async (action, payload) => authService.community(String(action || ''), payload || {}),
 
-      /* ---------- Web Dual USB (Direct Folder + Ready-to-Copy ZIP) ---------- */
-      listUsbDrives: async () => {
-        const handle = usbService.getSelectedDirectoryHandle();
-        if (!handle) return [];
-        try {
-          const info = await usbMod.inspectDirectoryHandle(handle);
-          return [
-            {
-              letter: 'WEB_USB',
-              deviceId: info.name,
-              label: 'Selected USB Folder',
-              // A browser cannot read the file system or the partition table
-              fileSystem: 'UNKNOWN',
-              isFat32: null,
-              isGpt: null,
-              partitionStyle: 'UNKNOWN',
-              sizeBytes: 0,
-              isEmpty: info.isEmpty,
-              itemCount: info.itemCount,
-              sampleItems: info.sampleItems,
-              canNativeFormatFat32: false,
-              looksUnsafeSystemDir: info.looksUnsafeSystemDir,
-              unsafeMarkers: info.unsafeMarkers,
-              hasForeignItems: info.hasForeignItems,
-              foreignItems: info.foreignItems,
-              isWebHandle: true,
-            },
-          ];
-        } catch {
-          usbService.setSelectedDirectoryHandle(null);
-          return [];
-        }
-      },
-
-      selectFolder: async () => {
-        if (!supportsDirectUsb()) {
-          throw new Error(
-            'Direct USB writing requires Chrome, Edge, or Brave on desktop. Use Download ZIP mode on this browser.'
-          );
-        }
-        try {
-          const handle = await win.showDirectoryPicker({
-            id: 'cic-hub-usb',
-            mode: 'readwrite',
-          });
-          if (!handle) return null;
-          usbService.setSelectedDirectoryHandle(handle);
-          return handle.name || 'USB Drive';
-        } catch (err) {
-          if (err && err.name === 'AbortError') return null;
-          throw err;
-        }
-      },
-
-      clearSelectedUsb: async () => {
-        usbService.setSelectedDirectoryHandle(null);
-        return true;
-      },
-
-      cleanUsbDrive: async () => {
-        const handle = usbService.getSelectedDirectoryHandle();
-        if (!handle) throw new Error('No USB folder selected.');
-        await usbMod.cleanDirectoryHandle(handle);
-        return true;
-      },
-
-      formatUsbFat32: async () => {
-        throw new Error(
-          'Web browsers cannot format USB drives. Format your USB stick as FAT32 (MBR) using Windows, Rufus, or macOS Disk Utility.'
-        );
-      },
+      /* ---------- Downloads: always a ZIP, a browser does not write the stick ---------- */
+      listUsbDrives: async () => [],
 
       downloadLastZip: async () => usbService.downloadLastZip(),
 
       /* ---------- Files for the stick of one car ---------- */
-      buildFlashCore: async ({ target, carId } = {}) => {
+      buildFlashCore: async ({ carId } = {}) => {
         const { catalog, license } = await downloadCatalog(carId);
         const licenseBytes = cryptoMod.base64ToBytes(license?.dataB64);
         if (!licenseBytes.length) {
@@ -380,12 +305,10 @@ Anything else:
           requireCopieScr: true,
           onStep: emitProgress,
         });
-        const delivery = await usbService.deliverEntries({
+        const delivery = await usbService.deliverZip({
           entries: assembled.entries,
-          target: target || { mode: 'zip' },
           zipFilename: zipName(carId, 'Step1-Flash-Plugin'),
-          verifyReadBack: true,
-          cleanStale: true,
+          readme: { kind: 'flash', vinEnd: vinEnd(carId) },
           onStep: emitProgress,
         });
         return {
@@ -397,7 +320,7 @@ Anything else:
         };
       },
 
-      buildHddApps: async ({ selectedAppIds, versions, target, carId } = {}) => {
+      buildHddApps: async ({ selectedAppIds, versions, carId } = {}) => {
         const { catalog: latest } = await downloadCatalog(carId);
         const unpaid = (latest.apps || []).find(
           (a) => a.needsPurchase && (selectedAppIds || []).includes(a.id)
@@ -410,12 +333,10 @@ Anything else:
           freshUrl: freshUrl(carId),
           onStep: emitProgress,
         });
-        const delivery = await usbService.deliverEntries({
+        const delivery = await usbService.deliverZip({
           entries: assembled.entries,
-          target: target || { mode: 'zip' },
           zipFilename: zipName(carId, 'Step2-Custom-Apps'),
-          verifyReadBack: true,
-          cleanStale: true,
+          readme: { kind: 'apps', apps: assembled.selectedApps.map((a) => a.name) },
           onStep: emitProgress,
         });
         return {
@@ -425,7 +346,7 @@ Anything else:
         };
       },
 
-      buildStandalone: async ({ packageId, target, carId } = {}) => {
+      buildStandalone: async ({ packageId, carId } = {}) => {
         const { catalog } = await downloadCatalog(carId);
         const pkg = (catalog.maintenanceTools || []).find((p) => p.id === packageId);
         if (!pkg) {
@@ -439,12 +360,10 @@ Anything else:
           onStep: emitProgress,
         });
         const safeSlug = String(pkg.id || 'tool').replace(/[^a-z0-9_-]+/gi, '-');
-        const delivery = await usbService.deliverEntries({
+        const delivery = await usbService.deliverZip({
           entries: assembled.entries,
-          target: target || { mode: 'zip' },
           zipFilename: zipName(carId, safeSlug),
-          verifyReadBack: true,
-          cleanStale: true,
+          readme: pkg.kind === 'uninstall' ? { kind: 'uninstall' } : null,
           onStep: emitProgress,
         });
         return {
