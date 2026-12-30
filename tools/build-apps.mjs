@@ -95,6 +95,7 @@ function readApp(id) {
   const own = SITE_TEXT[id] || {};
   const j = { ...JSON.parse(fs.readFileSync(path.join(dir, 'app.json'), 'utf8')), ...own };
   if (j.kind !== 'hdd-app') return null;
+  if (j.longDescription) j.longDescription = j.longDescription.replace(/\r\n/g, '\n');
   if (!CHANNELS.some(([c]) => c === (j.channel || 'stable'))) throw new Error(`${id}: unknown channel ${j.channel}`);
   const media = path.join(dir, 'media');
   const pictures = !fs.existsSync(media) ? [] : fs.readdirSync(media)
