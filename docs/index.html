@@ -135,7 +135,7 @@
               <button type="button" aria-pressed="false" data-screen="./screens/screen-dpf-life.webp" data-app="#app-dpf-life" data-text="Diesel particulate filter: soot, ash and regeneration, for diesel cars.">DPF Life</button>
               <button type="button" aria-pressed="false" data-screen="./screens/screen-live-data.webp" data-app="#app-live-data" data-text="Add-on for Live Cockpit. Supplies the live data for its pages 2 and 3.">Live Data Reader</button>
               <button type="button" aria-pressed="false" data-screen="./screens/screen-system-info.webp" data-app="#app-system-info" data-text="Shows the CIC software, coding and Android Auto compatibility.">System Information</button>
-              <button type="button" aria-pressed="false" data-screen="./screens/screen-service-mode.webp" data-app="#app-service-mode" data-text="Injector values on the CIC screen, with a log. Early version, still being tested.">Service Mode</button>
+              <button type="button" aria-pressed="false" data-screen="./screens/screen-service-mode.webp" data-app="#app-service-mode" data-text="Alpha: injector check, fuel and coolant bleed, fan test, battery registration, parking brake service.">Service Mode</button>
             </div>
             <figure>
               <img src="./screens/screen-cockpit.webp" width="1280" height="480" alt="Live Cockpit on the CIC screen" fetchpriority="high" />
@@ -260,7 +260,7 @@
             <article class="app-card app-open">
               <img class="app-cover" src="./apps/service-mode/00-injectors.png" width="1280" height="480" alt="" loading="lazy" />
               <h3><a href="#app-service-mode">Service Mode</a></h3>
-              <p>Injector values on the CIC screen, with a log, and tests for the workshop. Early version, still being tested.</p>
+              <p>Injector check, fuel and coolant bleed, fan test, battery registration and service mode of the electric parking brake.</p>
               <p class="app-state">Alpha 1.1</p>
             </article>
           </div>
@@ -723,8 +723,9 @@
           </figure>
           <p class="app-alpha">This app is still being tested and may not work on your car.</p>
           <div class="app-text">
-              <p>Reads the correction value of each injector while the engine runs and can save them to a log every second. The log goes to an empty FAT32 USB stick.</p>
-              <p>The app also has pages for the fuel pump, the coolant pump, the cooling fan, the battery and the rear brakes. A test that is not confirmed for your engine is locked, and the screen says why.</p>
+              <h4>What it does</h4>
+              <ol><li>Injectors: shows the correction value of each cylinder while the engine runs, and can save them to a log on a FAT32 USB stick.</li><li>Fuel: runs the electric fuel pump, to bleed the fuel system after a new filter.</li><li>Coolant: runs the electric water pump, to bleed the coolant system.</li><li>Fan: runs the radiator fan at three speeds, to see if it works.</li><li>Battery: registers a new battery of the same capacity and type.</li><li>Brakes: service mode of the electric parking brake, for new rear pads.</li></ol>
+              <p>Which of these you can use depends on the engine and the control units of your car. What we could not confirm for your car stays locked, and the screen says why. For example, many E series diesels have no fuel pump test, and engines with a belt-driven water pump have no coolant bleed of the main pump.</p>
               <p>Read the instructions in CIC Hub before you start a test: ignition on, engine off, car parked. If the screen says that a stop is not confirmed, switch the ignition off.</p>
               <p>If you have version 1.0, please update before you use any test.</p>
               <p>Restart the CIC after you install it.</p>

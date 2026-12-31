@@ -92,7 +92,7 @@
     </td>
     <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-service-mode"><img src="docs/screens/screen-service-mode.webp" alt="Service Mode on the CIC screen" width="100%"></a><br>
-      <b>Service Mode</b><br>Alpha. Injector values with a log, and tests for the workshop.
+      <b>Service Mode</b><br>Alpha. Injector check, fuel and coolant bleed, fan test, battery registration, parking brake service.
     </td>
   </tr>
   <tr>
