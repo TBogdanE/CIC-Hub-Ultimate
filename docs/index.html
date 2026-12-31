@@ -135,7 +135,7 @@
               <button type="button" aria-pressed="false" data-screen="./screens/screen-dpf-life.webp" data-app="#app-dpf-life" data-text="Diesel particulate filter: soot, ash and regeneration, for diesel cars.">DPF Life</button>
               <button type="button" aria-pressed="false" data-screen="./screens/screen-live-data.webp" data-app="#app-live-data" data-text="Add-on for Live Cockpit. Supplies the live data for its pages 2 and 3.">Live Data Reader</button>
               <button type="button" aria-pressed="false" data-screen="./screens/screen-system-info.webp" data-app="#app-system-info" data-text="Shows the CIC software, coding and Android Auto compatibility.">System Information</button>
-              <button type="button" aria-pressed="false" data-screen="./screens/screen-service-mode.webp" data-app="#coming-soon" data-text="Coming back with the next version. Injector values on the CIC screen, with a log.">Service Mode <span>Soon</span></button>
+              <button type="button" aria-pressed="false" data-screen="./screens/screen-service-mode.webp" data-app="#app-service-mode" data-text="Injector values on the CIC screen, with a log. Early version, still being tested.">Service Mode</button>
             </div>
             <figure>
               <img src="./screens/screen-cockpit.webp" width="1280" height="480" alt="Live Cockpit on the CIC screen" fetchpriority="high" />
@@ -257,15 +257,16 @@
               <p>A new look for the original menu of your CIC: Classic Dark or Modern Wave.</p>
               <p class="app-state">Alpha 0.6</p>
             </article>
+            <article class="app-card app-open">
+              <img class="app-cover" src="./apps/service-mode/00-injectors.png" width="1280" height="480" alt="" loading="lazy" />
+              <h3><a href="#app-service-mode">Service Mode</a></h3>
+              <p>Injector values on the CIC screen, with a log, and tests for the workshop. Early version, still being tested.</p>
+              <p class="app-state">Alpha 1.1</p>
+            </article>
           </div>
           <!-- /app-cards -->
           <h3 class="apps-group" id="coming-soon">Coming soon<span>Built, still being tested, not in the store yet. A license does not include them today.</span></h3>
           <div class="apps-grid apps-soon">
-            <article class="app-card">
-              <img class="app-cover" src="./screens/screen-service-mode.webp" width="1280" height="480" alt="" loading="lazy" />
-              <h4>Service Mode</h4>
-              <p>Injector values on the CIC screen, with a log. Not in the store for the moment, it comes back with the next version.</p>
-            </article>
             <article class="app-card">
               <img class="app-cover" src="./screens/screen-menu-language.webp" width="1280" height="480" alt="" loading="lazy" />
               <h4>Menu Language</h4>
@@ -700,6 +701,37 @@
           <div class="app-text app-news">
               <h3>What's new</h3>
               <ul><li>First version in the store</li><li>Needs Custom Apps Flash 3.0.7 or newer</li><li>Tested on our test bench, and an earlier version in our car, an E90</li><li>Still to do: tests on other cars</li></ul>
+          </div>
+          <div class="app-buy">
+            <p><strong>Included in the Custom Apps license.</strong> New registrations are closed for the moment.</p>
+            <a class="btn btn-accent btn-auto" href="./app/">Open CIC Hub</a>
+          </div>
+        </div>
+      </dialog>
+      <dialog class="app-dialog" id="app-service-mode" aria-labelledby="app-service-mode-name">
+        <div class="app-dialog-head">
+          <div>
+            <h2 id="app-service-mode-name">Service Mode</h2>
+            <p>Alpha 1.1</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-auto" data-close>Close</button>
+        </div>
+        <div class="app-dialog-body">
+          <figure class="app-gallery">
+            <img src="./apps/service-mode/00-injectors.png" width="1280" height="480" alt="Injectors: the correction of each cylinder and the injector codes (sample values)" loading="lazy" />
+            <figcaption>Injectors: the correction of each cylinder and the injector codes (sample values)</figcaption>
+          </figure>
+          <p class="app-alpha">This app is still being tested and may not work on your car.</p>
+          <div class="app-text">
+              <p>Reads the correction value of each injector while the engine runs and can save them to a log every second. The log goes to an empty FAT32 USB stick.</p>
+              <p>The app also has pages for the fuel pump, the coolant pump, the cooling fan, the battery and the rear brakes. A test that is not confirmed for your engine is locked, and the screen says why.</p>
+              <p>Read the instructions in CIC Hub before you start a test: ignition on, engine off, car parked. If the screen says that a stop is not confirmed, switch the ignition off.</p>
+              <p>If you have version 1.0, please update before you use any test.</p>
+              <p>Restart the CIC after you install it.</p>
+          </div>
+          <div class="app-text app-news">
+              <h3>What's new</h3>
+              <ul><li>Update strongly recommended: this version repairs several bugs of 1.0</li><li>The pumps and the fan stop when you leave the app, and the app waits until the car confirms it</li><li>Tests that are not confirmed for your engine are locked</li><li>More engines show all their cylinders, each with the right number</li><li>Still to do: confirm the tests on more engines</li></ul>
           </div>
           <div class="app-buy">
             <p><strong>Included in the Custom Apps license.</strong> New registrations are closed for the moment.</p>

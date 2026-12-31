@@ -91,8 +91,8 @@
       <b>Driving Log</b><br>Alpha. Records your trips and exports them to USB.
     </td>
     <td width="50%" valign="top">
-      <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#coming-soon"><img src="docs/screens/screen-service-mode.webp" alt="Service Mode on the CIC screen" width="100%"></a><br>
-      <b>Service Mode</b><br>Coming back with the next version. Injector values, with a log.
+      <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-service-mode"><img src="docs/screens/screen-service-mode.webp" alt="Service Mode on the CIC screen" width="100%"></a><br>
+      <b>Service Mode</b><br>Alpha. Injector values with a log, and tests for the workshop.
     </td>
   </tr>
   <tr>
@@ -106,7 +106,7 @@
 
 All apps are in **Beta** or **Alpha**: some things can differ from car to car.
 
-- **Service Mode** is not in the store for the moment. It comes back with the next version. If you have version 1.0, do not use its tests of the pumps, the fan, the battery and the brakes.
+- **Service Mode:** version 1.1 repairs several bugs. If you have version 1.0, update before you use its tests of the pumps, the fan, the battery and the brakes.
 - **Fault Memory:** clearing a fault code does not repair the cause.
 - **DPF Life** does not start a regeneration. Its values are not confirmed in a car yet.
 

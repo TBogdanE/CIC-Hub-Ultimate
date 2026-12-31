@@ -19,14 +19,14 @@ const CHANNELS = [
   ['alpha', 'Alpha', 'Early versions. They may not work on your car.'],
 ];
 /** Apps without a card: not in the store. Take a name out to show the app. */
-const NOT_YET = ['mp4-player', 'xdrive-switch', 'xdrive-f-test', 'service-mode'];
+const NOT_YET = ['mp4-player', 'xdrive-switch', 'xdrive-f-test'];
 /** Apps with a text and pictures of their own on the site. */
 const SITE_TEXT = {
   'service-mode': {
-    description: 'Injector values on the CIC screen, with a log. Early version, still being tested.',
+    description: 'Injector values on the CIC screen, with a log, and tests for the workshop. Early version, still being tested.',
     longDescription:
-      'Reads the correction values of each injector while the engine runs and can save them to a log every second. The log goes to an empty FAT32 USB stick.\nThe app also has pages for the fuel pump, the coolant pump, the cooling fan, the battery and the rear brakes. Their tests are not finished. Please wait for the next version before you use them.\nWhich values you see depends on the engine and the control units of your car.\nRestart the CIC after you install it.',
-    notes: '- First version\n- Still to do: finish and confirm the tests of the pumps, the fan, the battery and the brakes',
+      'Reads the correction value of each injector while the engine runs and can save them to a log every second. The log goes to an empty FAT32 USB stick.\nThe app also has pages for the fuel pump, the coolant pump, the cooling fan, the battery and the rear brakes. A test that is not confirmed for your engine is locked, and the screen says why.\nRead the instructions in CIC Hub before you start a test: ignition on, engine off, car parked. If the screen says that a stop is not confirmed, switch the ignition off.\nIf you have version 1.0, please update before you use any test.\nRestart the CIC after you install it.',
+    notes: '- Update strongly recommended: this version repairs several bugs of 1.0\n- The pumps and the fan stop when you leave the app, and the app waits until the car confirms it\n- Tests that are not confirmed for your engine are locked\n- More engines show all their cylinders, each with the right number\n- Still to do: confirm the tests on more engines',
     pictures: ['00-injectors.png'],
   },
 };
