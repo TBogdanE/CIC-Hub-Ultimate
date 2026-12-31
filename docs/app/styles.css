@@ -576,13 +576,6 @@ body.is-web .desktop-only {
 
 .page-head h1,
 .welcome-head h1,
-#xdriveNeedsLicense h1 {
-  font-size: 44px;
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-}
-
 .page-head p {
   max-width: 72ch;
   margin-top: 8px;
@@ -1310,17 +1303,13 @@ body.is-web .desktop-only {
   cursor: pointer;
 }
 
-/* Told right beside the button that pays: how long the license lasts (the law asks for it), or what xDrive off does to the car */
-:is(#licenseForever, #licenseXdriveWarning) {
+/* Told right beside the button that pays: how long the license lasts (the law asks for it) */
+#licenseForever {
   padding: 14px 18px;
   border-radius: var(--r-control);
   background: var(--mist);
   color: var(--ink);
   font-size: 17px;
-}
-
-#btnLicenseXdrivePage {
-  align-self: flex-start;
 }
 
 #btnBuyPack {
@@ -1764,13 +1753,6 @@ body.is-web .desktop-only {
   background: var(--paper);
 }
 
-#view-xdrive .app-page {
-  max-width: none;
-  height: auto;
-  max-height: none;
-  overflow: visible;
-}
-
 .app-page-head {
   display: flex;
   align-items: center;
@@ -1779,26 +1761,10 @@ body.is-web .desktop-only {
   border-bottom: 1px solid var(--line);
 }
 
-#view-xdrive .app-page-head {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  margin-top: -16px;
-  padding: 16px 0;
-  background: var(--paper);
-}
-
 .app-page-head h2 {
   font-size: 28px;
   font-weight: 400;
   line-height: 1.2;
-}
-
-#view-xdrive .app-page-head h2 {
-  font-size: 44px;
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
 }
 
 .app-page h3 {
@@ -1821,11 +1787,6 @@ body.is-web .desktop-only {
   min-height: 0;
   overflow-y: auto;
   padding: 26px 26px 34px;
-}
-
-#view-xdrive .app-page-scroll {
-  overflow: visible;
-  padding: 26px 0 0;
 }
 
 .app-page-scroll > * {
@@ -2913,10 +2874,6 @@ body.is-web .desktop-only {
 
 @media (max-width: 600px) {
   .page-head h1,
-  #xdriveNeedsLicense h1 {
-    font-size: 36px;
-  }
-
   .welcome-head h1 {
     font-size: min(46px, 11.2vw);
   }
@@ -2999,18 +2956,6 @@ body.is-web .desktop-only {
     grid-template-columns: 1fr auto;
     gap: 6px 14px;
     padding: 12px 10px 12px 18px;
-  }
-
-  #view-xdrive .app-page-head {
-    margin-top: -12px;
-  }
-
-  #view-xdrive .app-page-head h2 {
-    font-size: 36px;
-  }
-
-  #view-xdrive .app-page-head .item-info {
-    grid-column: 1 / -1;
   }
 
   .app-page-actions {

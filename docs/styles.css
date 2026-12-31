@@ -134,7 +134,6 @@ code,
 }
 
 .legal-link,
-.awd-more a,
 figcaption a {
   color: var(--ink);
   text-decoration: underline;
@@ -142,7 +141,7 @@ figcaption a {
   text-underline-offset: 3px;
 }
 
-:is(.legal-link, .awd-more a, figcaption a):hover {
+:is(.legal-link, figcaption a):hover {
   text-decoration-color: currentColor;
 }
 
@@ -375,8 +374,7 @@ figcaption a {
   flex-direction: column;
 }
 
-.hero-menu button,
-.awd-list button {
+.hero-menu button {
   position: relative;
   width: 100%;
   background: none;
@@ -403,20 +401,20 @@ figcaption a {
   font-size: 14px;
 }
 
-:is(.hero-menu, .awd-list) button:first-child {
+.hero-menu button:first-child {
   border-top-color: transparent;
 }
 
-:is(.hero-menu, .awd-list) button:hover {
+.hero-menu button:hover {
   color: var(--ink);
 }
 
-:is(.hero-menu, .awd-list) [aria-pressed='true'] {
+.hero-menu [aria-pressed='true'] {
   background: var(--cursor-tint);
   color: var(--ink);
 }
 
-:is(.hero-menu, .awd-list) [aria-pressed='true']::after {
+.hero-menu [aria-pressed='true']::after {
   content: '';
   position: absolute;
   inset: -1px 0 0;
@@ -464,13 +462,11 @@ figcaption a {
   border-top: 1px solid var(--line);
 }
 
-.section-mist,
-.awd {
+.section-mist {
   background: var(--mist);
 }
 
-.section-mist + .section,
-.awd + .section {
+.section-mist + .section {
   border-top: 0 !important;
 }
 
@@ -479,8 +475,7 @@ figcaption a {
 }
 
 .section-head h2,
-.split > h2,
-.awd-copy h2 {
+.split > h2 {
   font-size: clamp(32px, 3.6vw, 44px);
   font-weight: 300;
   line-height: 1.1;
@@ -519,178 +514,6 @@ figcaption a {
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 0;
-}
-
-/* ---------- AWD on or off ---------- */
-.awd {
-  overflow: hidden;
-}
-
-.awd-inner {
-  display: grid;
-  grid-template-columns: 420px minmax(0, 1fr);
-  max-width: calc(var(--measure) + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-
-.awd-copy {
-  padding: 72px 0;
-}
-
-.awd-copy > p {
-  margin-top: 14px;
-}
-
-.awd-list {
-  max-width: 340px;
-  margin: 26px 0 18px;
-}
-
-.awd-list button {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 52px;
-  padding: 0 16px;
-  font-size: 19px;
-}
-
-.awd-list button:first-child {
-  border-bottom: 0;
-}
-
-.awd-list button::before {
-  content: '';
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid var(--field);
-  border-radius: 50%;
-}
-
-.awd-list [aria-pressed='true'] {
-  background: var(--paper);
-}
-
-.awd-list [aria-pressed='true']::before {
-  border: 5px solid var(--ink);
-}
-
-.awd-warn-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  max-width: 340px;
-  min-height: 48px;
-  padding: 0 16px;
-  background: var(--paper);
-  border: 1px solid var(--cursor-ink);
-  border-radius: var(--r-control);
-  color: var(--cursor-ink);
-  font: 600 16px var(--font);
-  text-align: left;
-  cursor: pointer;
-}
-
-.awd-warn-btn:hover {
-  background: var(--cursor-tint);
-}
-
-.awd-warn-ico {
-  flex: none;
-}
-
-.awd-copy .awd-small {
-  margin-top: 8px;
-  color: var(--quiet);
-  font-size: 15px;
-}
-
-.awd-stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.awd-edge {
-  display: none;
-}
-
-.awd-car {
-  display: block;
-  overflow: visible;
-}
-
-.awd-stage .awd-car {
-  width: 540px;
-  max-width: none;
-  margin: -34px 0 0 60px;
-  rotate: 90deg;
-}
-
-.awd-turn,
-.awd-front {
-  transition: transform 0.9s cubic-bezier(0.45, 0, 0.3, 1);
-}
-
-.awd-lit,
-.awd-rim,
-.awd-tyre {
-  transition: fill 0.25s ease 0.3s, stroke 0.25s ease 0.3s;
-}
-
-.awd-tyre {
-  fill: #15191c;
-}
-
-.awd-lit {
-  fill: rgba(38, 176, 66, 0.72);
-  stroke: #1b8a35;
-  stroke-width: 2;
-}
-
-.awd-rim {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.55);
-  stroke-width: 1.4;
-}
-
-[data-awd='off'] .awd-turn {
-  transform: rotate(-18deg);
-}
-
-[data-awd='off'] .awd-front {
-  transform: rotate(-24deg);
-}
-
-[data-awd='off'] .awd-front .awd-lit {
-  fill: rgba(214, 48, 34, 0.75);
-  stroke: #b3180d;
-}
-
-.awd-state {
-  color: var(--go);
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.awd-stage .awd-state {
-  position: absolute;
-  bottom: 34px;
-  left: calc(50% + 30px);
-  translate: -50% 0;
-}
-
-[data-awd='off'] .awd-state {
-  color: var(--ink);
-}
-
-[data-awd='on'] .awd-state span:last-child,
-[data-awd='off'] .awd-state span:first-child {
-  display: none;
 }
 
 /* ---------- Apps ---------- */
@@ -816,7 +639,6 @@ figcaption a {
   font-size: 16px;
 }
 
-/* ---------- AWD Switch ---------- */
 .warning-box {
   padding: 22px 26px;
   background: var(--cursor-tint);
@@ -833,21 +655,6 @@ figcaption a {
 .warning-box p {
   max-width: 86ch;
   margin-top: 8px;
-}
-
-.xdrive-text ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 24px;
-  max-width: none !important;
-  padding: 0 !important;
-  list-style: none;
-}
-
-.xdrive-text li {
-  margin: 0 !important;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
 }
 
 /* ---------- How it works ---------- */
@@ -1239,91 +1046,6 @@ body:has(dialog[open]) {
   flex: 1 1 320px;
 }
 
-.warn-dialog {
-  width: min(660px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
-  overflow: auto;
-}
-
-.warn-dialog-body {
-  padding: 30px 34px 28px;
-}
-
-.warn-dialog-body h3 {
-  margin-right: 40px;
-  color: var(--cursor-ink);
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.warn-dialog-body p {
-  margin-top: 12px;
-}
-
-.warn-dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 22px;
-}
-
-.awd-popup {
-  width: min(740px, calc(100vw - 32px));
-  max-height: calc(100vh - 32px);
-  overflow: hidden auto;
-}
-
-.awd-popup[open] {
-  display: grid;
-  grid-template-columns: 310px minmax(0, 1fr);
-}
-
-.awd-popup-car {
-  padding: 26px 0 22px;
-  background: var(--mist);
-  text-align: center;
-}
-
-.awd-popup-car .awd-car {
-  width: 340px;
-  margin: 0 -15px;
-}
-
-.awd-popup-copy {
-  align-self: center;
-  padding: 30px 44px 30px 34px;
-}
-
-.awd-popup h2 {
-  font-size: 34px;
-  font-weight: 300;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-.awd-popup-copy p {
-  margin: 14px 0 24px;
-}
-
-.awd-x {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: 0;
-  border-radius: var(--r-control);
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.awd-x:hover {
-  background: var(--mist);
-}
-
 /* ---------- After an email link or a payment ---------- */
 .beta-corner {
   position: fixed;
@@ -1580,23 +1302,6 @@ body:has(dialog[open]) {
 }
 
 @media (max-width: 960px) {
-  .awd-inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .awd-copy {
-    padding: 56px 0 0;
-  }
-  .awd-stage {
-    height: 330px;
-  }
-  .awd-stage .awd-car {
-    width: 390px;
-    margin: -34px 0 0;
-  }
-  .awd-stage .awd-state {
-    bottom: 26px;
-    left: 50%;
-  }
   .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1642,8 +1347,7 @@ body:has(dialog[open]) {
     margin-top: 40px;
     padding: 24px 22px;
   }
-  .apps-grid,
-  .xdrive-text ul {
+  .apps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .faq-item p {
@@ -1695,7 +1399,6 @@ body:has(dialog[open]) {
     display: block;
     margin: 2px 0 0;
   }
-  .xdrive-text .btn,
   .story-actions .btn,
   .app-buy .btn {
     width: 100%;
@@ -1711,41 +1414,12 @@ body:has(dialog[open]) {
   .steps p {
     grid-column: 2;
   }
-  .awd-stage {
-    height: 290px;
-  }
-  .awd-stage .awd-car {
-    width: 340px;
-  }
-  .awd-list,
-  .awd-warn-btn {
-    max-width: none;
-  }
-  .awd-popup[open] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .awd-popup-car {
-    padding: 18px 0 14px;
-  }
-  .awd-popup-car .awd-car {
-    width: 270px;
-    margin: 0 auto;
-  }
-  .awd-popup-copy {
-    padding: 22px 24px 26px;
-  }
-  .awd-popup h2 {
-    font-size: 30px;
-  }
   .app-dialog-head,
   .app-dialog-body {
     padding-left: 20px;
     padding-right: 20px;
   }
   .warning-box,
-  .warn-dialog-body {
-    padding: 22px 20px;
-  }
   .card {
     padding: 26px 22px;
   }
@@ -1770,11 +1444,5 @@ body:has(dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .awd-turn,
-  .awd-front,
-  .awd-lit,
-  .awd-rim {
-    transition: none;
   }
 }

@@ -18,8 +18,8 @@ const CHANNELS = [
   ['beta', 'Beta', 'Usable, still being improved. What you see depends on your car.'],
   ['alpha', 'Alpha', 'Early versions. They may not work on your car.'],
 ];
-/** Apps without a card: not in the store yet, or shown only to owners of the add-on. Take a name out to show the app. */
-const NOT_YET = ['mp4-player', 'xdrive-f-test', 'service-mode'];
+/** Apps without a card: not in the store. Take a name out to show the app. */
+const NOT_YET = ['mp4-player', 'xdrive-switch', 'xdrive-f-test', 'service-mode'];
 /** Apps with a text and pictures of their own on the site. */
 const SITE_TEXT = {
   'service-mode': {
@@ -33,7 +33,7 @@ const SITE_TEXT = {
 /** The order of the cards; an app that is not named here comes last. */
 const ORDER = [
   'live-cockpit', 'sport-displays', 'fault-codes', 'dpf-life', 'mini-view', 'perf-timer', 'ambient', 'live-data',
-  'system-info', 'bmw-error-snake', 'freedoom', 'xdrive-switch', 'mp4-player', 'fuel-log', 'driving-log', 'menu-look', 'service-mode',
+  'system-info', 'bmw-error-snake', 'freedoom', 'mp4-player', 'fuel-log', 'driving-log', 'menu-look', 'service-mode',
 ];
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -67,15 +67,6 @@ function lines(text) {
   }
   flush();
   return out.join('\n              ');
-}
-
-/** The front page has the warning, what the app does and the models; the rest is on the page of the app. */
-function short(text) {
-  const parts = text.split('\n\n');
-  const what = parts.find((p) => p.startsWith('What it does'));
-  const models = parts.findIndex((p) => p.startsWith('Compatible models'));
-  if (!parts[0].startsWith('WARNING') || !what || models < 0) throw new Error('xdrive-switch: the parts for the front page are missing');
-  return [parts[0], what, ...parts.slice(models)].join('\n\n');
 }
 
 /** A text that starts with WARNING has that part, up to the first empty line, in a box. */
@@ -178,12 +169,6 @@ put('app-cards', CHANNELS.map(([c, label, note]) => [apps.filter((a) => a.channe
           <div class="apps-grid">${l.map(card).join('')}
           </div>`).join(''));
 put('app-pages', apps.map(dialog).join(''));
-const xdrive = apps.find((a) => a.id === 'xdrive-switch');
-put('xdrive-text', !xdrive ? '' : `
-              ${description(short(xdrive.longDescription), (h) => `<div class="xdrive-text app-text">
-              ${h}
-              <div class="story-actions"><a class="btn btn-accent btn-auto" href="#app-xdrive-switch">Pictures and how to switch</a></div>
-              </div>`)}`);
 
 // Written last: a mistake above changes nothing in docs/
 const out = path.join(root, 'docs', 'apps');

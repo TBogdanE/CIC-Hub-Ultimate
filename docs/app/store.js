@@ -13,8 +13,6 @@ const store = {
 /** The Feedback section of the app pages and its number on the cards. true brings both back, the server is ready. */
 const SHOW_FEEDBACK = false;
 
-const XDRIVE_ID = 'xdrive-switch'; // has its own entry in the menu
-
 const CHANNEL_LABEL = { beta: 'BETA', alpha: 'ALPHA' };
 const WORKS_LABEL = { yes: 'Works', partly: 'Works partly', no: 'Does not work' };
 
@@ -288,7 +286,7 @@ function openBuyDialog(app) {
     bodyHtml: `
       <p>Add-on for Custom Apps, for <strong>VIN ${esc(state.auth.vin)}</strong>. The supported models are on the app page. The free Compatibility Check shows whether Custom Apps suits your CIC. If you have a discount code, enter it on the payment page.</p>
       <div class="legal-checks">
-        <label class="legal-check-row"><input type="checkbox" data-buy-check /><span>I read the warning and the supported models on the app page. ${app.id === 'xdrive-switch' ? 'I know it is made for snow play, drifting and sliding, not for daily driving. ' : ''}I accept that ${esc(name)} may not work on my car, and I use it at my own risk.</span></label>
+        <label class="legal-check-row"><input type="checkbox" data-buy-check /><span>I read the warning and the supported models on the app page. I accept that ${esc(name)} may not work on my car, and I use it at my own risk.</span></label>
         <label class="legal-check-row"><input type="checkbox" data-buy-check /><span>I accept the Terms of Service, Privacy Policy and Refund Policy (Help &amp; Support).</span></label>
         <label class="legal-check-row"><input type="checkbox" data-buy-check /><span>I want it delivered right after payment, I give up the 14-day EU right of withdrawal and I know that <strong>no refunds</strong> are offered.</span></label>
       </div>
@@ -376,12 +374,11 @@ async function checkPurchase(appId) {
 }
 
 /* ---------- App page ---------- */
-/** The app page is a window over the App Store, or the whole view with `inView` (AWD Switch). */
-function openAppPage(appId, { toFeedback = false, inView = false } = {}) {
+/** The app page is a window over the App Store. */
+function openAppPage(appId, { toFeedback = false } = {}) {
   if (!findApp(appId)) return;
   store.page = {
     appId,
-    inView,
     picture: 0,
     thread: [],
     nextBefore: null,
@@ -389,19 +386,15 @@ function openAppPage(appId, { toFeedback = false, inView = false } = {}) {
     loading: true,
     replyTo: null,
   };
-  $(inView ? 'xdriveHost' : 'appPage').append($('appPagePanel'));
   $('appPagePanel').classList.remove('hidden');
-  $('appPage').classList.toggle('hidden', inView);
-  $('btnAppPageClose').classList.toggle('hidden', inView);
+  $('appPage').classList.remove('hidden');
   $('appPageFeedback').classList.toggle('hidden', !SHOW_FEEDBACK);
   $('appPageScroll').scrollTop = 0;
   $('feedbackForm').reset();
   setGateMessage('feedbackMsg', '');
   renderAppPage();
-  if (!inView) {
-    $('btnAppPageClose').focus();
-    rememberPlace(true);
-  }
+  $('btnAppPageClose').focus();
+  rememberPlace(true);
   if (!SHOW_FEEDBACK) return;
   loadThread().then(() => {
     if (toFeedback && store.page && store.page.appId === appId) {
@@ -414,24 +407,6 @@ function closeAppPage() {
   store.page = null;
   if ($('appPage')) $('appPage').classList.add('hidden');
   if ($('appPagePanel')) $('appPagePanel').classList.add('hidden');
-}
-
-/** Menu entry and view of AWD Switch. Both follow the catalog of the server. */
-function renderXdriveView() {
-  const paid = storeIsOpen();
-  const inStore = Boolean(findApp(XDRIVE_ID));
-  $('navXdrive').classList.toggle('hidden', (paid || state.isWeb) && !inStore);
-  if (state.view === 'xdrive' && paid && !inStore) {
-    state.view = 'store'; // taken out of the store, or the store did not load
-    applyActiveViewClasses();
-  }
-  const open = state.view === 'xdrive';
-  $('xdriveNeedsLicense').classList.toggle('hidden', paid);
-  if (open && paid) {
-    if (!store.page) openAppPage(XDRIVE_ID, { inView: true });
-  } else if (store.page && (store.page.inView || !paid)) {
-    closeAppPage();
-  }
 }
 
 function renderAppPageHead() {
@@ -471,7 +446,7 @@ function renderAppPage() {
   pill.textContent = CHANNEL_LABEL[channel] || '';
   pill.className = `channel-pill ${channel}${CHANNEL_LABEL[channel] ? '' : ' hidden'}`;
   $('appPageMeta').textContent = versionName(app);
-  $('appPageAlpha').classList.toggle('hidden', channel !== 'alpha' || app.id === XDRIVE_ID); // its own text says it
+  $('appPageAlpha').classList.toggle('hidden', channel !== 'alpha');
   $('appPageText').textContent = app.longDescription || app.description || '';
   $('appPageNews').classList.toggle('hidden', !app.notes);
   $('appPageNotes').textContent = app.notes || '';
@@ -719,7 +694,6 @@ function confirmDeleteComment(app, c) {
 }
 
 function wireStoreEvents() {
-  $('btnXdriveLicense').addEventListener('click', () => switchView('buy'));
   $('btnAppPageClose').addEventListener('click', closeAppPage);
   $('appPage').addEventListener('mousedown', (e) => {
     if (e.target === $('appPage')) closeAppPage();
@@ -727,7 +701,7 @@ function wireStoreEvents() {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!$('modalBackdrop').classList.contains('hidden')) closeModal();
-    else if (store.page && !store.page.inView) closeAppPage();
+    else if (store.page) closeAppPage();
   });
   $('btnAppPageLike').addEventListener('click', () => store.page && toggleLike(store.page.appId));
   $('btnAppPageAdd').addEventListener('click', () => {

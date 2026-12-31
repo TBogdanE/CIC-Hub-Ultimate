@@ -10,12 +10,6 @@ const PAID_ONLY_VIEWS = new Set(['flash', 'store', 'usb', 'issues']);
 
 const DEFAULT_PLANNED_APPS = [
   {
-    id: 'awd-rwd-switch',
-    name: 'AWD / RWD Switch',
-    description: 'Planned AWD / rear-wheel-drive control utility directly from your CIC screen.',
-    status: 'Planned',
-  },
-  {
     id: 'retro-32bit-emulator',
     name: 'Retro 32-bit Emulator',
     description: 'Planned 32-bit retro console emulator running natively on CIC hardware while parked.',
@@ -502,7 +496,6 @@ function switchView(name) {
     state.view = name;
   }
   applyActiveViewClasses();
-  renderXdriveView();
   $('mainScroll').scrollTop = 0;
   updateStoreActionBar();
   if (state.view === 'issues') loadIssues();
@@ -542,7 +535,7 @@ function onBrowserBack(e) {
     history.forward(); // files are being written
     return;
   }
-  const overPage = Boolean(store.page && !store.page.inView);
+  const overPage = Boolean(store.page);
   const hadWindow = overPage || !$('modalBackdrop').classList.contains('hidden') || $('appSidebar').classList.contains('open');
   closeModal();
   if (overPage) closeAppPage();
@@ -669,7 +662,7 @@ function renderPlannedApps(catalog) {
 
 function updateStoreActionBar() {
   const n = state.selectedEcosystemIds.size;
-  const show = (state.view === 'store' || state.view === 'xdrive') && storeIsOpen() && n > 0;
+  const show = state.view === 'store' && storeIsOpen() && n > 0;
   $('storeActionBar').classList.toggle('hidden', !show);
   if (show) {
     $('storeSelectedCount').textContent = `${n} ${n === 1 ? 'app' : 'apps'} selected`;
@@ -757,13 +750,13 @@ function renderUsbView() {
 function renderAll() {
   const { ready, paid } = renderAuthGateOrShell();
   if (!ready) return;
-  renderXdriveView();
   if (paid) {
     renderSidebarUsb();
     renderFlashView();
     renderStoreView();
     renderUsbView();
   } else {
+    if (store.page) closeAppPage();
     updateStoreActionBar();
   }
 }

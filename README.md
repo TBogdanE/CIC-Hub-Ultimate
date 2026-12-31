@@ -57,59 +57,55 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-xdrive-switch"><img src="docs/screens/screen-xdrive-switch.webp" alt="AWD Switch on the CIC screen" width="100%"></a><br>
-      <b>AWD Switch</b><br>Rear-wheel drive for snow play, drifting and sliding. Sold separately.
-    </td>
-    <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-dpf-life"><img src="docs/screens/screen-dpf-life.webp" alt="DPF Life on the CIC screen" width="100%"></a><br>
       <b>DPF Life</b><br>What the engine reports about its diesel particulate filter. Only reads.
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-system-info"><img src="docs/screens/screen-system-info.webp" alt="System Information on the CIC screen" width="100%"></a><br>
       <b>System Information</b><br>The hardware, software and coding of your CIC.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-live-data"><img src="docs/screens/screen-live-data.webp" alt="Live Data Reader on the CIC screen" width="100%"></a><br>
       <b>Live Data Reader</b><br>Add-on for Live Cockpit. Supplies the data for its pages 2 and 3.
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-bmw-error-snake"><img src="docs/screens/screen-error-snake.webp" alt="Error Snake on the CIC screen" width="100%"></a><br>
       <b>Error Snake</b><br>Collect trailers, dodge the warnings. Only while parked.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-freedoom"><img src="docs/screens/screen-freedoom.webp" alt="Freedoom on the CIC screen" width="100%"></a><br>
       <b>Freedoom</b><br>Free retro shooter for the rotary controller. Only while parked.
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-fuel-log"><img src="docs/screens/screen-fuel-log.webp" alt="Fuel Log on the CIC screen" width="100%"></a><br>
       <b>Fuel Log</b><br>Alpha. Keeps your refuellings, consumption and fuel cost.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-driving-log"><img src="docs/screens/screen-driving-log.webp" alt="Driving Log on the CIC screen" width="100%"></a><br>
       <b>Driving Log</b><br>Alpha. Records your trips and exports them to USB.
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#coming-soon"><img src="docs/screens/screen-service-mode.webp" alt="Service Mode on the CIC screen" width="100%"></a><br>
       <b>Service Mode</b><br>Coming back with the next version. Injector values, with a log.
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://tbogdane.github.io/CIC-Hub-Ultimate/#app-menu-look"><img src="docs/screens/screen-menu-look.webp" alt="Menu Look on the CIC screen" width="100%"></a><br>
       <b>Menu Look</b><br>Alpha. Two new looks for the original menu. Needs Flash 3.0.7 or newer.
     </td>
+    <td width="50%" valign="top"></td>
   </tr>
 </table>
 
 All apps are in **Beta** or **Alpha**: some things can differ from car to car.
 
-- **AWD Switch** is not for daily driving: with xDrive off, DSC (stability control) and ABS may not work. [Read the warning first](https://tbogdane.github.io/CIC-Hub-Ultimate/#xdrive-switch).
 - **Service Mode** is not in the store for the moment. It comes back with the next version. If you have version 1.0, do not use its tests of the pumps, the fan, the battery and the brakes.
 - **Fault Memory:** clearing a fault code does not repair the cause.
 - **DPF Life** does not start a regeneration. Its values are not confirmed in a car yet.

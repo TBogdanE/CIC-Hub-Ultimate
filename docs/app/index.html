@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://uuvxofdjzbltyxcyqukg.supabase.co" crossorigin />
   <title>CIC Hub Web — Custom Apps &amp; USB Installer</title>
   <link rel="preload" as="font" type="font/woff2" href="./source-sans-3.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=b2b6b886" />
+  <link rel="stylesheet" href="./styles.css?v=f899e0e8" />
 </head>
 <body>
   <!-- Live Desktop Update Banner (controlled from Admin Panel) -->
@@ -45,7 +45,6 @@
         <img src="./screen-timer.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-gauges.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-cockpit.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
-        <img src="./screen-awd.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-faults.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-clock.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-dpf.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
@@ -57,7 +56,6 @@
         <img src="./screen-timer.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-gauges.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-cockpit.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
-        <img src="./screen-awd.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-faults.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-clock.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
         <img src="./screen-dpf.webp" alt="" width="1280" height="480" loading="lazy" fetchpriority="low" />
@@ -306,18 +304,6 @@
               <span>App Store</span>
             </button>
 
-            <!-- Shown only when the store has AWD Switch (renderXdriveView in store.js) -->
-            <button class="nav-btn hidden" id="navXdrive" data-view="xdrive">
-              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="3" height="5" rx="1"/>
-                <rect x="14" y="3" width="3" height="5" rx="1"/>
-                <rect x="3" y="12" width="3" height="5" rx="1"/>
-                <rect x="14" y="12" width="3" height="5" rx="1"/>
-                <path d="M6 5.5h8M6 14.5h8M10 5.5v9"/>
-              </svg>
-              <span>AWD Switch</span>
-            </button>
-
             <button class="nav-btn hidden" data-view="usb" data-paid-only="1">
               <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="6" y="7" width="8" height="9.5" rx="1.5"/>
@@ -395,7 +381,7 @@
               </div>
               <ol class="garage-steps">
                 <li><strong>Add your car</strong><span>Model, year, engine and VIN.</span></li>
-                <li><strong>Buy a license</strong><span id="garageStepBuy">Custom Apps for one car or more. AWD Switch is extra.</span></li>
+                <li><strong>Buy a license</strong><span id="garageStepBuy">Custom Apps for one car or more.</span></li>
                 <li><strong>Activate it</strong><span>One license for one car, by its VIN.</span></li>
                 <li><strong>Open its store</strong><span>Choose the apps, download the ZIP and copy it to the USB stick.</span></li>
               </ol>
@@ -476,7 +462,6 @@
               <div class="hidden" id="licenseCar"></div>
               <div class="choice-grid pack-grid" id="licensePacks"></div>
               <p class="item-meta" id="licenseNote"></p>
-              <button type="button" class="btn btn-ghost btn-sm" id="btnLicenseXdrivePage">Warning and Supported Models</button>
 
               <div class="buy-columns">
                 <div class="legal-checks" id="licenseChecks">
@@ -497,7 +482,6 @@
                 <div class="buy-side">
                   <div class="form-msg hidden" id="licenseMsg"></div>
                   <p id="licenseForever"><strong>Lifetime license</strong>: all apps and updates, nothing to renew.<span id="licenseForeverPack"> Licenses you do not use yet wait in your account.</span></p>
-                  <p class="hidden" id="licenseXdriveWarning">Not for daily driving: with xDrive off, <strong>DSC (stability control) and ABS may not work</strong>, and the car can slide much more easily.</p>
                   <p class="hidden" id="licenseClosed"><strong>New registrations are closed for the moment.</strong> Cars that already have a license keep working.</p>
                   <button type="button" class="btn btn-primary btn-full" id="btnBuyPack" disabled></button>
                   <p class="item-meta" data-only-to-pay>Paid through Polar.sh: cards, Apple Pay, Google Pay, invoice by email. The tax of your country is added on the payment page. <span id="licenseDiscount">If you have a discount code, type it there.</span></p>
@@ -510,16 +494,6 @@
                     </form>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div class="surface" id="licenseXdriveRow">
-              <div class="surface-row">
-                <div class="item-info">
-                  <div class="item-title">AWD Switch, for cars with xDrive: <span id="licenseXdrivePrice"></span> per car</div>
-                  <div class="item-desc">For cars with four-wheel drive that have Custom Apps. You buy it in My Garage, at the car that gets it.</div>
-                </div>
-                <button type="button" class="btn btn-ghost btn-sm" id="btnLicenseGarage">Open My Garage</button>
               </div>
             </div>
 
@@ -653,17 +627,6 @@
                 <li><strong>Keep the engine running</strong>, wait ~20 seconds after the headunit finishes booting, then insert the USB stick into the <strong>glovebox USB port</strong>.</li>
                 <li>Wait until CIC finishes uninstalling and reboots automatically. Never turn off the vehicle or unplug the USB stick during uninstall.</li>
               </ol>
-            </div>
-          </div>
-        </section>
-
-        <!-- AWD Switch: the app page (#appPagePanel) moves in here while this view is open -->
-        <section class="view" id="view-xdrive">
-          <div class="page" id="xdriveHost">
-            <div class="surface buy-card-pad hidden" id="xdriveNeedsLicense">
-              <h1>AWD Switch</h1>
-              <p>AWD Switch is a paid add-on for cars with xDrive. You need the Custom Apps license for your VIN first.</p>
-              <button type="button" class="btn btn-primary" id="btnXdriveLicense">Buy License</button>
             </div>
           </div>
         </section>
@@ -1076,9 +1039,9 @@
   <script defer src="./web-usb-service.js?v=84910f49"></script>
   <script defer src="./web-bridge.js?v=1e7eea93"></script>
   <script defer src="./legal-content.js?v=20d9fde1"></script>
-  <script defer src="./store.js?v=334ebff1"></script>
+  <script defer src="./store.js?v=165f5d4a"></script>
   <script defer src="./issues.js?v=1051eba0"></script>
-  <script defer src="./garage.js?v=32123fa6"></script>
-  <script defer src="./app.js?v=b69f10e2"></script>
+  <script defer src="./garage.js?v=b8925332"></script>
+  <script defer src="./app.js?v=34441eda"></script>
 </body>
 </html>
