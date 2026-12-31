@@ -140,6 +140,7 @@ function getLinks() {
 
 /* ---------- Modal ---------- */
 let modalLocked = false;
+let modalOnClose = null; // only when the window is closed, not when another one takes its place
 let modalOpener = null; // gets the keyboard back when the window closes
 
 /** The keyboard and screen readers cannot reach the page behind an open window. */
@@ -147,8 +148,9 @@ function setPageBehind(behind) {
   for (const el of document.body.children) if (el !== $('modalBackdrop')) el.inert = behind;
 }
 
-function openModal({ title, bodyHtml, actions = [], locked = false, wide = false }) {
+function openModal({ title, bodyHtml, actions = [], locked = false, wide = false, onClose = null }) {
   modalLocked = locked;
+  modalOnClose = onClose;
   if ($('modalBackdrop').classList.contains('hidden')) modalOpener = document.activeElement;
   $('modalTitle').textContent = title;
   $('modalBody').innerHTML = bodyHtml;
@@ -221,6 +223,9 @@ function closeModal() {
   setPageBehind(false);
   if (modalOpener) modalOpener.focus({ preventScroll: true });
   modalOpener = null;
+  const done = modalOnClose;
+  modalOnClose = null;
+  if (done) done();
 }
 
 function showError(title, msg) {
@@ -499,6 +504,7 @@ function switchView(name) {
   $('mainScroll').scrollTop = 0;
   updateStoreActionBar();
   if (state.view === 'issues') loadIssues();
+  if (state.view === 'news') loadNews();
   rememberPlace();
 }
 
@@ -759,6 +765,48 @@ function renderAll() {
     if (store.page) closeAppPage();
     updateStoreActionBar();
   }
+  offerNewsPopup();
+}
+
+/* ---------- News (web) ---------- */
+let news = [];
+let newsTimer = 0;
+
+async function loadNews() {
+  if (!state.isWeb) return;
+  try {
+    news = await window.cicHub.news();
+    $('newsList').replaceChildren(...news.map((n) => window.CicNews.article(n, 'h2')));
+    if (!news.length) $('newsList').innerHTML = '<p>No news yet.</p>';
+  } catch {
+    if (!news.length) $('newsList').innerHTML = '<p>The news could not be loaded. Check your internet connection and open this page again.</p>';
+  }
+  offerNewsPopup();
+}
+
+/** After the page is drawn, and never over another window, a payment or files that are being made. */
+function offerNewsPopup() {
+  clearTimeout(newsTimer);
+  if (!news.length) return;
+  newsTimer = setTimeout(() => {
+    const free =
+      !$('appShell').classList.contains('hidden') &&
+      $('modalBackdrop').classList.contains('hidden') &&
+      !store.page && !state.busy && !garage.orderId;
+    const items = free ? window.CicNews.forPopup(news) : [];
+    if (!items.length) return;
+    const { title, nodes } = window.CicNews.popupContent(items);
+    openModal({
+      title,
+      bodyHtml: '',
+      actions: [
+        { label: 'All News', onClick: () => (closeModal(), switchView('news')) },
+        { label: 'Close', className: 'btn btn-primary', onClick: closeModal },
+      ],
+      onClose: () => window.CicNews.markSeen(items),
+    });
+    $('modalBody').replaceChildren(...nodes);
+  }, 300);
 }
 
 /* ---------- Paywall Guard ---------- */
@@ -1931,6 +1979,7 @@ async function init() {
   if (!state.auth.signedIn && state.auth.configured) setAuthMessage(state.auth.accountError);
   if (state.isWeb && state.auth.garage && history.state) showPlace(history.state);
   checkAppUpdateInBackground();
+  loadNews();
   if (storeIsOpen()) {
     await Promise.all([loadCatalogAndRender(), refreshUsbDrives()]);
   }

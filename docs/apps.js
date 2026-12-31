@@ -58,4 +58,53 @@
 
   window.addEventListener('hashchange', open);
   open();
+
+  /* News: the list, and a popup with what this browser has not closed yet. The page is complete without them */
+  const SHOWN = 3;
+  const landing = document.getElementById('viewLanding');
+  const popup = document.getElementById('newsPopup');
+  let inPopup = [];
+  let news = [];
+
+  const offerPopup = () => {
+    if (document.querySelector('dialog[open]')) return; // an app page is open: after it is closed
+    inPopup = window.CicNews.forPopup(news);
+    if (!inPopup.length) return;
+    const { title, nodes } = window.CicNews.popupContent(inPopup);
+    document.getElementById('newsPopupTitle').textContent = title;
+    document.getElementById('newsPopupBody').replaceChildren(...nodes);
+    popup.showModal();
+  };
+
+  const showNews = () => {
+    if (!news.length) return;
+    const items = news.map((n) => window.CicNews.article(n));
+    items.slice(SHOWN).forEach((el) => el.classList.add('hidden'));
+    document.getElementById('newsList').replaceChildren(...items);
+    document.getElementById('news').classList.remove('hidden');
+    document.querySelectorAll('[data-news-link]').forEach((a) => a.classList.remove('hidden'));
+    const more = document.getElementById('newsMore');
+    more.classList.toggle('hidden', items.length <= SHOWN);
+    more.addEventListener('click', () => {
+      items.forEach((el) => el.classList.remove('hidden'));
+      more.classList.add('hidden');
+    });
+    if (window.location.hash === '#news') document.getElementById('news').scrollIntoView();
+    offerPopup();
+  };
+
+  /* Not after an email link or a payment: there the page shows only that */
+  if (window.CicNews && !landing.classList.contains('hidden')) {
+    popup.addEventListener('close', () => window.CicNews.markSeen(inPopup));
+    document.querySelectorAll('dialog.app-dialog').forEach((d) => d.addEventListener('close', offerPopup));
+    fetch('https://uuvxofdjzbltyxcyqukg.supabase.co/functions/v1/news', {
+      headers: { apikey: 'sb_publishable_Y3rjPj9SvvuefxTOyYnfKQ_yQM4xLhB' },
+    })
+      .then((res) => (res.ok ? res.json() : { news: [] }))
+      .then((res) => {
+        news = Array.isArray(res.news) ? res.news : [];
+        showNews();
+      })
+      .catch(() => {});
+  }
 })();

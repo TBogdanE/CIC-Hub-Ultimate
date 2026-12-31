@@ -636,6 +636,54 @@ body.is-web .desktop-only {
   padding-bottom: 104px;
 }
 
+/* ---------- News ---------- */
+.news-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 72ch;
+}
+
+.news-list .news-item {
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+
+.news-item + .news-item {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.news-date {
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+.news-flag {
+  margin-right: 10px;
+  color: var(--cursor-ink);
+}
+
+.news-title {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.news-text {
+  margin-top: 10px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.news-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Boxes and rows ---------- */
 .surface {
   overflow: hidden;

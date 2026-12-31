@@ -283,6 +283,8 @@ Anything else:
         }
       },
 
+      news: async () => authService.fetchNews(),
+
       community: async (action, payload) => authService.community(String(action || ''), payload || {}),
 
       /* ---------- Downloads: always a ZIP, a browser does not write the stick ---------- */

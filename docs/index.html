@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="shortcut icon" href="./icon.ico" />
   <link rel="preload" as="font" type="font/woff2" href="./source-sans-3.woff2" crossorigin />
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <div class="beta-corner" id="betaCorner">BETA</div>
@@ -90,6 +90,7 @@
           <a href="#apps">Included apps</a>
           <a href="#how-it-works">How it works</a>
           <a href="#pricing">License</a>
+          <a href="#news" class="hidden" data-news-link>News</a>
           <a href="#faq">FAQ</a>
           <a href="./legal.html#terms">Legal</a>
         </nav>
@@ -102,6 +103,7 @@
               <a href="#apps">Included apps</a>
               <a href="#how-it-works">How it works</a>
               <a href="#pricing">License</a>
+              <a href="#news" class="hidden" data-news-link>News</a>
               <a href="#faq">FAQ</a>
               <a href="./legal.html#terms">Legal</a>
               <a href="https://buymeacoffee.com/tbogdane" target="_blank" rel="noopener">Buy Me a Coffee</a>
@@ -767,6 +769,27 @@
         </div>
       </section>
 
+      <!-- News, written in Admin. apps.js fills it; without news it stays hidden -->
+      <section class="section hidden" id="news">
+        <div class="container split">
+          <h2>News</h2>
+          <div>
+            <div class="news-list" id="newsList"></div>
+            <button type="button" class="btn btn-ghost btn-auto news-more hidden" id="newsMore">Show older news</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shown once in each browser for each news item that has a popup -->
+      <dialog class="news-dialog" id="newsPopup" aria-labelledby="newsPopupTitle">
+        <h2 id="newsPopupTitle"></h2>
+        <div class="news-dialog-body" id="newsPopupBody"></div>
+        <div class="news-dialog-foot">
+          <a class="btn btn-ghost btn-auto" href="#news" data-close>All News</a>
+          <button type="button" class="btn btn-accent btn-auto" data-close autofocus>Close</button>
+        </div>
+      </dialog>
+
       <!-- Story -->
       <section class="section" id="story">
         <div class="container split">
@@ -959,6 +982,7 @@
       document.getElementById('viewLanding').classList.remove('hidden');
     })();
   </script>
-  <script src="./apps.js?v=4"></script>
+  <script src="./app/news.js?v=1"></script>
+  <script src="./apps.js?v=5"></script>
 </body>
 </html>

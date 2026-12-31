@@ -528,6 +528,15 @@
       }
     }
 
+    /** Published news. Public, so it goes without the login. */
+    async fetchNews() {
+      this._requireConfigured();
+      const res = await httpJson(this.fetchImpl, `${this.supabaseUrl}/functions/v1/news`, {
+        headers: { apikey: this.supabaseAnonKey },
+      });
+      return Array.isArray(res?.news) ? res.news : [];
+    }
+
     async fetchPublicCompatibilityCheck() {
       this._requireConfigured();
       const res = await httpJson(

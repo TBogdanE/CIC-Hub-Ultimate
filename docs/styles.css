@@ -861,6 +861,89 @@ figcaption a {
   padding: 0 40px 22px 0;
 }
 
+/* ---------- News ---------- */
+.news-list .news-item {
+  max-width: 72ch;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.news-item + .news-item {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.news-list .news-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.news-date {
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+.news-flag {
+  margin-right: 10px;
+  color: var(--cursor-ink);
+}
+
+.news-title {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.news-text {
+  margin-top: 10px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.news-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.news-dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+}
+
+.news-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.news-dialog h2 {
+  padding: 24px 28px 6px;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.news-dialog-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 28px 22px;
+}
+
+.news-dialog-body .news-item + .news-item {
+  margin-top: 22px;
+}
+
+.news-dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 28px 24px;
+}
+
 /* ---------- Foot ---------- */
 .site-footer {
   padding: 40px 0 56px;
