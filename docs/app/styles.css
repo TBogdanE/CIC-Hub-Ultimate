@@ -575,7 +575,13 @@ body.is-web .desktop-only {
 }
 
 .page-head h1,
-.welcome-head h1,
+.welcome-head h1 {
+  font-size: 44px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
 .page-head p {
   max-width: 72ch;
   margin-top: 8px;
@@ -2873,7 +2879,10 @@ body.is-web .desktop-only {
 }
 
 @media (max-width: 600px) {
-  .page-head h1,
+  .page-head h1 {
+    font-size: 36px;
+  }
+
   .welcome-head h1 {
     font-size: min(46px, 11.2vw);
   }

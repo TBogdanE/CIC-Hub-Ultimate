@@ -1419,7 +1419,9 @@ body:has(dialog[open]) {
     padding-left: 20px;
     padding-right: 20px;
   }
-  .warning-box,
+  .warning-box {
+    padding: 22px 20px;
+  }
   .card {
     padding: 26px 22px;
   }
