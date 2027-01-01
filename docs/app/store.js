@@ -7,6 +7,7 @@ const store = {
   pictures: new Map(), // media filename -> data URL, or a pending Promise
   community: null, // { appId: { likes, liked, comments, works } } or null when it could not be loaded
   versions: new Map(), // appId -> sha256 of the old version the user chose
+  updated: new Set(), // appIds with an update this customer has not looked at
   page: null, // { appId, picture, thread, nextBefore, error, loading, replyTo, sending }
 };
 
@@ -160,10 +161,12 @@ function renderAppCard(app) {
   const name = appName(app);
 
   const card = document.createElement('article');
-  card.className = `app-card${selected ? ' selected' : ''}`;
+  const updated = store.updated.has(app.id);
+  card.className = `app-card${selected ? ' selected' : ''}${updated ? ' updated' : ''}`;
   card.dataset.app = app.id;
   card.innerHTML = `
     <div class="app-card-pic"><span class="pic-name" aria-hidden="true">${esc(name)}</span></div>
+    ${updated ? '<span class="app-card-new">NEW UPDATE</span>' : ''}
     <div class="app-card-body">
       <div class="app-card-title">
         <button type="button" class="app-card-name">${esc(name)}</button>
@@ -226,6 +229,8 @@ function renderStoreView() {
   for (const id of [...state.selectedEcosystemIds]) if (!validIds.has(id)) unselectApp(id);
   for (const app of apps) if (app.needsPurchase) unselectApp(app.id); // for example after a refund
   for (const app of apps) if (store.versions.has(app.id) && !chosenOldVersion(app)) store.versions.delete(app.id);
+
+  store.updated = window.CicUpdates.pending(state.auth.userId, apps, myGarage() && myGarage().cars);
 
   const alpha = apps.filter((a) => appChannel(a) === 'alpha');
   const main = apps.filter((a) => appChannel(a) !== 'alpha');
@@ -376,7 +381,10 @@ async function checkPurchase(appId) {
 /* ---------- App page ---------- */
 /** The app page is a window over the App Store. */
 function openAppPage(appId, { toFeedback = false } = {}) {
-  if (!findApp(appId)) return;
+  const app = findApp(appId);
+  if (!app) return;
+  window.CicUpdates.looked(state.auth.userId, app);
+  if (store.updated.has(appId)) renderStoreView();
   store.page = {
     appId,
     picture: 0,

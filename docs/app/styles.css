@@ -43,6 +43,7 @@
 
   --r-control: 6px;
   --r-screen: 8px;
+  --update: #ffd400; /* an app with a new version */
   --r-box: 10px;
   --r-window: 14px;
 
@@ -1589,6 +1590,7 @@ body.is-web .desktop-only {
 }
 
 .app-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   cursor: pointer;
@@ -1612,6 +1614,26 @@ body.is-web .desktop-only {
 
 .app-card.selected .app-card-pic {
   outline-color: var(--cursor);
+}
+
+/* An update this customer has not looked at yet; opening the page of the app takes it away */
+.app-card.updated .app-card-pic {
+  box-shadow: 0 0 0 2px var(--update), 0 0 26px 5px var(--update);
+}
+
+.app-card-new {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 5px 10px;
+  border-radius: 0 var(--r-screen) 0 var(--r-screen);
+  background: var(--update);
+  color: #000;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  pointer-events: none;
 }
 
 .app-card-pic img,
